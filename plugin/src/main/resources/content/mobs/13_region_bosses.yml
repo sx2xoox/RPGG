@@ -8,6 +8,7 @@ plowbadger:
   entity: ravager
   move: barge
   rank: boss
+  tags: [region_boss]
   level: [10, 10]
   weakness: fire
   hp: 0.8
@@ -16,6 +17,7 @@ plowbadger:
   scale: 1.0
   speed: 1.1
   codex: beast
+  aggro: 6
   color: legendary
   loot: region_plowbadger
   gold: [40, 60]
@@ -79,6 +81,7 @@ nailback:
   entity: ravager
   move: barge
   rank: boss
+  tags: [region_boss]
   level: [22, 22]
   weakness: lightning
   resist: {physical: 0.9}
@@ -88,6 +91,7 @@ nailback:
   scale: 1.0
   speed: 1.0
   codex: beast
+  aggro: 6
   color: legendary
   loot: region_nailback
   gold: [88, 132]
@@ -139,6 +143,7 @@ nailback:
     - "대장간이 문을 닫기 전날 밤, 모루까지 없어졌다. 도둑 발자국은 발가락이 네 개였다."
     - "등에 붙은 간판에는 '못 팝니다'라고 적혀 있다. 떼려고 하면 화를 낸다."
   body:
+    solo: true
     box: 1.35
     plate_lift: 0.9
     hide_base: true
@@ -156,12 +161,16 @@ nailback:
       #</nailback:parts>
 nailback_bare:
   name: 못등
-  codex_hidden: true
+  tags: [summoned]
   entity: ravager
   rank: elite
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  sounds:
+    ambient: {sound: resona:mob.rust.ambient, pitch: 0.8, volume: 1.6}
+    hurt: {sound: resona:mob.rust.hurt, pitch: 0.8}
+    death: {sound: resona:mob.rust.death, pitch: 0.72, volume: 1.6}
   lore: ["붙은 쇠를 다 떨어뜨린 맨몸."]
   body:
     box: 1.0
@@ -176,12 +185,17 @@ nailback_bare:
       #</nailback_bare:parts>
 nailback_ball:
   name: 못등
-  codex_hidden: true
+  tags: [summoned]
+  nameplate: false
   entity: ravager
   rank: elite
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  sounds:
+    ambient: {sound: resona:mob.rust.ambient, pitch: 0.8, volume: 1.6}
+    hurt: {sound: resona:mob.rust.hurt, pitch: 0.8}
+    death: {sound: resona:mob.rust.death, pitch: 0.72, volume: 1.6}
   lore: ["몸을 말아 구르는 모습."]
   body:
     box: 1.35
@@ -199,6 +213,7 @@ emptyshadow:
   entity: ravager
   move: prowl
   rank: boss
+  tags: [region_boss]
   level: [36, 36]
   weakness: physical
   resist: {fire: 0.85}
@@ -208,6 +223,7 @@ emptyshadow:
   scale: 1.0
   speed: 1.35
   codex: beast
+  aggro: 6
   color: legendary
   loot: region_emptyshadow
   gold: [144, 216]
@@ -271,6 +287,7 @@ soundowl:
   entity: iron_golem
   move: lumber
   rank: boss
+  tags: [region_boss]
   level: [52, 52]
   weakness: fire
   resist: {frost: 0.8}
@@ -280,6 +297,7 @@ soundowl:
   scale: 1.0
   speed: 1.1
   codex: beast
+  aggro: 6
   color: legendary
   loot: region_soundowl
   gold: [208, 312]
@@ -340,11 +358,34 @@ soundowl:
       #</soundowl:parts>
 
 # ---------------------------------------------------------------- 잿빛 늪
+soundowl_bell:
+  name: 훔친 방울
+  tags: [summoned]
+  nameplate: false
+  entity: zombie
+  level: [1, 100]
+  hp: 0.6
+  scale: 1.0
+  speed: 0
+  sounds:
+    ambient: {sound: resona:mob.bellshard.ambient, pitch: 1.4, volume: 0.6}
+    hurt: {sound: resona:mob.bellshard.hurt, pitch: 1.4, volume: 0.6}
+    death: {sound: resona:mob.bellshard.death, pitch: 1.4, volume: 0.6}
+  lore: ["굴 천장에 매달린 방울. 때리면 부엉이가 그쪽으로 온다."]
+  body:
+    box: 1.0
+    plate_lift: 0.0
+    hide_base: true
+    shadow: 0.0
+    parts:
+      - {model: mob_body/prop_lure_bell, at: [0.0, 0.6, 0.0], scale: 1.0}
+
 coldember:
   name: 식은 숯
   entity: ravager
   move: surge
   rank: boss
+  tags: [region_boss]
   level: [66, 66]
   weakness: frost
   resist: {fire: 0.75}
@@ -354,6 +395,7 @@ coldember:
   scale: 1.0
   speed: 1.05
   codex: beast
+  aggro: 6
   color: legendary
   loot: region_coldember
   gold: [264, 396]
@@ -414,6 +456,7 @@ spareleg:
   entity: ravager
   move: skitter
   rank: boss
+  tags: [region_boss]
   level: [80, 80]
   weakness: holy
   resist: {void: 0.8}
@@ -423,6 +466,7 @@ spareleg:
   scale: 1.0
   speed: 1.1
   codex: beast
+  aggro: 6
   color: legendary
   loot: region_spareleg
   gold: [320, 480]
@@ -467,12 +511,16 @@ spareleg:
       #</spareleg:parts>
 spareleg_seg:
   name: 여분의 다리 몸마디
-  codex_hidden: true
+  tags: [summoned]
   entity: ravager
   rank: elite
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  sounds:
+    ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
+    hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
+    death: {sound: resona:mob.chitin.death, pitch: 0.54, volume: 2.0}
   lore: ["여분의 다리의 몸 일부."]
   body:
     box: 1.0
@@ -485,12 +533,16 @@ spareleg_seg:
       #</spareleg_seg:parts>
 spareleg_bare:
   name: 여분의 다리 벗겨진 마디
-  codex_hidden: true
+  tags: [summoned]
   entity: ravager
   rank: elite
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  sounds:
+    ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
+    hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
+    death: {sound: resona:mob.chitin.death, pitch: 0.54, volume: 2.0}
   lore: ["여분의 다리의 몸 일부."]
   body:
     box: 1.0
@@ -503,12 +555,16 @@ spareleg_bare:
       #</spareleg_bare:parts>
 spareleg_torn:
   name: 여분의 다리 주저앉은 마디
-  codex_hidden: true
+  tags: [summoned]
   entity: ravager
   rank: elite
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  sounds:
+    ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
+    hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
+    death: {sound: resona:mob.chitin.death, pitch: 0.54, volume: 2.0}
   lore: ["여분의 다리의 몸 일부."]
   body:
     box: 1.0
@@ -521,12 +577,16 @@ spareleg_torn:
       #</spareleg_torn:parts>
 spareleg_tail:
   name: 여분의 다리 꼬리
-  codex_hidden: true
+  tags: [summoned]
   entity: ravager
   rank: elite
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  sounds:
+    ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
+    hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
+    death: {sound: resona:mob.chitin.death, pitch: 0.54, volume: 2.0}
   lore: ["여분의 다리의 몸 일부."]
   body:
     box: 1.0
@@ -544,6 +604,7 @@ undercloud:
   entity: ravager
   move: glide
   rank: boss
+  tags: [region_boss]
   level: [95, 95]
   weakness: lightning
   resist: {frost: 0.85}
@@ -553,6 +614,7 @@ undercloud:
   scale: 1.0
   speed: 1.1
   codex: beast
+  aggro: 6
   color: legendary
   loot: region_undercloud
   gold: [380, 570]
@@ -573,6 +635,7 @@ undercloud:
           #<undercloud:frames1>
           - {cast: mob_body/undercloud_trunk_rm_cast}
           - {cast: mob_body/undercloud_roof_rm_cast}
+          - {cast: mob_body/undercloud_spire_rm_cast}
           - {cast: mob_body/undercloud_wingr_rm_cast}
           - {cast: mob_body/undercloud_wingl_rm_cast}
           - {cast: mob_body/undercloud_tail_rm_cast}
@@ -588,6 +651,7 @@ undercloud:
           #<undercloud:frames2>
           - {model: mob_body/undercloud_trunk_rm_p2, walk: [mob_body/undercloud_trunk_rm_p2_a, mob_body/undercloud_trunk_rm_p2, mob_body/undercloud_trunk_rm_p2_b, mob_body/undercloud_trunk_rm_p2], attack: mob_body/undercloud_trunk_rm_p2_atk, cast: mob_body/undercloud_trunk_rm_p2_cast}
           - {model: mob_body/undercloud_roof_rm_p2, walk: [mob_body/undercloud_roof_rm_p2_a, mob_body/undercloud_roof_rm_p2, mob_body/undercloud_roof_rm_p2_b, mob_body/undercloud_roof_rm_p2], attack: mob_body/undercloud_roof_rm_p2_atk, cast: mob_body/undercloud_roof_rm_p2_cast}
+          - {model: mob_body/undercloud_spire_rm_p2, walk: [mob_body/undercloud_spire_rm_p2_a, mob_body/undercloud_spire_rm_p2, mob_body/undercloud_spire_rm_p2_b, mob_body/undercloud_spire_rm_p2], attack: mob_body/undercloud_spire_rm_p2_atk, cast: mob_body/undercloud_spire_rm_p2_cast}
           - {model: mob_body/undercloud_wingr_rm_p2, walk: [mob_body/undercloud_wingr_rm_p2_a, mob_body/undercloud_wingr_rm_p2, mob_body/undercloud_wingr_rm_p2_b, mob_body/undercloud_wingr_rm_p2], attack: mob_body/undercloud_wingr_rm_p2_atk, cast: mob_body/undercloud_wingr_rm_p2_cast}
           - {model: mob_body/undercloud_wingl_rm_p2, walk: [mob_body/undercloud_wingl_rm_p2_a, mob_body/undercloud_wingl_rm_p2, mob_body/undercloud_wingl_rm_p2_b, mob_body/undercloud_wingl_rm_p2], attack: mob_body/undercloud_wingl_rm_p2_atk, cast: mob_body/undercloud_wingl_rm_p2_cast}
           - {model: mob_body/undercloud_tail_rm_p2, walk: [mob_body/undercloud_tail_rm_p2_a, mob_body/undercloud_tail_rm_p2, mob_body/undercloud_tail_rm_p2_b, mob_body/undercloud_tail_rm_p2], attack: mob_body/undercloud_tail_rm_p2_atk, cast: mob_body/undercloud_tail_rm_p2_cast}
@@ -607,7 +671,8 @@ undercloud:
     parts:
       #<undercloud:parts> tools/pack/art/mob_undercloud.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/undercloud_trunk_rm, at: [-0.0191, 3.1127, 0.0076], scale: 2.5405, walk: [mob_body/undercloud_trunk_rm_a, mob_body/undercloud_trunk_rm, mob_body/undercloud_trunk_rm_b, mob_body/undercloud_trunk_rm], attack: mob_body/undercloud_trunk_rm_atk}
-      - {model: mob_body/undercloud_roof_rm, at: [0.0697, 3.3052, -0.2015], scale: 1.6129, walk: [mob_body/undercloud_roof_rm_a, mob_body/undercloud_roof_rm, mob_body/undercloud_roof_rm_b, mob_body/undercloud_roof_rm], attack: mob_body/undercloud_roof_rm_atk}
+      - {model: mob_body/undercloud_roof_rm, at: [0.0628, 2.9394, 0.016], scale: 1.6129, walk: [mob_body/undercloud_roof_rm_a, mob_body/undercloud_roof_rm, mob_body/undercloud_roof_rm_b, mob_body/undercloud_roof_rm], attack: mob_body/undercloud_roof_rm_atk}
+      - {model: mob_body/undercloud_spire_rm, at: [0.4052, 3.2567, -0.7087], scale: 1.6304, walk: [mob_body/undercloud_spire_rm_a, mob_body/undercloud_spire_rm, mob_body/undercloud_spire_rm_b, mob_body/undercloud_spire_rm], attack: mob_body/undercloud_spire_rm_atk}
       - {model: mob_body/undercloud_wingr_rm, at: [2.9437, 3.3462, -0.1577], scale: 1.9813, walk: [mob_body/undercloud_wingr_rm_a, mob_body/undercloud_wingr_rm, mob_body/undercloud_wingr_rm_b, mob_body/undercloud_wingr_rm], attack: mob_body/undercloud_wingr_rm_atk}
       - {model: mob_body/undercloud_wingl_rm, at: [-2.8422, 3.1022, -0.2518], scale: 1.8134, walk: [mob_body/undercloud_wingl_rm_a, mob_body/undercloud_wingl_rm, mob_body/undercloud_wingl_rm_b, mob_body/undercloud_wingl_rm], attack: mob_body/undercloud_wingl_rm_atk}
       - {model: mob_body/undercloud_tail_rm, at: [0.1095, 2.3938, -5.4695], scale: 2.5042, walk: [mob_body/undercloud_tail_rm_a, mob_body/undercloud_tail_rm, mob_body/undercloud_tail_rm_b, mob_body/undercloud_tail_rm], attack: mob_body/undercloud_tail_rm_atk}

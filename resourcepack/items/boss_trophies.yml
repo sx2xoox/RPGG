@@ -1,0 +1,68 @@
+# Head ornaments and duelists' weapons (tools/pack/art/boss_trophies.py). Generated.
+items:
+  look/plowbadger:
+    type: model
+    model: mob_body/trophy_plowbadger
+    textures: {"0": {png: item/mob_body/trophy_plowbadger.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/nailback:
+    type: model
+    model: mob_body/trophy_nailback
+    textures: {"0": {png: item/mob_body/trophy_nailback.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/emptyshadow:
+    type: model
+    model: mob_body/trophy_emptyshadow
+    textures: {"0": {png: item/mob_body/trophy_emptyshadow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/soundowl:
+    type: model
+    model: mob_body/trophy_soundowl
+    textures: {"0": {png: item/mob_body/trophy_soundowl.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/coldember:
+    type: model
+    model: mob_body/trophy_coldember
+    textures: {"0": {png: item/mob_body/trophy_coldember.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/spareleg:
+    type: model
+    model: mob_body/trophy_spareleg
+    textures: {"0": {png: item/mob_body/trophy_spareleg.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/undercloud:
+    type: model
+    model: mob_body/trophy_undercloud
+    textures: {"0": {png: item/mob_body/trophy_undercloud.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/gudrun:
+    type: model
+    model: mob_body/trophy_gudrun
+    textures: {"0": {png: item/mob_body/trophy_gudrun.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/rinomaren:
+    type: model
+    model: mob_body/trophy_rinomaren
+    textures: {"0": {png: item/mob_body/trophy_rinomaren.png}}
+    pulling: [mob_body/trophy_rinomaren_pulling_0, mob_body/trophy_rinomaren_pulling_1, mob_body/trophy_rinomaren_pulling_2]
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/isolde:
+    type: model
+    model: mob_body/trophy_isolde
+    textures: {"0": {png: item/mob_body/trophy_isolde.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/ottma:
+    type: model
+    model: mob_body/trophy_ottma
+    textures: {"0": {png: item/mob_body/trophy_ottma.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/camillo:
+    type: model
+    model: mob_body/trophy_camillo
+    textures: {"0": {png: item/mob_body/trophy_camillo.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  look/ransha:
+    type: model
+    model: mob_body/trophy_ransha
+    textures: {"0": {png: item/mob_body/trophy_ransha.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

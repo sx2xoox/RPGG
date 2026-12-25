@@ -219,12 +219,14 @@ public final class WardrobeMenu extends CosmeticMenu {
     private Button look(PlayerSession s, String kind, Appearance a, boolean worn) {
         boolean owned = svc.ownsAppearance(s, a);
         List<Component> lore = new ArrayList<>();
-        lore.add(line("cosmetic.wardrobe.look_rarity", Text.ph("rarity", Messages.get("item.rarity." + a.rarity().id())),
+        boolean trophy = svc.isTrophy(a);
+        if (trophy) lore.addAll(svc.trophyLore(a));
+        else lore.add(line("cosmetic.wardrobe.look_rarity", Text.ph("rarity", Messages.get("item.rarity." + a.rarity().id())),
                 Text.ph("level", a.level())));
         if (a.items().size() > 1) lore.add(line("cosmetic.wardrobe.look_shared", Text.ph("count", a.items().size())));
         lore.add(Component.empty());
         if (owned) lore.add(line(worn ? "cosmetic.wardrobe.worn" : "cosmetic.wardrobe.pick_hint"));
-        else lore.addAll(lines("cosmetic.wardrobe.locked_lore"));
+        else lore.addAll(lines(trophy ? "cosmetic.wardrobe.trophy_lore" : "cosmetic.wardrobe.locked_lore"));
         String model = a.slot().isArmor() ? ItemModels.classModel(a.model(), s.classId()) : a.model();
         Component name = owned
                 ? line(svc.isFresh(s, Kind.APPEARANCE, a.id()) ? "cosmetic.wardrobe.look_fresh" : "cosmetic.wardrobe.look_name",

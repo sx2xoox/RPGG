@@ -1,0 +1,65 @@
+# RESONA 업적: 지역 보스. 형식: docs/modules/progression.md (Achievements). 처음 잡으면 칭호가 열린다.
+
+combat_region_plowbadger:
+  name: 주인 없는 밭
+  description: 밭갈이를 쓰러뜨리기
+  category: combat
+  order: 60
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: kill, key: plowbadger}
+  tiers: [1]
+  title: t_furrow
+combat_region_nailback:
+  name: 못 팝니다
+  description: 못등을 쓰러뜨리기
+  category: combat
+  order: 61
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: kill, key: nailback}
+  tiers: [1]
+  title: t_nail
+combat_region_emptyshadow:
+  name: 몸보다 진한 것
+  description: 빈 그림자를 쓰러뜨리기
+  category: combat
+  order: 62
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: kill, key: emptyshadow}
+  tiers: [1]
+  title: t_noon
+combat_region_soundowl:
+  name: 주인 찾는 방울
+  description: 소리 줍는 부엉이를 쓰러뜨리기
+  category: combat
+  order: 63
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: kill, key: soundowl}
+  tiers: [1]
+  title: t_tiptoe
+combat_region_coldember:
+  name: 삶은 물고기
+  description: 식은 숯을 쓰러뜨리기
+  category: combat
+  order: 64
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: kill, key: coldember}
+  tiers: [1]
+  title: t_ember
+combat_region_spareleg:
+  name: 하나 더 있다
+  description: 여분의 다리를 쓰러뜨리기
+  category: combat
+  order: 65
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: kill, key: spareleg}
+  tiers: [1]
+  title: t_bridge
+combat_region_undercloud:
+  name: 비 없는 날의 처마
+  description: 밑구름을 쓰러뜨리기
+  category: combat
+  order: 66
+  icon: gui/achievement/world_boss
+  criterion: {type: count, activity: kill, key: undercloud}
+  tiers: [1]
+  title: t_cloud

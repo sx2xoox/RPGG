@@ -32,6 +32,7 @@ final class DuelRule extends Rule {
     static final double HIT_WHILE_ROLLING = 0.4;
     static final double BREATH = 0.03, HEAL = 0.05;
     static final int QUIVER = 7;
+    private static final String LINE = "mob.rule." + "isolde_";
     private static final Map<String, Integer> COST = Map.ofEntries(
             Map.entry("cleave", 25), Map.entry("hinge", 15), Map.entry("gate", 35), Map.entry("line", 15),
             Map.entry("shot", 8), Map.entry("back", 25), Map.entry("snare", 25), Map.entry("daggers", 20),
@@ -395,7 +396,7 @@ final class DuelRule extends Rule {
         String spell = lines.remove(Math.min(skip, lines.size() - 1));
         lines.add(next(lines, rng.nextInt(3)));
         show();
-        say("mob.rule.isolde_" + spell);
+        say(LINE + spell);
         return spell(spell, target, 0);
     }
 

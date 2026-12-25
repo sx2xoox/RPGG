@@ -1,0 +1,38 @@
+# RESONA 칭호: 지역 보스와 결투가. 형식: docs/modules/progression.md (Titles)
+# 얻는 곳: content/achievements/13_region_bosses.yml
+
+t_furrow:
+  name: "<c:rare>고랑을 메운 자"
+  description: 「주인 없는 밭」 달성
+  source: achievement
+  order: 790
+t_nail:
+  name: "<c:rare>못 주워 온 사람"
+  description: 「못 팝니다」 달성
+  source: achievement
+  order: 791
+t_noon:
+  name: "<c:rare>그림자를 밟은 자"
+  description: 「몸보다 진한 것」 달성
+  source: achievement
+  order: 792
+t_tiptoe:
+  name: "<c:rare>발끝으로 걷는 자"
+  description: 「주인 찾는 방울」 달성
+  source: achievement
+  order: 793
+t_ember:
+  name: "<c:rare>불씨를 끈 자"
+  description: 「삶은 물고기」 달성
+  source: achievement
+  order: 794
+t_bridge:
+  name: "<c:epic>다리를 세어 본 자"
+  description: 「하나 더 있다」 달성
+  source: achievement
+  order: 795
+t_cloud:
+  name: "<c:epic>구름을 끌어내린 자"
+  description: 「비 없는 날의 처마」 달성
+  source: achievement
+  order: 796

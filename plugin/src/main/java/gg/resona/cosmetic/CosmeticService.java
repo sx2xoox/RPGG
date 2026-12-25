@@ -150,6 +150,29 @@ public final class CosmeticService {
         return itemId == null ? null : content.byItem().get(itemId);
     }
 
+    /** The look a trophy token teaches when used (head ornaments, duelists' weapons), or null for any other item. */
+    public @Nullable Appearance trophy(String itemId) {
+        Appearance a = appearances().ofItem(itemId);
+        return a != null && isTrophy(a) ? a : null;
+    }
+
+    public boolean isTrophy(Appearance a) {
+        return trophyDef(a) != null;
+    }
+
+    private @Nullable gg.resona.item.model.ItemDef trophyDef(Appearance a) {
+        return plugin.services().find(gg.resona.item.ItemService.class).flatMap(i -> i.def(a.id()))
+                .filter(d -> d.category() == gg.resona.item.model.ItemCategory.TOKEN).orElse(null);
+    }
+
+    /** Where a trophy comes from, in the token's own words. */
+    public List<Component> trophyLore(Appearance a) {
+        gg.resona.item.model.ItemDef d = trophyDef(a);
+        List<Component> out = new ArrayList<>();
+        if (d != null) for (String l : d.flavor()) out.add(Text.noItalic(Text.mm("<c:muted>" + Text.escape(l) + "</c:muted>")));
+        return out;
+    }
+
     // ------------------------------------------------------------------ ownership
 
     private static Set<String> set(CollectionData d, Kind k) {

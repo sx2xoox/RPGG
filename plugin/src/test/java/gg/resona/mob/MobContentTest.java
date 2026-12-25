@@ -159,6 +159,8 @@ class MobContentTest {
             if (d.rank() == MobRank.WORLD_BOSS) continue;
             // colour/empowered variants replace a spawn-group roll; rares come from world events (adventure module)
             if (d.tags().contains("variant") || d.tags().contains("rare")) continue;
+            // region bosses live in their dens (RegionBosses), duelists wait at their rings (duel module)
+            if (d.tags().contains("region_boss") || d.tags().contains("duelist")) continue;
             // staged bosses are spawned by their encounter on a built stage (the final boss on the spire), not a group
             if (d.tags().contains("staged")) continue;
             // rift guardians only appear in the last room of a rift (content/rifts/themes.yml guardians)

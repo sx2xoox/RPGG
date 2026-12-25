@@ -13,6 +13,7 @@ import gg.resona.core.text.Text;
 import gg.resona.cosmetic.companion.MountController;
 import gg.resona.cosmetic.companion.PetController;
 import gg.resona.cosmetic.model.CosmeticDef;
+import gg.resona.cosmetic.wardrobe.Appearance;
 import gg.resona.cosmetic.ui.Screens;
 import gg.resona.item.ItemService;
 import gg.resona.profile.PlayerSession;
@@ -330,7 +331,10 @@ final class CosmeticListener implements Listener {
         if (items == null) return;
         String id = items.defId(stack).orElse(null);
         CosmeticDef def = svc.byItem(id);
-        if (def == null) return;
+        Appearance look = def == null ? svc.trophy(id) : null;
+        if (def == null && look == null) return;
+        Kind kind = def == null ? Kind.APPEARANCE : def.kind();
+        String what = def == null ? id : def.id(), name = def == null ? look.name() : def.name();
         e.setUseItemInHand(Event.Result.DENY);
         e.setUseInteractedBlock(Event.Result.DENY);
         Player p = e.getPlayer();
@@ -340,8 +344,8 @@ final class CosmeticListener implements Listener {
         lastUse.put(p.getUniqueId(), now);
         PlayerSession s = svc.session(p);
         if (s == null) return;
-        if (svc.owns(s, def.kind(), def.id())) {
-            Messages.send(p, "cosmetic.unlock.owned", Text.ph("name", def.name()));
+        if (look == null ? svc.owns(s, kind, what) : svc.ownsAppearance(s, look)) {
+            Messages.send(p, "cosmetic.unlock.owned", Text.ph("name", name));
             p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.5f, 1.0f);
             return;
         }
@@ -349,7 +353,7 @@ final class CosmeticListener implements Listener {
         if (!id.equals(items.defId(hand).orElse(null)) || hand.getAmount() < 1) return;
         hand.setAmount(hand.getAmount() - 1);
         p.getInventory().setItemInMainHand(hand.getAmount() <= 0 ? null : hand);
-        svc.grant(s, def.kind(), def.id(), true);
-        Messages.send(p, "cosmetic.unlock.learned." + def.kind().id(), Text.ph("name", def.name()));
+        svc.grant(s, kind, what, true);
+        Messages.send(p, "cosmetic.unlock.learned." + kind.id(), Text.ph("name", name));
     }
 }

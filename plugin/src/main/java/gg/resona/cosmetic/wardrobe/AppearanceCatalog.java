@@ -54,7 +54,7 @@ public final class AppearanceCatalog {
                 Rarity r = d.setId() != null ? Rarity.LEGENDARY : d.rarity() != null ? d.rarity() : d.minRarity();
                 if (r != null && r.ordinal() > best.ordinal()) best = r;
             }
-            out.add(new Appearance(first.id(), Kinds.of(first), first.slot(), first.model(), first.equipmentAsset(), first.name(),
+            out.add(new Appearance(first.id(), Kinds.of(first), Kinds.slot(Kinds.of(first)), first.model(), first.equipmentAsset(), first.name(),
                     best, first.requiredLevel(first.itemLevelMin()), ids));
         }
         return new AppearanceCatalog(out);
@@ -69,8 +69,13 @@ public final class AppearanceCatalog {
         return itemId == null ? null : byItem.get(itemId);
     }
 
+    /** Every look that fits an item of this kind. */
     public List<Appearance> kind(String kind) {
-        return byKind.getOrDefault(kind, List.of());
+        List<Appearance> own = byKind.getOrDefault(kind, List.of()), any = byKind.getOrDefault(Kinds.ANY_HELMET, List.of());
+        if (any.isEmpty() || !kind.startsWith("helmet:") || kind.equals(Kinds.ANY_HELMET)) return own;
+        List<Appearance> out = new ArrayList<>(own);
+        out.addAll(any);
+        return out;
     }
 
     public Collection<Appearance> all() {

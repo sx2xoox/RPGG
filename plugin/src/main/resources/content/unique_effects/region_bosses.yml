@@ -1,0 +1,98 @@
+# 지역 보스 재료로 만드는 장비 7종(docs/modules/region_bosses.md). quality_scaled: 효과 크기 = 80% + 품질 × 5%.
+
+furrow_ring:
+  items: [furrow_ring]
+  name: 한 번 간 고랑
+  quality_scaled: true
+  description: ["4칸 안의 적을 맞히면 그 자리가 갈라져 반경 2.5칸에 무기 피해 45% 물리 피해를 준다. (4초에 한 번)"]
+  axis: [melee]
+  procs:
+    - trigger: hit
+      icd: 4
+      when: {max_distance: 4}
+      do:
+        - {type: burst, element: physical, coefficient: 0.45, radius: 2.5}
+
+quill_amulet:
+  items: [quill_amulet]
+  name: 건드리면 튄다
+  quality_scaled: true
+  description: ["피해를 받으면 반경 3칸에 가시가 튀어 무기 피해 60% 물리 피해를 주고 3초 동안 견고를 얻는다. (4초에 한 번)"]
+  axis: [tank]
+  procs:
+    - trigger: damaged
+      icd: 4
+      do:
+        - {type: burst, at: self, element: physical, coefficient: 0.6, radius: 3}
+        - {type: status, to: self, effect: fortify, duration: 3}
+
+noon_ring:
+  items: [noon_ring]
+  name: 그림자가 먼저 간다
+  quality_scaled: true
+  description: ["치명타가 터지면 3초 동안 가속을 얻는다. (6초에 한 번) 생명력이 30% 아래인 적에게 주는 피해가 8% 늘어난다."]
+  axis: [crit]
+  modifiers:
+    - {type: dealing, multiplier: 1.08, when: {target_below_health: 0.3}}
+  procs:
+    - trigger: crit
+      icd: 6
+      do:
+        - {type: status, to: self, effect: haste, duration: 3}
+
+mute_bell_amulet:
+  items: [mute_bell_amulet]
+  name: 아껴 둔 소리
+  quality_scaled: true
+  description: ["스킬을 쓰면 공명력을 4% 되찾고 나와 반경 6칸의 아군이 4초 동안 최대 생명력 3%의 보호막을 얻는다. (8초에 한 번)"]
+  axis: [support]
+  procs:
+    - trigger: cast
+      icd: 8
+      do:
+        - {type: mana, percent: 0.04}
+        - {type: shield, to: allies, radius: 6, percent: 0.03, duration: 4}
+
+banked_ring:
+  items: [banked_ring]
+  name: 재 밑의 불
+  quality_scaled: true
+  description: ["적을 맞히면 화상을 남긴다. (5초에 한 번) 화상을 입은 적을 맞히면 불씨가 튀어 반경 2.5칸에 무기 피해 40% 화염 피해를 준다. (3초에 한 번)"]
+  axis: [dot, element]
+  procs:
+    - trigger: hit
+      icd: 5
+      do:
+        - {type: status, effect: burn, duration: 5}
+    - trigger: hit
+      icd: 3
+      when: {target_status: burn}
+      do:
+        - {type: burst, element: fire, coefficient: 0.4, radius: 2.5}
+
+spare_plank:
+  items: [spare_plank]
+  name: 발밑에 한 칸 더
+  quality_scaled: true
+  description: ["생명력이 35% 아래로 떨어지면 6초 동안 최대 생명력 15%의 보호막을 얻고 반경 4칸의 적을 1.5초 동안 묶는다. (40초에 한 번)"]
+  axis: [tank]
+  procs:
+    - trigger: low_health
+      icd: 40
+      threshold: 0.35
+      do:
+        - {type: shield, to: self, percent: 0.15, duration: 6}
+        - {type: status, to: enemies, radius: 4, effect: bind, duration: 1.5}
+
+eaves_tile:
+  items: [eaves_tile]
+  name: 처마 밑 빗줄기
+  quality_scaled: true
+  description: ["적을 맞히면 빗물이 가까운 적 셋에게 튀며 무기 피해 35% 냉기 피해를 주고, 맞힌 적에게 한기를 남긴다. (4초에 한 번)"]
+  axis: [element, status]
+  procs:
+    - trigger: hit
+      icd: 4
+      do:
+        - {type: chain, element: frost, coefficient: 0.35, jumps: 3, range: 5}
+        - {type: status, effect: chill, duration: 4}

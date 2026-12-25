@@ -1,0 +1,17 @@
+# Region boss materials and gear (tools/pack/art/boss_loot_icons.py). Generated.
+defaults: {type: generated}
+items:
+  material/boss/broken_share: {texture: {sprite: item/boss_loot/broken_share}}
+  material/boss/iron_quill: {texture: {sprite: item/boss_loot/iron_quill}}
+  material/boss/glass_whisker: {texture: {sprite: item/boss_loot/glass_whisker}}
+  material/boss/wrapped_bell: {texture: {sprite: item/boss_loot/wrapped_bell}}
+  material/boss/live_charcoal: {texture: {sprite: item/boss_loot/live_charcoal}}
+  material/boss/false_plank: {texture: {sprite: item/boss_loot/false_plank}}
+  material/boss/wet_rooftile: {texture: {sprite: item/boss_loot/wet_rooftile}}
+  accessory/boss/furrow_ring: {texture: {sprite: item/boss_loot/furrow_ring}}
+  accessory/boss/quill_amulet: {texture: {sprite: item/boss_loot/quill_amulet}}
+  accessory/boss/noon_ring: {texture: {sprite: item/boss_loot/noon_ring}}
+  accessory/boss/mute_bell_amulet: {texture: {sprite: item/boss_loot/mute_bell_amulet}}
+  accessory/boss/banked_ring: {texture: {sprite: item/boss_loot/banked_ring}}
+  relic/boss/spare_plank: {texture: {sprite: item/boss_loot/spare_plank}}
+  relic/boss/eaves_tile: {texture: {sprite: item/boss_loot/eaves_tile}}

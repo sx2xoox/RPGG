@@ -123,6 +123,7 @@ cosmetic:
     look_rarity: "<c:muted><rarity> · <level>레벨 장비</c:muted>"
     look_shared: "<c:dim>같은 모양 장비 <count>종</c:dim>"
     locked_lore: "<c:dim>이 모양의 장비를 한 번 입으면 열린다.</c:dim><newline><c:dim>귀속되는 장비는 내 것으로 귀속된 뒤에 열린다.</c:dim>"
+    trophy_lore: "<c:dim>같은 이름의 전리품을 손에 들고 우클릭하면 열린다.</c:dim>"
     pick_hint: "<c:dim>클릭해서 입힌다</c:dim>"
     worn: "<c:success>입는 중</c:success>"
     dye_none: "<c:text>염료 지우기</c:text>"

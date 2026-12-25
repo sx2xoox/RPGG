@@ -85,3 +85,10 @@ note_rift_choir_conductor: {type: monster, mob: rift_choir_conductor, author: �
 note_rift_tongueless_bell: {type: monster, mob: rift_tongueless_bell, author: 종지기 기사 세엘, text: "추가 없는 종이다. 그래서 몸으로 친다. 연달아 내려앉는다. 한 번 피했다고 멈추지 마라. 소리 없는 고리가 퍼지면 종 바로 밑이 비어 있다. 속이 빈 종이다. 공허가 잘 울린다."}
 note_rift_veil_fold: {type: monster, mob: rift_veil_fold, author: 파편 밀수꾼 루포, text: "막 뒤에서 빛이 나와서 빙 돌아. 도는 쪽으로 같이 뛰어. 갑자기 등 뒤에 있으면 그게 걔야. 나는 거기서 파편 주머니를 두고 나왔어."}
 note_tailor_reflection: {type: monster, mob: tailor_reflection, author: 상회 측량사 이브라, text: "재단사보다 작습니다. 그거 말고는 똑같습니다. 두세 대면 깨집니다. 깨진 조각은 줍지 마십시오. 주머니가 찢어집니다."}
+note_plowbadger: {type: monster, mob: plowbadger, author: 방앗간 주인 고드, text: "굴 앞에서 발 구르지 마. 고랑 난 데로는 두 배로 빨리 와. 벽 쪽에다 고랑을 내게 해. 가운데는 비워 두고."}
+note_nailback: {type: monster, mob: nailback, author: 벌목장 반장 도르카, text: "등에 붙은 걸 하나만 정해서 두들겨. 떨어지면 그 공격은 안 나온다. 떨어진 쇠가 다시 날아올 때 길에 서 있지 말고."}
+note_emptyshadow: {type: monster, mob: emptyshadow, author: 사막 길잡이 탈리, text: "안 보인다고 허공에 대고 찾지 말고 바닥을 봐. 그림자는 못 숨겨. 둘로 보이면 빛 반대쪽이 진짜야."}
+note_soundowl: {type: monster, mob: soundowl, author: 사냥꾼 오렌, text: "뛰지 말고 걸어. 저놈은 귀로 봐. 정 급하면 천장 방울을 쳐. 그리로 처박히거든. 한 번에 하나씩만 쳐라."}
+note_coldember: {type: monster, mob: coldember, author: 늪 뱃사공 모르, text: "물에 있으면 빨라. 마른 데 있으면 넓게 터져. 어디서 싸울지는 네가 정하는 거야. 나는 물가로 데려가. 뜨거운 것보단 빠른 게 낫더라."}
+note_spareleg: {type: monster, mob: spareleg, author: 늙은 광부 그렌, text: "둘러싸이면 마디 하나만 패. 거기가 주저앉으면 넘어가. 다리 건널 땐 돌부터 던지고. 진짜 다리는 돌 맞아도 안 움찔해."}
+note_undercloud: {type: monster, mob: undercloud, author: 종지기 기사 세엘, text: "지나갈 길이 먼저 젖는다. 거기서 비켜라. 등에 꽂힌 첨탑이 떨어지면 그 뒤에 서라. 날개가 첨탑을 못 넘는다."}

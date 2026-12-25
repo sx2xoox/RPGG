@@ -1,0 +1,259 @@
+# RESONA item content. Format: docs/modules/item.md
+# 지역 보스 일곱(docs/modules/region_bosses.md): 재료, 그 재료로 만드는 장비, 머리 장식. 그림: tools/pack/art/boss_loot_icons.py, boss_trophies.py
+
+broken_share:
+  name: 부러진 쟁기 날
+  category: material
+  rarity: uncommon
+  material: iron_nugget
+  model: material/boss/broken_share
+  stack: 64
+  sell_value: 15
+  description: ["밭갈이의 등에서 떨어진 날. 땅에 닿은 쪽만 반들거린다.", "밭갈이에게서만 얻는 재료."]
+  tags: [material, region_boss]
+
+furrow_ring:
+  name: 밭고랑 반지
+  category: accessory
+  slot: ring
+  item_level: [10, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: copper_ingot
+  model: accessory/boss/furrow_ring
+  sell_value: 25
+  implicits: [implicit_ring]
+  flavor: "쟁기 날을 두드려 만든 반지. 끼고 걸으면 신발 바닥에 흙이 유난히 많이 묻는다."
+  tags: [accessory, masterwork, crafted, region_boss]
+
+look_plowbadger:
+  name: 밭갈이 가죽 모자
+  category: token
+  rarity: epic
+  material: paper
+  model: look/plowbadger
+  stack: 1
+  sell_value: 200
+  description: ["머리 줄무늬를 그대로 살려 벗긴 오소리 가죽. 귀 한쪽이 찢어져 있다.", "쓰면 투구 외형으로 익힌다. 어떤 투구에든 입힐 수 있다."]
+  flavor: "밭갈이에게서 드물게 나온다."
+  tags: [cosmetic, look_helmet]
+
+iron_quill:
+  name: 쇠가 된 가시
+  category: material
+  rarity: uncommon
+  material: iron_ingot
+  model: material/boss/iron_quill
+  stack: 64
+  sell_value: 21
+  description: ["못등의 가시. 끝이 못대가리처럼 뭉툭하다.", "못등에게서만 얻는 재료."]
+  tags: [material, region_boss]
+
+quill_amulet:
+  name: 쇠가시 목걸이
+  category: accessory
+  slot: amulet
+  item_level: [22, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: iron_nugget
+  model: accessory/boss/quill_amulet
+  sell_value: 25
+  implicits: [implicit_amulet]
+  flavor: "가시 세 개를 가죽끈으로 묶었다. 목에 걸면 주머니 속 동전이 자꾸 한쪽으로 쏠린다."
+  tags: [accessory, masterwork, crafted, region_boss]
+
+look_nailback:
+  name: 못대가리 투구
+  category: token
+  rarity: epic
+  material: paper
+  model: look/nailback
+  stack: 1
+  sell_value: 200
+  description: ["투구에 못이 붙은 건지 못 더미에 머리를 넣은 건지 모르겠다.", "쓰면 투구 외형으로 익힌다. 어떤 투구에든 입힐 수 있다."]
+  flavor: "못등에게서 드물게 나온다."
+  tags: [cosmetic, look_helmet]
+
+glass_whisker:
+  name: 유리 수염
+  category: material
+  rarity: rare
+  material: glowstone_dust
+  model: material/boss/glass_whisker
+  stack: 64
+  sell_value: 28
+  description: ["빈 그림자의 수염. 빛에 비추면 그림자가 두 줄로 생긴다.", "빈 그림자에게서만 얻는 재료."]
+  tags: [material, region_boss]
+
+noon_ring:
+  name: 정오의 반지
+  category: accessory
+  slot: ring
+  item_level: [36, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: gold_nugget
+  model: accessory/boss/noon_ring
+  sell_value: 25
+  implicits: [implicit_ring]
+  flavor: "알 속에 그림자가 하나 들어 있다. 해가 어디 있든 같은 쪽으로 눕는다."
+  tags: [accessory, masterwork, crafted, region_boss]
+
+look_emptyshadow:
+  name: 살쾡이 유리 귀
+  category: token
+  rarity: epic
+  material: paper
+  model: look/emptyshadow
+  stack: 1
+  sell_value: 200
+  description: ["귀 끝 술까지 유리다. 부딪치면 맑은 소리가 나는데 깨지지는 않는다.", "쓰면 투구 외형으로 익힌다. 어떤 투구에든 입힐 수 있다."]
+  flavor: "빈 그림자에게서 드물게 나온다."
+  tags: [cosmetic, look_helmet]
+
+wrapped_bell:
+  name: 솜털에 싸인 방울
+  category: material
+  rarity: rare
+  material: gold_nugget
+  model: material/boss/wrapped_bell
+  stack: 64
+  sell_value: 36
+  description: ["흔들어도 소리가 나지 않는다. 솜털을 떼면 어떻게 되는지는 아무도 해 보지 않았다.", "소리 줍는 부엉이에게서만 얻는 재료."]
+  tags: [material, region_boss]
+
+mute_bell_amulet:
+  name: 울지 않는 방울
+  category: accessory
+  slot: amulet
+  item_level: [52, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: bell
+  model: accessory/boss/mute_bell_amulet
+  sell_value: 25
+  implicits: [implicit_amulet]
+  flavor: "종지기들은 이걸 부적으로 친다. 필요할 때까지 소리를 아껴 두는 거라고."
+  tags: [accessory, masterwork, crafted, region_boss]
+
+look_soundowl:
+  name: 귀깃 두건
+  category: token
+  rarity: epic
+  material: paper
+  model: look/soundowl
+  stack: 1
+  sell_value: 200
+  description: ["흰 깃 두건. 귀깃 끝에 방울이 달렸는데 하나는 소리가 안 난다.", "쓰면 투구 외형으로 익힌다. 어떤 투구에든 입힐 수 있다."]
+  flavor: "소리 줍는 부엉이에게서 드물게 나온다."
+  tags: [cosmetic, look_helmet]
+
+live_charcoal:
+  name: 안 꺼진 숯
+  category: material
+  rarity: rare
+  material: charcoal
+  model: material/boss/live_charcoal
+  stack: 64
+  sell_value: 43
+  description: ["물에 담가도 속이 붉다. 주머니에 넣으면 안 된다.", "식은 숯에게서만 얻는 재료."]
+  tags: [material, region_boss]
+
+banked_ring:
+  name: 묻어 둔 불씨
+  category: accessory
+  slot: ring
+  item_level: [66, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: blaze_powder
+  model: accessory/boss/banked_ring
+  sell_value: 25
+  implicits: [implicit_ring]
+  flavor: "재를 덮어 두면 불은 아침까지 간다. 나루 사람들이 난로 앞에서 하는 말이다."
+  tags: [accessory, masterwork, crafted, region_boss]
+
+look_coldember:
+  name: 숯판 두건
+  category: token
+  rarity: epic
+  material: paper
+  model: look/coldember
+  stack: 1
+  sell_value: 200
+  description: ["아가미가 양쪽으로 뻗었다. 비 오는 날 쓰면 김이 난다.", "쓰면 투구 외형으로 익힌다. 어떤 투구에든 입힐 수 있다."]
+  flavor: "식은 숯에게서 드물게 나온다."
+  tags: [cosmetic, look_helmet]
+
+false_plank:
+  name: 가짜 널판
+  category: material
+  rarity: epic
+  material: stick
+  model: material/boss/false_plank
+  stack: 64
+  sell_value: 50
+  description: ["나뭇결까지 똑같은 등딱지. 뒷면에 눈이 두 개 있다.", "여분의 다리에게서만 얻는 재료."]
+  tags: [material, region_boss]
+
+spare_plank:
+  name: 남는 널판
+  category: relic
+  item_level: [80, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: bone
+  model: relic/boss/spare_plank
+  sell_value: 25
+  implicits: [implicit_relic]
+  flavor: "다리를 고치고 나면 꼭 널판이 하나 남는다. 남은 게 아니라는 걸 알 때쯤엔 늦다."
+  tags: [relic, masterwork, crafted, region_boss]
+
+look_spareleg:
+  name: 머리 위의 다리
+  category: token
+  rarity: epic
+  material: paper
+  model: look/spareleg
+  stack: 1
+  sell_value: 200
+  description: ["작은 다리 하나를 머리에 얹었다. 개미는 건널 수 있다.", "쓰면 투구 외형으로 익힌다. 어떤 투구에든 입힐 수 있다."]
+  flavor: "여분의 다리에게서 드물게 나온다."
+  tags: [cosmetic, look_helmet]
+
+wet_rooftile:
+  name: 젖은 기와
+  category: material
+  rarity: epic
+  material: brick
+  model: material/boss/wet_rooftile
+  stack: 64
+  sell_value: 57
+  description: ["아무리 말려도 한 방울이 맺힌다. 밑구름의 등에 백 년쯤 붙어 있었다.", "밑구름에게서만 얻는 재료."]
+  tags: [material, region_boss]
+
+eaves_tile:
+  name: 처마 끝 기와
+  category: relic
+  item_level: [95, 150]
+  rarity: rolled
+  min_rarity: rare
+  material: prismarine_crystals
+  model: relic/boss/eaves_tile
+  sell_value: 25
+  implicits: [implicit_relic]
+  flavor: "해가 새겨진 막새. 해 밑에서 물이 떨어진다."
+  tags: [relic, masterwork, crafted, region_boss]
+
+look_undercloud:
+  name: 기운 종탑 모자
+  category: token
+  rarity: epic
+  material: paper
+  model: look/undercloud
+  stack: 1
+  sell_value: 200
+  description: ["무너진 종탑 첨탑을 그대로 썼다. 살짝 기운 것까지 원래 모습이다.", "쓰면 투구 외형으로 익힌다. 어떤 투구에든 입힐 수 있다."]
+  flavor: "밑구름에게서 드물게 나온다."
+  tags: [cosmetic, look_helmet]

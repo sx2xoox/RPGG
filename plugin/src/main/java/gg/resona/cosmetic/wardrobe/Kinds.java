@@ -2,6 +2,7 @@ package gg.resona.cosmetic.wardrobe;
 
 import gg.resona.item.model.ArmorType;
 import gg.resona.item.model.EquipSlot;
+import gg.resona.item.model.ItemCategory;
 import gg.resona.item.model.ItemDef;
 import gg.resona.item.model.WeaponType;
 import org.jetbrains.annotations.Nullable;
@@ -24,9 +25,36 @@ public final class Kinds {
     /** Kind of an item definition, or null when it has no wardrobe look (accessories, relics, models missing). */
     public static @Nullable String of(ItemDef d) {
         if (d == null || d.model() == null || d.category() == null) return null;
+        if (d.category() == ItemCategory.TOKEN) return trophy(d);
         if (d.slot() == EquipSlot.MAIN_HAND && d.weaponType() != null) return weapon(d.weaponType());
         if (d.slot() != null && d.slot().isArmor() && d.armorType() != null && d.equipmentAsset() != null) return armor(d.slot(), d.armorType());
         return null;
+    }
+
+    /** Head ornaments sit on any helmet, whatever its weight. */
+    public static final String ANY_HELMET = "helmet:any";
+    /** Tag of a token whose use teaches its own look: {@code look_helmet} or {@code look_<weapon type>}. */
+    public static final String LOOK_TAG = "look_";
+
+    private static @Nullable String trophy(ItemDef d) {
+        for (String t : d.tags()) {
+            if (!t.startsWith(LOOK_TAG)) continue;
+            String of = t.substring(LOOK_TAG.length());
+            if (of.equals("helmet")) return ANY_HELMET;
+            WeaponType w = WeaponType.byId(of);
+            if (w != null) return weapon(w);
+        }
+        return null;
+    }
+
+    /** Whether a look of kind {@code look} may be put on an item of kind {@code item}. */
+    public static boolean fits(String look, String item) {
+        return look.equals(item) || look.equals(ANY_HELMET) && item.startsWith("helmet:");
+    }
+
+    /** Slot a kind belongs to. */
+    public static EquipSlot slot(String kind) {
+        return kind.startsWith("weapon:") ? EquipSlot.MAIN_HAND : EquipSlot.valueOf(kind.substring(0, kind.indexOf(':')).toUpperCase(Locale.ROOT));
     }
 
     public static String weapon(WeaponType t) {

@@ -96,6 +96,8 @@ public final class CodexService implements StatProvider {
         if (ctx.mobs == null) return List.of();
         return ctx.mobs.defs().stream()
                 .filter(m -> m.codex() != null && !m.codex().isEmpty())
+                // the pieces a boss comes apart into are not animals of their own, unless someone wrote about them
+                .filter(m -> note(m.id()) != null || !gg.resona.mob.rule.RuleBook.bodies().contains(m.id()))
                 .sorted(java.util.Comparator.comparing((MobDef m) -> m.codex()).thenComparingInt(m -> m.level().min()).thenComparing(MobDef::id))
                 .toList();
     }

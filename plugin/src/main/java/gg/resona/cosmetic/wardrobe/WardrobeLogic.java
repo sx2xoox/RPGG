@@ -53,7 +53,7 @@ public final class WardrobeLogic {
             hidden = true;
         } else if (choice != null) {
             Appearance a = catalog.get(choice);
-            if (a != null && a.kind().equals(kind) && owns.test(a) && !a.items().contains(def.id())) app = a;
+            if (a != null && Kinds.fits(a.kind(), kind) && owns.test(a) && !a.items().contains(def.id())) app = a;
         }
         String model = null;
         String asset = null;
@@ -65,7 +65,7 @@ public final class WardrobeLogic {
             boolean armor = def.slot() != null && def.slot().isArmor();
             model = armor ? pack.classModel(app.model(), classId) : app.model();
             if (armor) {
-                if (def.slot() == EquipSlot.HELMET && pack.isHeadModel(model)) hide = true;
+                if (def.slot() == EquipSlot.HELMET && (app.kind().equals(Kinds.ANY_HELMET) || pack.isHeadModel(model))) hide = true;
                 else asset = app.asset() == null ? null : pack.classAsset(app.asset(), classId);
             }
         }
@@ -88,7 +88,7 @@ public final class WardrobeLogic {
     public static boolean validChoice(String kind, String choice, AppearanceCatalog catalog) {
         if (WardrobeData.HIDDEN.equals(choice)) return kind.startsWith("helmet:");
         Appearance a = catalog.get(choice);
-        return a != null && a.kind().equals(kind);
+        return a != null && Kinds.fits(a.kind(), kind);
     }
 
     /** Number of appearances owned among {@code all}. */

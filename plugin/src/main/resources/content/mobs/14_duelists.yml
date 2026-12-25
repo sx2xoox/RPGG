@@ -6,6 +6,7 @@ gudrun:
   entity: zombie
   move: stride
   rank: boss
+  tags: [duelist]
   level: [1, 100]
   weakness: lightning
   hp: 0.55
@@ -16,12 +17,14 @@ gudrun:
   color: legendary
   gold: [0, 0]
   sounds:
+    ambient: {sound: resona:mob.brigand.ambient, pitch: 0.7, volume: 0.4}
     hurt: {sound: resona:mob.brigand.hurt, pitch: 0.7, volume: 0.6}
+    death: {sound: resona:mob.brigand.hurt, pitch: 0.63, volume: 0.7}
   boss:
     arena: 14
     reset: 6
     enrage: 480
-    bar: {color: white, overlay: progress}
+    bar: {color: yellow, overlay: progress}
     intro: "넘어와 봐. 문은 열려 있으니까."
     phases:
       - at: 1.0
@@ -67,6 +70,7 @@ rinomaren:
   entity: zombie
   move: skitter
   rank: boss
+  tags: [duelist]
   level: [1, 100]
   weakness: frost
   hp: 0.5
@@ -77,12 +81,14 @@ rinomaren:
   color: legendary
   gold: [0, 0]
   sounds:
+    ambient: {sound: resona:mob.brigand.ambient, pitch: 1.15, volume: 0.4}
     hurt: {sound: resona:mob.brigand.hurt, pitch: 1.15, volume: 0.6}
+    death: {sound: resona:mob.brigand.hurt, pitch: 1.03, volume: 0.7}
   boss:
     arena: 14
     reset: 6
     enrage: 480
-    bar: {color: white, overlay: progress}
+    bar: {color: yellow, overlay: progress}
     intro: "한 발에 얼만 줄 아세요? 안 피하셨으면 좋겠는데."
     phases:
       - at: 1.0
@@ -96,7 +102,7 @@ rinomaren:
         abilities:
           - {id: shot, type: signature, script: shot, cooldown: 4, initial_cooldown: 1, cast: 0.1, length: 20, width: 0.5, coefficient: 1.0, range: [5, 24]}
           - {id: back_shot, type: signature, script: back, cooldown: 9, initial_cooldown: 3, cast: 0.1, length: 16, width: 0.5, count: 3, spread: 36, coefficient: 0.8, range: [0, 7], priority: 2}
-          - {id: snare, type: signature, script: snare, cooldown: 15, initial_cooldown: 6, cast: 0.1, radius: 1.6, count: 2, coefficient: 0.7, effect: {id: slow, seconds: 2}}
+          - {id: snare, type: signature, script: snare, cooldown: 15, initial_cooldown: 6, cast: 0.1, radius: 1.6, count: 2, coefficient: 0.7, effect: {id: bind, seconds: 1}}
       - at: 0.5
         say: "됐어요, 화살은. 이쪽이 더 싸거든요."
         frames:
@@ -128,6 +134,7 @@ isolde:
   entity: zombie
   move: stride
   rank: boss
+  tags: [duelist]
   level: [1, 100]
   weakness: physical
   hp: 0.5
@@ -138,12 +145,14 @@ isolde:
   color: legendary
   gold: [0, 0]
   sounds:
+    ambient: {sound: resona:mob.crone.ambient, pitch: 1.25, volume: 0.4}
     hurt: {sound: resona:mob.crone.hurt, pitch: 1.25, volume: 0.6}
+    death: {sound: resona:mob.crone.hurt, pitch: 1.12, volume: 0.7}
   boss:
     arena: 14
     reset: 6
     enrage: 480
-    bar: {color: white, overlay: progress}
+    bar: {color: yellow, overlay: progress}
     intro: "첫째 줄부터 읽습니다. 잘 들으세요."
     phases:
       - at: 1.0
@@ -191,6 +200,7 @@ ottma:
   entity: zombie
   move: lumber
   rank: boss
+  tags: [duelist]
   level: [1, 100]
   weakness: void
   hp: 0.62
@@ -201,12 +211,14 @@ ottma:
   color: legendary
   gold: [0, 0]
   sounds:
+    ambient: {sound: resona:mob.toad.ambient, pitch: 0.7, volume: 0.4}
     hurt: {sound: resona:mob.toad.hurt, pitch: 0.7, volume: 0.6}
+    death: {sound: resona:mob.toad.hurt, pitch: 0.63, volume: 0.7}
   boss:
     arena: 14
     reset: 6
     enrage: 480
-    bar: {color: white, overlay: progress}
+    bar: {color: yellow, overlay: progress}
     intro: "어? 뭐라고? …싸우자고? 그래, 그래."
     phases:
       - at: 1.0
@@ -252,6 +264,7 @@ camillo:
   entity: zombie
   move: stride
   rank: boss
+  tags: [duelist]
   level: [1, 100]
   weakness: holy
   hp: 0.56
@@ -262,12 +275,14 @@ camillo:
   color: legendary
   gold: [0, 0]
   sounds:
+    ambient: {sound: resona:mob.brigand.ambient, pitch: 0.85, volume: 0.4}
     hurt: {sound: resona:mob.brigand.hurt, pitch: 0.85, volume: 0.6}
+    death: {sound: resona:mob.brigand.hurt, pitch: 0.77, volume: 0.7}
   boss:
     arena: 14
     reset: 6
     enrage: 480
-    bar: {color: white, overlay: progress}
+    bar: {color: yellow, overlay: progress}
     intro: "가만있어. 금방 끌어다 줄게."
     phases:
       - at: 1.0
@@ -313,6 +328,7 @@ ransha:
   entity: zombie
   move: prowl
   rank: boss
+  tags: [duelist]
   level: [1, 100]
   weakness: fire
   hp: 0.5
@@ -323,12 +339,14 @@ ransha:
   color: legendary
   gold: [0, 0]
   sounds:
+    ambient: {sound: resona:mob.whisper.ambient, pitch: 1.2, volume: 0.4}
     hurt: {sound: resona:mob.whisper.hurt, pitch: 1.2, volume: 0.6}
+    death: {sound: resona:mob.whisper.hurt, pitch: 1.08, volume: 0.7}
   boss:
     arena: 14
     reset: 6
     enrage: 480
-    bar: {color: white, overlay: progress}
+    bar: {color: yellow, overlay: progress}
     intro: "방금 그 발, 다시 해 봐. 마음에 들었어."
     phases:
       - at: 1.0

@@ -1,0 +1,113 @@
+# 지역 보스 전리품(docs/modules/region_bosses.md). region_<몬스터>: 하루 첫 번째, _again: 그날 두 번째부터(재료만).
+
+region_plowbadger:
+  pools:
+  - entries:
+    - {type: table, id: zone_fields_boss}
+  - rolls: 2
+    entries:
+    - {type: item, id: broken_share, weight: 1}
+  - chance: 0.05
+    entries:
+    - {type: item, id: look_plowbadger, weight: 1}
+
+region_plowbadger_again:
+  pools:
+  - entries:
+    - {type: item, id: broken_share, weight: 1}
+
+region_nailback:
+  pools:
+  - entries:
+    - {type: table, id: zone_rustwood_boss}
+  - rolls: 2
+    entries:
+    - {type: item, id: iron_quill, weight: 1}
+  - chance: 0.05
+    entries:
+    - {type: item, id: look_nailback, weight: 1}
+
+region_nailback_again:
+  pools:
+  - entries:
+    - {type: item, id: iron_quill, weight: 1}
+
+region_emptyshadow:
+  pools:
+  - entries:
+    - {type: table, id: zone_dunes_boss}
+  - rolls: 2
+    entries:
+    - {type: item, id: glass_whisker, weight: 1}
+  - chance: 0.05
+    entries:
+    - {type: item, id: look_emptyshadow, weight: 1}
+
+region_emptyshadow_again:
+  pools:
+  - entries:
+    - {type: item, id: glass_whisker, weight: 1}
+
+region_soundowl:
+  pools:
+  - entries:
+    - {type: table, id: zone_tundra_boss}
+  - rolls: 2
+    entries:
+    - {type: item, id: wrapped_bell, weight: 1}
+  - chance: 0.05
+    entries:
+    - {type: item, id: look_soundowl, weight: 1}
+
+region_soundowl_again:
+  pools:
+  - entries:
+    - {type: item, id: wrapped_bell, weight: 1}
+
+region_coldember:
+  pools:
+  - entries:
+    - {type: table, id: zone_mire_boss}
+  - rolls: 2
+    entries:
+    - {type: item, id: live_charcoal, weight: 1}
+  - chance: 0.05
+    entries:
+    - {type: item, id: look_coldember, weight: 1}
+
+region_coldember_again:
+  pools:
+  - entries:
+    - {type: item, id: live_charcoal, weight: 1}
+
+region_spareleg:
+  pools:
+  - entries:
+    - {type: table, id: zone_deep_boss}
+  - rolls: 2
+    entries:
+    - {type: item, id: false_plank, weight: 1}
+  - chance: 0.05
+    entries:
+    - {type: item, id: look_spareleg, weight: 1}
+
+region_spareleg_again:
+  pools:
+  - entries:
+    - {type: item, id: false_plank, weight: 1}
+
+region_undercloud:
+  pools:
+  - entries:
+    - {type: table, id: zone_belfry_boss}
+  - rolls: 2
+    entries:
+    - {type: item, id: wet_rooftile, weight: 1}
+  - chance: 0.05
+    entries:
+    - {type: item, id: look_undercloud, weight: 1}
+
+region_undercloud_again:
+  pools:
+  - entries:
+    - {type: item, id: wet_rooftile, weight: 1}

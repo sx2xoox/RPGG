@@ -68,7 +68,7 @@ public final class MobContentValidator {
             String t = m.loot().tables().get(r);
             if (t != null && !refs.lootTable(t)) issues.error(w + ".loot", "unknown loot table '" + t + "'");
         }
-        if (m.loot().isEmpty() && m.rank() != MobRank.NORMAL) {
+        if (m.loot().isEmpty() && m.rank() != MobRank.NORMAL && !m.tags().contains("duelist") && !gg.resona.mob.rule.RuleBook.bodies().contains(m.id())) {
             issues.warn(w + ".loot", "rank " + m.rank().name().toLowerCase() + " without a loot table drops nothing");
         }
         for (var e : m.equipment().entrySet()) {

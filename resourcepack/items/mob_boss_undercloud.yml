@@ -180,6 +180,96 @@ items:
     model: mob_body/undercloud_roof_rm_p2_rise
     textures: {"0": {png: item/mob_body/undercloud_roof_rm.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm:
+    type: model
+    model: mob_body/undercloud_spire_rm
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_a:
+    type: model
+    model: mob_body/undercloud_spire_rm_a
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_b:
+    type: model
+    model: mob_body/undercloud_spire_rm_b
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_atk:
+    type: model
+    model: mob_body/undercloud_spire_rm_atk
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_cast:
+    type: model
+    model: mob_body/undercloud_spire_rm_cast
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_atk_wind:
+    type: model
+    model: mob_body/undercloud_spire_rm_atk_wind
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_atk_in:
+    type: model
+    model: mob_body/undercloud_spire_rm_atk_in
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_low:
+    type: model
+    model: mob_body/undercloud_spire_rm_low
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_rise:
+    type: model
+    model: mob_body/undercloud_spire_rm_rise
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_a:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_a
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_b:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_b
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_atk:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_atk
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_cast:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_cast
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_atk_wind:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_atk_in:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_low:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_low
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/undercloud_spire_rm_p2_rise:
+    type: model
+    model: mob_body/undercloud_spire_rm_p2_rise
+    textures: {"0": {png: item/mob_body/undercloud_spire_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
   mob_body/undercloud_wingr_rm:
     type: model
     model: mob_body/undercloud_wingr_rm
