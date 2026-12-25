@@ -544,7 +544,7 @@ def generate(ctx):
     declare(ctx, cfg, art)
 
 
-MARKERS = ("party", "waypoint", "danger", "treasure", "event", "quest", "quest_main")
+MARKERS = ("party", "waypoint", "danger", "world_boss", "treasure", "event", "quest", "quest_main")
 ORIGIN = 39                  # a glyph with ascent 39 has its top on the panel's first row (book line y 32 + 7)
 
 

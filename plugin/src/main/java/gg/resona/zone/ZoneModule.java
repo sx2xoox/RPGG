@@ -6,6 +6,8 @@ import gg.resona.combat.hook.PvpRule;
 import gg.resona.core.content.ContentIssues;
 import gg.resona.core.content.ContentRegistry;
 import gg.resona.core.module.RpgModule;
+import gg.resona.core.text.Messages;
+import gg.resona.core.text.Text;
 import gg.resona.mob.MobService;
 import gg.resona.mob.hook.ZoneArea;
 import gg.resona.mob.hook.ZoneLookup;
@@ -23,11 +25,16 @@ import gg.resona.zone.map.MapViews;
 import gg.resona.zone.map.WorldMapService;
 import gg.resona.zone.model.ZoneDef;
 import gg.resona.zone.model.ZoneType;
+import gg.resona.zone.logic.Compass;
 import gg.resona.zone.runtime.CombatRules;
 import gg.resona.zone.runtime.HubManager;
 import gg.resona.zone.runtime.WorldRules;
 import gg.resona.zone.runtime.ZoneTracker;
+import gg.resona.zone.terrain.TerrainRaster;
+import gg.resona.zone.terrain.TerrainService;
+import gg.resona.zone.terrain.WorldBootstrap;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Registry;
@@ -188,6 +195,25 @@ public final class ZoneModule implements RpgModule {
             }
 
             @Override
+            public Component fromShrine(Location at) {
+                WaystoneDef best = null;
+                double dist = Double.MAX_VALUE;
+                for (WaystoneDef d : waystones.waystones()) {
+                    if (d.world() != null ? !d.world().equals(at.getWorld().getName()) : at.getWorld() != plugin.mainWorld()) continue;
+                    double r = Math.hypot(at.getX() - d.x(), at.getZ() - d.z());
+                    if (r < dist) {
+                        best = d;
+                        dist = r;
+                    }
+                }
+                if (best == null) return null;
+                String wind = Compass.WINDS[Compass.wind8(Compass.bearing(best.x(), best.z(), at.getX(), at.getZ()))];
+                return Messages.get("zone.from_shrine", Text.ph("name", Text.mm(best.name())),
+                        Text.ph("direction", Messages.get("zone.compass." + wind)),
+                        Text.ph("distance", Math.max(10, Math.round(dist / 10) * 10)));
+            }
+
+            @Override
             public ZoneArea area(String zone) {
                 ZoneDef z = zones.zone(zone).orElse(null);
                 if (z == null) return null;
@@ -209,9 +235,31 @@ public final class ZoneModule implements RpgModule {
                     public double[] sample(RandomGenerator rng) {
                         return z.shape().sample(rng);
                     }
+
+                    @Override
+                    public double relief(double x, double zz, double radius) {
+                        TerrainRaster raster = raster(w);
+                        return raster == null ? 0 : raster.relief(x, zz, radius);
+                    }
+
+                    @Override
+                    public boolean onGround(double x, double y, double zz) {
+                        TerrainRaster raster = raster(w);
+                        return raster == null
+                                || Math.abs(y - raster.ground((int) Math.floor(x), (int) Math.floor(zz))) <= ON_GROUND;
+                    }
                 };
             }
         });
+    }
+
+    /** Blocks a floor may lie off the terrain raster (one sample per 4×4 cell) and still be the natural ground. */
+    private static final int ON_GROUND = 5;
+
+    /** The terrain raster of the main world; null for any other world. */
+    private static TerrainRaster raster(World w) {
+        TerrainService t = WorldBootstrap.service();
+        return t != null && t.world() == w ? t.raster() : null;
     }
 
     /** The id the mob module knows a zone by: its first alias (spawn group ids), else the zone id. */

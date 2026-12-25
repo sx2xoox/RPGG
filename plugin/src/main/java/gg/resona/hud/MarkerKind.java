@@ -8,6 +8,8 @@ public enum MarkerKind {
     WAYPOINT,
     /** Danger or boss: violet diamond. */
     DANGER,
+    /** World boss, or the place where one is about to appear: horned crimson skull. */
+    WORLD_BOSS,
     /** Buried treasure of a decoded treasure map: brown-gold cross (adventure module). */
     TREASURE,
     /** Open-world event (shard fall, invasion, caravan, rare monster, merchant): gold bell (adventure module). */

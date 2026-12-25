@@ -66,6 +66,7 @@ hud:
       quest: "  <c:dim>·</c:dim>  <c:legendary>목표</c:legendary> <c:text><dir> <distance>m</c:text>"
       quest_main: "  <c:dim>·</c:dim>  <c:gold><bold>메인 목표</bold></c:gold> <c:text><dir> <distance>m</c:text>"
       danger: "  <c:dim>·</c:dim>  <c:epic>위험</c:epic> <c:text><dir> <distance>m</c:text>"
+      world_boss: "  <c:dim>·</c:dim>  <c:error>월드 보스</c:error> <c:text><dir> <distance>m</c:text>"
       waypoint: "  <c:dim>·</c:dim>  <c:info>지점</c:info> <c:text><dir> <distance>m</c:text>"
       party: "  <c:dim>·</c:dim>  <c:success>동료</c:success> <c:text><dir> <distance>m</c:text>"
       treasure: "  <c:dim>·</c:dim>  <c:gold>보물</c:gold> <c:text><dir> <distance>m</c:text>"

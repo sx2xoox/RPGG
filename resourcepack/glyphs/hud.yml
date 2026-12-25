@@ -73,6 +73,7 @@ glyphs:
   hud.compass.tick_major: {gen: hud.compass.tick_major, ascent: 10, preview_group: hud.compass}
   hud.compass.w: {gen: hud.compass.w, ascent: 10, preview_group: hud.compass}
   hud.compass.waypoint: {gen: hud.compass.waypoint, ascent: 10, preview_group: hud.compass}
+  hud.compass.world_boss: {gen: hud.compass.world_boss, ascent: 10, preview_group: hud.compass}
   hud.font.0: {gen: hud.font.0, ascent: 6, variants: {bar: {ascent: -25}, skill: {ascent: -5}, stack: {ascent: 8}, boss: {ascent: -9}}, preview_group: hud.font}
   hud.font.1: {gen: hud.font.1, ascent: 6, variants: {bar: {ascent: -25}, skill: {ascent: -5}, stack: {ascent: 8}, boss: {ascent: -9}}, preview_group: hud.font}
   hud.font.2: {gen: hud.font.2, ascent: 6, variants: {bar: {ascent: -25}, skill: {ascent: -5}, stack: {ascent: 8}, boss: {ascent: -9}}, preview_group: hud.font}

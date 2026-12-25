@@ -23,6 +23,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -231,7 +232,7 @@ public final class SpawnDirector {
     }
 
     /** Feet Y on the surface column, or null for water/lava/leaves/unsafe floors. */
-    private static Integer surface(World w, int x, int z) {
+    public static Integer surface(World w, int x, int z) {
         int top = w.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
         Block floor = w.getBlockAt(x, top, z);
         if (!safeFloor(floor)) return null;
@@ -251,11 +252,11 @@ public final class SpawnDirector {
         if (!b.isSolid() || b.isLiquid()) return false;
         Material t = b.getType();
         return t != Material.MAGMA_BLOCK && t != Material.CACTUS && t != Material.CAMPFIRE && t != Material.SOUL_CAMPFIRE
-                && t != Material.POWDER_SNOW && t != Material.SWEET_BERRY_BUSH && !t.name().endsWith("_LEAVES")
+                && t != Material.POWDER_SNOW && t != Material.SWEET_BERRY_BUSH && !t.name().endsWith("_LEAVES") && !Tag.LOGS.isTagged(t)
                 && t != Material.BARRIER;
     }
 
-    private static boolean clear(World w, int x, int y, int z, int height) {
+    public static boolean clear(World w, int x, int y, int z, int height) {
         for (int i = 0; i < height; i++) {
             if (!MobEngine.passable(w.getBlockAt(x, y + i, z))) return false;
         }

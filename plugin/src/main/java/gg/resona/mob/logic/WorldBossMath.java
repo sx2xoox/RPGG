@@ -4,8 +4,12 @@ import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import java.util.random.RandomGenerator;
 
 /** World boss scheduling and scaling (pure). */
 public final class WorldBossMath {
@@ -16,6 +20,33 @@ public final class WorldBossMath {
     public static double healthScale(int participants, double perExtra, double cap) {
         if (participants <= 1) return 1;
         return Math.min(Math.max(1, cap), 1 + perExtra * (participants - 1));
+    }
+
+    /**
+     * The announcement due {@code left} seconds before the spawn: the smallest mark already reached, or 0 when it was
+     * sent before. A server started late in the countdown so announces once, not once per missed mark.
+     */
+    public static int dueMark(long left, List<Integer> marks, Set<Integer> sent) {
+        int due = 0;
+        for (int m : marks) if (left <= m && (due == 0 || m < due)) due = m;
+        return due == 0 || sent.contains(due) ? 0 : due;
+    }
+
+    /** One random point of a zone and the height difference of the ground around it. */
+    public record Spot(double x, double z, double relief) {
+    }
+
+    /**
+     * Up to {@code limit} places for a world boss, in the order to try them: the flattest quarter of the usable points
+     * (finite relief) shuffled, so the boss does not return to the one flattest field every day, then the rest from
+     * flat to steep.
+     */
+    public static List<Spot> rank(List<Spot> spots, int limit, RandomGenerator rng) {
+        List<Spot> usable = new ArrayList<>(spots);
+        usable.removeIf(s -> !Double.isFinite(s.relief()));
+        usable.sort(Comparator.comparingDouble(Spot::relief));
+        for (int i = Math.ceilDiv(usable.size(), 4) - 1; i > 0; i--) Collections.swap(usable, i, rng.nextInt(i + 1));
+        return List.copyOf(usable.subList(0, Math.min(limit, usable.size())));
     }
 
     /**

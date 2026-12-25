@@ -7,6 +7,7 @@ import gg.resona.clazz.menu.SkillMenu;
 import gg.resona.core.action.ActionRegistry;
 import gg.resona.core.module.RpgModule;
 import gg.resona.hud.HudService;
+import gg.resona.hud.MarkerKind;
 import gg.resona.hud.MarkerView;
 import gg.resona.hud.dialogue.HudDialogues;
 import gg.resona.profile.PlayerSession;
@@ -169,7 +170,9 @@ public final class ClientModule implements RpgModule, Listener, PluginMessageLis
         for (MarkerView m : hud.markerViews(p)) {
             Location at = m.location();
             if (at.getWorld() != p.getWorld()) continue;
-            dots.add(new ClientProtocol.Dot("marker_" + m.kind().id(), at.getBlockX(), at.getBlockZ(), m.entity()));
+            // the icons sit in the mod jar and released mods have none for a world boss
+            MarkerKind kind = m.kind() == MarkerKind.WORLD_BOSS ? MarkerKind.DANGER : m.kind();
+            dots.add(new ClientProtocol.Dot("marker_" + kind.id(), at.getBlockX(), at.getBlockZ(), m.entity()));
         }
         boolean armed = plugin.services().find(ClassService.class).map(c -> c.heldFamily(s) != null).orElse(false);
         return ClientProtocol.map(true, armed, dots);

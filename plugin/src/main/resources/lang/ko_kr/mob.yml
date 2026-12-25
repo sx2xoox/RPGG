@@ -95,6 +95,8 @@ mob:
   worldboss:
     soon: "<prefix><c:warning>월드 보스</c:warning> <name> <c:muted>출현까지</c:muted> <c:text><time></c:text> <c:muted>· <where></c:muted>"
     spawned: "<prefix><c:warning>월드 보스 출현</c:warning> <name> <c:muted>· <where></c:muted>"
+    # 자리가 정해진 뒤 두 공지 바로 아래에 붙는 줄. <shrine>은 가까운 신전에서 본 방향과 거리.
+    place: "  <c:text><shrine></c:text> <c:dim>·</c:dim> <c:muted><coords></c:muted>"
     expired: "<prefix><name> <c:muted>퇴각 · 제한 시간 초과</c:muted>"
     defeated: "<prefix><c:success>월드 보스 처치</c:success> <name>"
     rank_line: "  <c:gold><place>.</c:gold> <c:text><player></c:text> <c:muted><damage> · <share></c:muted>"

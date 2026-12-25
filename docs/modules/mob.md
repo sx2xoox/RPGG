@@ -49,7 +49,8 @@ MobService mobs = plugin.services().require(MobService.class);
 | `affix(id)` / `affixes()` | 접사 정의 조회 |
 | `group(id)` / `groups()` | 생성 그룹 조회 |
 | `spawn(id, location, level, SpawnOptions)` → `Optional<MobView>` | 커스텀 몬스터 생성. id 불명·청크 미로드·취소 시 빈 값 |
-| `startWorldBoss(mobId)` | 설정된 월드 보스 즉시 출현(공지 포함). 이미 살아 있으면 false |
+| `startWorldBoss(mobId)` | 설정된 월드 보스 출현(공지 포함, 자리를 고르느라 1~2초 뒤). 이미 살아 있으면 false |
+| `worldBosses()` | 살아 있거나 자리가 공지된 월드 보스: 이름, 레벨, 위치, 출현·퇴각 시각 |
 | `despawn(entity)` | 보상 없이 제거. 커스텀 몬스터가 아니면 false |
 | `killAll(center, radius)` | 반경 내 제거(반경 ≤ 0 = 전부), 제거 수 반환 |
 | `despawnTagged(tag)` | `SpawnOptions.tag` 가 같은 개체 전부 제거(균열·던전 정리) |
@@ -415,6 +416,10 @@ fields_wilds:
 - **전리품.** 수혜자마다 개인 굴림(`ItemService` 전리품 테이블, 소유권 있는 바닥 드롭). 보스는 기여 `loot_share`(5%) 이상만.
 - **활동 이벤트.** `RpgActivityEvent(KILL, mobId, 1, {rank, zone, tag})`, 월드 보스는 추가로 `WORLD_BOSS`(amount = 순위).
 - **월드 보스.** `world-boss.bosses[].times`(Asia/Seoul) 또는 `interval-minutes` 마다 출현(`days: [MONDAY, ...]` 를 주면 그 요일의 `times` 만, 비우면 매일), 5분·1분 전 전체 공지, 출현 공지,
+  자리는 첫 공지 20초 전에 정한다: 지역 안 무작위 96곳 중 마을·투기장·균열 입구에서 48블록 넘게 떨어지고 반경 24블록에 물이 없는 곳을
+  평평한 순으로 추려(가장 평평한 1/4은 섞는다) 앞의 12곳을 블록 단위로 확인한다(안전한 자연 바닥, 머리 위 공간). 공지마다 가까운 신전에서 본
+  방향·거리와 좌표가 붙고, 첫 공지부터 처치·퇴각까지 모든 플레이어의 나침반과 세계 지도에 `WORLD_BOSS` 표식이 선다
+  (지도 설명: 이름, 레벨, 출현·퇴각까지 남은 시간). `MobService.worldBosses()` 가 같은 정보를 준다. 서버가 늦게 켜져 공지 시점을 지났으면 한 번만 알린다.
   참가자(64블록) 1명 추가마다 체력 +25%(최대 8배, 증가만), 30분 내 미처치 시 퇴각, 처치 시 상위 10명 피해 순위 공지.
   다음 출현 시각은 메모리에만 있어 재시작 시 다시 계산된다(놓친 회차를 소급 소환하지 않음).
 

@@ -76,6 +76,34 @@ class ZoneContentTest {
         assertTrue(!c.zones.get("uncharted").rules().enterable());
     }
 
+    /** Every zone with a world boss offers enough dry, fairly flat fields clear of towns and lairs, in every draw. */
+    @Test
+    void worldBossZonesHaveOpenGround() {
+        ZoneIndex resona = new ZoneIndex(c.zones.values(), "resona", 4096);
+        var raster = new gg.resona.zone.terrain.TerrainRaster(new gg.resona.zone.terrain.TerrainModel(WorldLayout.bundled()));
+        for (String id : List.of("hushed_tundra", "rustwood", "glass_dunes", "ashen_mire", "hollow_deep")) {
+            ZoneDef z = c.zones.get(id);
+            for (int seed = 0; seed < 6; seed++) {
+                Random rng = new Random(seed);
+                var spots = new java.util.ArrayList<gg.resona.mob.logic.WorldBossMath.Spot>();
+                for (int i = 0; i < 96; i++) {
+                    double[] at = z.shape().sample(rng);
+                    boolean inside = resona.resolveColumn("resona", at[0], at[1]) == z;
+                    for (int k = 0; k < 8; k++) {
+                        double a = Math.PI / 4 * k;
+                        inside &= resona.resolveColumn("resona", at[0] + Math.cos(a) * 48, at[1] + Math.sin(a) * 48) == z;
+                    }
+                    if (inside) spots.add(new gg.resona.mob.logic.WorldBossMath.Spot(at[0], at[1], raster.relief(at[0], at[1], 24)));
+                }
+                var best = gg.resona.mob.logic.WorldBossMath.rank(spots, 12, rng);
+                System.out.println(id + " " + spots.size() + " inside, relief " + best.stream().map(s -> Math.round(s.relief())).toList()
+                        + " first " + Math.round(best.getFirst().x()) + "," + Math.round(best.getFirst().z()));
+                assertEquals(12, best.size(), id);
+                assertTrue(best.getFirst().relief() <= 16, id + " starts on a slope of " + best.getFirst().relief());
+            }
+        }
+    }
+
     @Test
     void everyColumnResolvesToExactlyOneOwner() {
         // The uncharted complement owns every column no region claims, so the whole plane resolves.

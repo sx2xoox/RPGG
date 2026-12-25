@@ -113,9 +113,6 @@ def build_row_sheet(ctx: BuildContext, sheet: dict, font_providers: dict, glyph_
     names = sorted(glyphs)
     cols = 12
     names_by_row = [names[i:i + cols] for i in range(0, len(names), cols)]
-    if len(names) % cols:
-        ctx.error(f"{font}: a row sheet needs a multiple of {cols} glyphs, got {len(names)}")
-        return
     seq = codepoint_seq()
     chars = [chr(next(seq)) for _ in names]
     for name, ch in zip(names, chars):
@@ -144,7 +141,7 @@ def build_row_sheet(ctx: BuildContext, sheet: dict, font_providers: dict, glyph_
             ctx.put_png(path, im)
         font_providers[f"{font}_y{top}"] = [(ord(chars[0]), {
             "type": "bitmap", "file": f"{NS}:{rel}.png", "ascent": ascent, "height": height, 
-            "chars": ["".join(chars[i:i + cols]) for i in range(0, len(chars), cols)]})]
+            "chars": ["".join(chars[i:i + cols]).ljust(cols, "\0") for i in range(0, len(chars), cols)]})]   # \0 = empty cell
 
 
 def build_glyph_fonts(ctx: BuildContext):

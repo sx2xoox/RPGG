@@ -173,6 +173,22 @@ public final class TerrainRaster {
         return k >= 0 && sky[k] != 0;
     }
 
+    /** Height difference of the ground within {@code radius}; infinity when the circle holds water or leaves the map. */
+    public double relief(double x, double z, double radius) {
+        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+        for (double dx = -radius; dx <= radius; dx += CELL) {
+            for (double dz = -radius; dz <= radius; dz += CELL) {
+                if (dx * dx + dz * dz > radius * radius) continue;
+                int bx = (int) Math.floor(x + dx), bz = (int) Math.floor(z + dz);
+                if (wet(bx, bz)) return Double.POSITIVE_INFINITY;
+                int y = ground(bx, bz);
+                lo = Math.min(lo, y);
+                hi = Math.max(hi, y);
+            }
+        }
+        return hi - lo;
+    }
+
     public long bytes() {
         return (long) w * h * 6;
     }

@@ -189,6 +189,33 @@ class MobLogicTest {
     }
 
     @Test
+    void worldBossAnnouncesEachMarkOnceAndNeverTwoTogether() {
+        var marks = List.of(300, 60);
+        assertEquals(0, WorldBossMath.dueMark(301, marks, java.util.Set.of()));
+        assertEquals(300, WorldBossMath.dueMark(300, marks, java.util.Set.of()));
+        assertEquals(0, WorldBossMath.dueMark(200, marks, java.util.Set.of(300)));
+        assertEquals(60, WorldBossMath.dueMark(60, marks, java.util.Set.of(300)));
+        assertEquals(60, WorldBossMath.dueMark(40, marks, java.util.Set.of())); // server started 40 s before
+        assertEquals(0, WorldBossMath.dueMark(10, marks, java.util.Set.of(300, 60)));
+    }
+
+    @Test
+    void worldBossPlacesAreDryAndFlatFirst() {
+        List<WorldBossMath.Spot> spots = new java.util.ArrayList<>();
+        for (int i = 0; i < 40; i++) spots.add(new WorldBossMath.Spot(i, 0, i % 5 == 0 ? Double.POSITIVE_INFINITY : i));
+        var firsts = new java.util.HashSet<Double>();
+        for (int seed = 0; seed < 50; seed++) {
+            var ranked = WorldBossMath.rank(spots, 12, new java.util.Random(seed));
+            assertEquals(12, ranked.size());
+            assertTrue(ranked.stream().allMatch(s -> Double.isFinite(s.relief())));
+            assertTrue(ranked.getFirst().relief() <= 9); // 32 dry spots: the flattest eight come first
+            firsts.add(ranked.getFirst().x());
+        }
+        assertTrue(firsts.size() > 4, "the same field every day");
+        assertTrue(WorldBossMath.rank(List.of(), 12, new java.util.Random(1)).isEmpty());
+    }
+
+    @Test
     void worldBossScheduleFindsNextDailyTime() {
         ZoneId seoul = ZoneId.of("Asia/Seoul");
         List<LocalTime> times = List.of(LocalTime.of(13, 0), LocalTime.of(20, 30));

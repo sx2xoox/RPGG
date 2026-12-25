@@ -111,6 +111,8 @@ zone:
     "sw": "남서"
     "w": "서"
     "nw": "북서"
+  # 가까운 신전에서 본 위치 (월드 보스 공지)
+  from_shrine: "<name>에서 <direction>쪽 <distance>m"
 
   # ---------------------------------------------------------------- 관리 명령 (/rpgzone)
   cmd:
@@ -170,6 +172,9 @@ map:
     party: "<c:success>파티원</c:success>"
     waypoint: "<c:secondary>목적지</c:secondary>"
     danger: "<c:accent>위험</c:accent>"
+    world_boss: "<c:warning>월드 보스</c:warning>"
+    world_boss_soon: "<c:warning>월드 보스</c:warning> <c:muted>출현까지</c:muted> <c:text><time></c:text>"
+    world_boss_live: "<c:warning>월드 보스</c:warning> <c:muted>퇴각까지</c:muted> <c:text><time></c:text>"
     treasure: "<c:gold>보물 지도의 표시</c:gold>"
     event: "<c:primary>진행 중인 사건</c:primary>"
     quest: "<c:warning>퀘스트 목적지</c:warning>"

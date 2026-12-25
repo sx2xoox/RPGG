@@ -715,6 +715,16 @@ def marker(pal, ramp, glyph=None, r=3) -> Image.Image:
     return cv.image()
 
 
+def world_boss_marker(pal) -> Image.Image:
+    """World boss: a crimson skull under wide gold horns, 11x9. The lair pin of the world map is its small cousin."""
+    cv = cmp_canvas(pal, 11)
+    paint_grid(cv, ["oo.......oo", "oGo.....oGo", "oGgoooooggo", ".oggHhhggo.", "..oHhhhho..", "..owohowo..",
+                    "..ohhohdo..", "...owdwo...", "....ooo...."],
+               {"o": "ink.1", "G": "gold.5", "g": "gold.3", "H": "hp.3", "h": "hp.2", "d": "hp.1", "w": "parch.5"},
+               0, CMP_TOP + 1)
+    return cv.image()
+
+
 def party_marker(pal) -> Image.Image:
     """Party member: 5x5 round lime bead (rounder and smaller than the diamond objective markers)."""
     cv = cmp_canvas(pal, 5)
@@ -1073,6 +1083,7 @@ def build_all(pal) -> dict:
     ], r=4), "compass")
     put("hud.compass.waypoint", marker(pal, "cyan"), "compass")
     put("hud.compass.danger", marker(pal, "vio"), "compass")
+    put("hud.compass.world_boss", world_boss_marker(pal), "compass")
     put("hud.compass.party", party_marker(pal), "compass")
     put("hud.compass.above", chevron(pal, True), "compass")
     put("hud.compass.below", chevron(pal, False), "compass")

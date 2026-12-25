@@ -1,5 +1,6 @@
 package gg.resona.mob;
 
+import gg.resona.mob.boss.WorldBossScheduler;
 import gg.resona.mob.hook.BossBarHook;
 import gg.resona.mob.hook.RewardPolicy;
 import gg.resona.mob.hook.ZoneLookup;
@@ -84,7 +85,12 @@ public final class MobService {
 
     /** Spawns a configured world boss now (same as {@code /rpgmob boss start}). */
     public boolean startWorldBoss(String mobId) {
-        return engine.worldBosses.start(mobId, null);
+        return engine.worldBosses.start(mobId);
+    }
+
+    /** World bosses alive now or announced with their place, for maps and trackers. */
+    public List<WorldBossScheduler.Sighting> worldBosses() {
+        return engine.worldBosses.sightings();
     }
 
     /** Removes a custom mob without rewards. False for foreign entities. */

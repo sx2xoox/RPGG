@@ -17,6 +17,8 @@ import gg.resona.zone.ZoneService;
 import gg.resona.zone.logic.Compass;
 import gg.resona.zone.model.PoiDef;
 import gg.resona.zone.model.WaystoneDef;
+import gg.resona.mob.MobService;
+import gg.resona.mob.boss.WorldBossScheduler;
 import gg.resona.zone.model.ZoneDef;
 import gg.resona.zone.model.ZoneType;
 import gg.resona.zone.terrain.TerrainService;
@@ -328,6 +330,7 @@ public final class WorldMapService {
         if (hud == null) return;
         List<MarkerView> all = new ArrayList<>(hud.markerViews(p));
         all.sort(java.util.Comparator.comparing(MarkerView::kind));
+        List<WorldBossScheduler.Sighting> bosses = plugin.services().find(MobService.class).map(MobService::worldBosses).orElse(List.of());
         for (MarkerView m : all) {
             if (m.location().getWorld() != plugin.mainWorld()) continue;
             Component name = null;
@@ -340,6 +343,12 @@ public final class WorldMapService {
                         .orElse(null);
             }
             Component kind = Messages.get("map.marker." + m.kind().id());
+            for (WorldBossScheduler.Sighting b : bosses) {
+                if (!m.id().equals(WorldBossScheduler.MARKER + b.mob())) continue;
+                name = b.name().append(Component.text(" Lv." + b.level(), Palette.MUTED));
+                kind = Messages.get(b.entity() == null ? "map.marker.world_boss_soon" : "map.marker.world_boss_live",
+                        Text.ph("time", WorldBossScheduler.time(Math.max(1, (b.until() - System.currentTimeMillis()) / 1000))));
+            }
             add(out, p, v, null, "map.marker." + m.kind().id(), 11, m.kind() != MarkerKind.PARTY,
                     name == null ? kind : name.appendNewline().append(kind), m.location());
         }

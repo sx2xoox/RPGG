@@ -1,6 +1,8 @@
 package gg.resona.mob.hook;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Zone geometry supplied by the zone module ({@code MobService.zoneLookup}). Until one is registered the mob module
@@ -20,5 +22,10 @@ public interface ZoneLookup {
      */
     default int levelAt(Location location) {
         return 0;
+    }
+
+    /** Where a location lies as seen from the nearest shrine ("name, direction, distance"), or null without one. */
+    default @Nullable Component fromShrine(Location location) {
+        return null;
     }
 }

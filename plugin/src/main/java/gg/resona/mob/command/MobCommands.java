@@ -203,7 +203,7 @@ public final class MobCommands {
         boolean scheduled = false;
         for (MobConfig.WorldBossEntry e : rt.config.worldBoss().bosses()) scheduled |= e.mob().equals(id);
         if (scheduled) {
-            if (!engine.worldBosses.start(id, null)) {
+            if (!engine.worldBosses.start(id)) {
                 Messages.send(sender, "mob.cmd.boss_busy", Text.ph("id", id));
                 return 0;
             }

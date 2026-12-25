@@ -268,6 +268,7 @@ x = 프레임 x + 6), `@boss` −9(보스 채움 중앙). 기본 ascent 6 = 일�
 | `hud.compass.n/e/s/w` | 6–7×15 | 방위 글자(N 은 빨강). 각도 → x = round(상대각 × 0.75) |
 | `hud.compass.tick` / `tick_major` / `needle` | | 15° 눈금, 45° 금 마름모, 고정 중앙 바늘(위·아래) |
 | `hud.compass.quest` / `quest_main` / `waypoint` / `danger` / `party` | 9/9/7/7/5 폭 | 퀘스트(주황 큰 보석), 메인 퀘스트(금 보석 + 잉크 별 새김), 경유지(청록), 위험·보스(보라), 파티원(연두 둥근 구슬 — 마름모 목표 표식과 형태로 구분) |
+| `hud.compass.world_boss` | 11 폭 | 월드 보스(진홍 해골 + 넓은 금 뿔): 공지된 자리와 살아 있는 보스. 지도의 보스 서식지 핀과 같은 계열, 마름모 표식과 실루엣으로 구분 |
 | `hud.compass.above` / `below` | 5×15 | 대상이 위/아래에 있을 때: 리본 외곽선 위/아래에 얹힌 금 화살촉(x = 표식 중심 − 2) |
 | `hud.compass.edge_left` / `edge_right` | 5×15 | 리본 밖 대상: 표식 영역 양 끝(상대 x −69 / +65) |
 | `hud.plate.left` `right` `mid_<n>` | 13/13/n ×14 | 지역 이름판: 쉐브론 끝 + 보석 징 + 바깥 울림 호 2겹(청록) |
