@@ -631,3 +631,8 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 - 소리 줍는 부엉이(`mob_soundowl.py`): 눈 없는 올빼미, 훔친 방울은 물건 `prop_lure_bell`. 식은 숯(`mob_coldember.py`): 젖은 몸과 마른 몸은 같은 조각에 빛만 다르다.
 - 여분의 다리(`mob_spareleg.py`): 머리와 마디. 마디는 저마다 몬스터지만 피는 하나다. 밑구름(`mob_undercloud.py`): 등에 박힌 첨탑이 따로 빠진다.
 - 결투가 여섯(`mob_<이름>.py`): 사람 크기. 손에 든 것은 부품이라 초상(`duelist_portraits.py`)에서는 뺀다.
+
+### 사람 몸을 한 덩어리로 (`duel_kit.swell`, `soft="<이름>"`)
+
+맨살과 소매는 상자를 겹쳐도 한 면으로 보여야 한다. 상자에 `soft="<이름>"`을 주면 모서리를 깎지 않고, 같은 이름끼리는 서로 그림자를
+드리우지 않는다. 배와 옷깃처럼 둥근 곳은 상자를 계단으로 쌓지 말고 `swell`로 모서리가 맞닿는 납작한 면을 두른다.
