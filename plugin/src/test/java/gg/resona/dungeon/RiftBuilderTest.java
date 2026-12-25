@@ -66,6 +66,16 @@ class RiftBuilderTest {
                 assertEquals(null, plan.get(s[0], s[1] + 1, s[2]), c + " spawn headroom");
             }
         }
+        for (int dx = -r.halfX(); dx <= r.halfX(); dx++) {          // nobody falls out of a room
+            for (int dz = -r.halfZ(); dz <= r.halfZ(); dz++) {
+                assertNotNull(plan.get(r.cx() + dx, 0, r.cz() + dz), c + " floor at " + dx + "," + dz);
+                double d = Math.hypot(dx, dz);
+                if (r.type() != RoomType.BOSS || d < 6 || d > 13.5) continue;
+                for (int y = 1; y <= 6; y++) {                       // the ring the guardian walks is free
+                    assertEquals(null, plan.get(r.cx() + dx, y, r.cz() + dz), c + " guardian ring at " + dx + "," + y + "," + dz);
+                }
+            }
+        }
         switch (r.type()) {
             case START -> {
                 assertTrue(f.respawns.size() >= 4, c);
