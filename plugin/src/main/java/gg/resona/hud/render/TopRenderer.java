@@ -60,6 +60,11 @@ public final class TopRenderer {
         return Math.max(1, framePx - 2 * cfg.bossInset);
     }
 
+    /** True when this boss's bar moves, so it has to be sent every frame. */
+    public boolean flows(BossView b) {
+        return art.bossSkin(b.mob()) != null;
+    }
+
     /** True when the whole top HUD can be drawn with art. */
     public boolean glyphReady() {
         return font != null && art.compassReady && art.plateReady && art.toastReady && art.bossReady;
@@ -141,38 +146,23 @@ public final class TopRenderer {
         line.text(left + capPx + cfg.plateMargin, font.font(), t.spans(), t.width());
     }
 
-    /** Boss name with the boss health bar under it: the boss's own bar, or the hostile plate with the common bar. */
-    public Component boss(BossView b, Component label, double trailFraction, HudSettings.Scale scale) {
+    /**
+     * Boss name with the boss health bar under it: the boss's own bar, or the hostile plate with the common bar.
+     *
+     * @param flow picture of the flowing fluid, counted up by the caller
+     */
+    public Component boss(BossView b, Component label, double trailFraction, HudSettings.Scale scale, int flow) {
         line.reset();
         HudArt.BossSkin skin = art.bossSkin(b.mob());
-        int x0, interior;
-        Glyphs.Glyph pip, pipSpent;
-        FillSet fill, trail, shield;
-        if (skin != null) {
-            int bx = -HudArt.BossSkin.WIDTH / 2;
-            x0 = bx + HudArt.BossSkin.FILL_X;
-            interior = HudArt.BossSkin.INTERIOR;
-            line.glyph(bx, b.enraged() ? skin.enraged() : skin.frame());
-            TextLayout.Line t = font.fit(label, HudArt.BossSkin.NAME_MAX);
-            line.text(-Math.floorDiv(t.width(), 2), font.font(), t.spans(), t.width());
-            fill = b.enraged() ? art.skinEnrage : skin.fill();
-            trail = art.skinTrail;
-            shield = art.skinShield;
-            pip = skin.pip();
-            pipSpent = skin.pipSpent();
-        } else {
-            plate(label, true);
-            int framePx = HudLine.pixelWidth(art.bossFrame);
-            int bx = -Math.floorDiv(framePx, 2);
-            x0 = bx + cfg.bossInset;
-            interior = Math.max(1, framePx - 2 * cfg.bossInset);
-            line.glyph(bx, b.enraged() && art.bossFrameEnrage != null ? art.bossFrameEnrage : art.bossFrame);
-            fill = b.enraged() && art.bossEnrage != null ? art.bossEnrage : art.bossFill;
-            trail = art.bossTrail;
-            shield = art.bossShield;
-            pip = art.pip;
-            pipSpent = art.pipSpent != null ? art.pipSpent : art.pip;
-        }
+        if (skin != null) return skinned(b, skin, trailFraction, flow);
+        plate(label, true);
+        int framePx = HudLine.pixelWidth(art.bossFrame);
+        int bx = -Math.floorDiv(framePx, 2);
+        int x0 = bx + cfg.bossInset, interior = Math.max(1, framePx - 2 * cfg.bossInset);
+        line.glyph(bx, b.enraged() && art.bossFrameEnrage != null ? art.bossFrameEnrage : art.bossFrame);
+        FillSet fill = b.enraged() && art.bossEnrage != null ? art.bossEnrage : art.bossFill;
+        FillSet trail = art.bossTrail, shield = art.bossShield;
+        Glyphs.Glyph pip = art.pip, pipSpent = art.pipSpent != null ? art.pipSpent : art.pip;
         int w = BottomRenderer.fillPx(b.fraction(), interior);
         int wt = BottomRenderer.fillPx(trailFraction, interior);
         if (trail != null && wt > w) trail.draw(line, x0, wt, false);
@@ -185,18 +175,73 @@ public final class TopRenderer {
                 shield.draw(line, x0 + BottomRenderer.shieldStart(w, ws, interior), ws, false);
             }
         }
-        double[] marks = b.phaseMarks();
-        for (int i = 0; i < marks.length; i++) {
-            Glyphs.Glyph g = b.phase() <= i ? pip : pipSpent;
-            if (g == null) continue;
-            int px = x0 + (int) Math.round(interior * Math.clamp(marks[i], 0, 1));
-            line.glyph(px - HudLine.pixelWidth(g) / 2, g);
-        }
+        marks(b, x0, interior, pip, pipSpent);
         HudText pct = art.numerals(scale == HudSettings.Scale.COMPACT ? HudText.Family.SMALL : HudText.Family.FONT, "boss");
         if (!pct.complete()) pct = art.numerals(HudText.Family.SMALL, "boss");
         String label2 = b.percent() + "%";
         if (pct.supports(label2)) pct.drawCentered(line, x0 + interior / 2, label2);
         return line.build();
+    }
+
+    private Component skinned(BossView b, HudArt.BossSkin skin, double trailFraction, int flow) {
+        HudArt.SkinParts art = this.art.skin;
+        final int full = HudArt.BossSkin.INTERIOR, x0 = -full / 2;
+        line.glyph(x0 - 1, b.enraged() ? art.rageLeft() : skin.frameLeft());
+        line.glyph(0, b.enraged() ? art.rageRight() : skin.frameRight());
+        int k = Math.floorMod(flow, HudArt.BossSkin.FLOW);
+        line.glyph(x0, skin.left()[k]);
+        line.glyph(0, skin.right()[k]);
+        int w = BottomRenderer.fillPx(b.fraction(), full), empty = full - w;
+        if (empty > 0) {
+            int cap = Math.min(empty, HudArt.BossSkin.CAP);
+            art.empty().draw(line, x0 + w, empty - cap, false);
+            line.glyph(x0 + full - cap, art.ends()[cap - 1]);
+            int lost = Math.min(BottomRenderer.fillPx(trailFraction, full), full - 2) - w;
+            if (lost > 0) art.trail().draw(line, x0 + w, lost, false);
+        }
+        if (b.invulnerable()) {
+            art.shield().draw(line, x0, w, false);
+        } else if (b.shieldFraction() > 0) {
+            int ws = BottomRenderer.shieldPx(w, b.shieldFraction(), full);
+            art.shield().draw(line, x0 + BottomRenderer.shieldStart(w, ws, full), ws, false);
+        }
+        if (empty > 0 && w >= HudArt.BossSkin.SURFACE) line.glyph(x0 + w - HudArt.BossSkin.SURFACE, art.surface());
+        marks(b, x0, full, art.tick(), art.tickSpent());
+        letters(b, skin, art.numbers(), x0 + full);
+        return line.build();
+    }
+
+    /** Name and level centred over the bar, the percent at its right end ({@code right}). */
+    private void letters(BossView b, HudArt.BossSkin skin, HudArt.Lettering n, int right) {
+        final int pad = HudArt.Lettering.PAD, digit = HudArt.Lettering.DIGIT, piece = HudArt.Lettering.PIECE;
+        String level = Integer.toString(b.level()), percent = Integer.toString(b.percent());
+        Glyphs.Glyph[] name = skin.name();
+        int nameW = piece * (name.length - 1) + HudLine.pixelWidth(name[name.length - 1]) - 2 * pad + 1;
+        int lvW = HudLine.pixelWidth(n.lv()) - 2 * pad + 1;
+        int x = -Math.floorDiv(nameW + HudArt.Lettering.GAP + lvW + digit * level.length(), 2);
+        for (int i = 0; i < name.length; i++) line.glyph(x - pad + i * piece, name[i]);
+        x += nameW + HudArt.Lettering.GAP;
+        line.glyph(x - pad, n.lv());
+        digits(n, level, x + lvW);
+        int px = right - (HudLine.pixelWidth(n.percent()) - 2 * pad + 1);
+        digits(n, percent, px - digit * percent.length());
+        line.glyph(px - pad, n.percent());
+    }
+
+    private void digits(HudArt.Lettering n, String s, int x) {
+        for (int i = 0; i < s.length(); i++) {
+            line.glyph(x - HudArt.Lettering.PAD + i * HudArt.Lettering.DIGIT, n.digits()[s.charAt(i) - '0']);
+        }
+    }
+
+    private void marks(BossView b, int x0, int interior, Glyphs.Glyph ahead, Glyphs.Glyph spent) {
+        double[] marks = b.phaseMarks();
+        for (int i = 0; i < marks.length; i++) {
+            Glyphs.Glyph g = b.phase() <= i ? ahead : spent;
+            if (g == null) continue;
+            int px = x0 + (int) Math.round(interior * Math.clamp(marks[i], 0, 1));
+            line.glyph(px - HudLine.pixelWidth(g) / 2, g);
+        }
     }
 
     // ------------------------------------------------------------------ notifications

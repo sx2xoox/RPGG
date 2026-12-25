@@ -900,11 +900,13 @@ public final class HudRuntime {
                     .add(BottomRenderer.fillPx(boss.shieldFraction(), interior)).add(boss.phase()).add(boss.enraged())
                     .add(boss.invulnerable()).add(boss.percent()).add(boss.level()).addHash(boss.name())
                     .add(boss.phaseMarks().length).add(scale.ordinal());
+            int flow = (int) (frames % HudArt.BossSkin.FLOW) * (boss.enraged() ? 2 : 1);      // rage boils
+            if (topR.flows(boss)) sig.add(flow);
             c1 = sig.value();
             if (c1 != h.barSig[1]) {
                 h.barSig[1] = c1;
                 Component label = Messages.get("hud.plate.boss", Text.ph("name", boss.name()), Text.ph("level", boss.level()));
-                title(h, 1, topR.boss(boss, label, tf, scale));
+                title(h, 1, topR.boss(boss, label, tf, scale, flow));
             }
         } else {
             boolean plate = z != null && in.zones != null && (!st.compact || now - h.zoneChangedAt < cfg.compactPlateMs);

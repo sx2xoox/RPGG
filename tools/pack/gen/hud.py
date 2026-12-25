@@ -21,7 +21,6 @@ import math
 import numpy as np
 from PIL import Image
 
-from . import boss_bars
 from .draw import Canvas, bevel_tones, gem_tones, parse_grid
 
 # --------------------------------------------------------------------------- ramps
@@ -995,7 +994,6 @@ GROUPS = {
     "plate":  dict(ascent=10, h=PL_H, doc="any title line: plate from line top-3, text rows inside"),
     "toast":  dict(ascent=10, h=PL_H + 1, doc="any title line: same metrics as the plate"),
     "boss":   dict(ascent=-5, h=BOSS_H, doc="line of the boss name plate: frame 12 px below the line top"),
-    "bossbar": dict(ascent=boss_bars.ASCENT, h=boss_bars.H, doc="line of the boss name: canvas from line top-5, board top-4..top+11, fill top+16..top+22"),
     "mob":    dict(ascent=7, h=MOB_H, doc="TextDisplay nameplate line: bar on its own line"),
 }
 # hud.font.* variants (font resona:hud_<variant>): rows the numerals are used on
@@ -1087,8 +1085,6 @@ def build_all(pal) -> dict:
     for k, img in toast_pieces(pal).items():
         put("hud." + k.replace("/", "."), img, "toast")
     # boss
-    for name, img in boss_bars.build(pal).items():
-        put(name, img, "bossbar")
     put("hud.boss.frame", boss_frame(pal), "boss")
     put("hud.boss.frame_enrage", boss_frame(pal, True), "boss")
     put("hud.boss.pip", boss_pip(pal, True), "boss")

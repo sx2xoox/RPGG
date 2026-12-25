@@ -76,11 +76,25 @@ public final class HudArt {
         }
     }
     /**
-     * A boss's own health bar: one picture with the name board, the trough and the ornaments (tools/pack/gen/boss_bars.py),
-     * its fill and its phase gems. All parts share one canvas, {@link #WIDTH} px wide, fill from {@link #FILL_X}.
+     * A boss's own health bar: the frames of its flowing fluid and a hairline frame, each in a left and a right half
+     * (tools/pack/gen/boss_bars.py). The fluid is always drawn whole; what is not filled is covered from the right.
      */
-    public record BossSkin(Glyphs.Glyph frame, Glyphs.Glyph enraged, FillSet fill, Glyphs.Glyph pip, Glyphs.Glyph pipSpent) {
-        public static final int WIDTH = 250, FILL_X = 37, INTERIOR = 176, NAME_MAX = 132;
+    public record BossSkin(Glyphs.Glyph[] left, Glyphs.Glyph[] right, Glyphs.Glyph frameLeft, Glyphs.Glyph frameRight,
+                           Glyphs.Glyph[] name) {
+        public static final int INTERIOR = 200, HALF = INTERIOR / 2, FLOW = 40, CAP = 3, SURFACE = 6;
+    }
+
+    /** The parts every {@link BossSkin} shares. */
+    public record SkinParts(FillSet empty, Glyphs.Glyph[] ends, FillSet trail, FillSet shield, Glyphs.Glyph surface,
+                            Glyphs.Glyph tick, Glyphs.Glyph tickSpent, Glyphs.Glyph rageLeft, Glyphs.Glyph rageRight, Lettering numbers) {
+    }
+
+    /**
+     * Smooth lettering of the boss bars. A picture has {@link #PAD} px of halo on both sides; a name is cut into pieces
+     * of {@link #PIECE} px; digits stand in cells of {@link #DIGIT} px.
+     */
+    public record Lettering(Glyphs.Glyph[] digits, Glyphs.Glyph lv, Glyphs.Glyph percent) {
+        public static final int PAD = 2, PIECE = 60, DIGIT = 6, GAP = 5;
     }
 
     static final int[] RUNS_128 = {1, 2, 4, 8, 16, 32, 64, 128};
@@ -114,7 +128,7 @@ public final class HudArt {
     public final Glyphs.Glyph plateLeft, plateRight, hostileLeft, hostileRight;
     public final FillSet plateMid, hostileMid;
     // bosses with their own bar
-    public final FillSet skinTrail, skinShield, skinEnrage;
+    public final SkinParts skin;
     private final Map<String, Optional<BossSkin>> bossSkins = new java.util.concurrent.ConcurrentHashMap<>();
     // toasts
     public final Map<Toast.Kind, Glyphs.Glyph> toastLeft;
@@ -233,9 +247,7 @@ public final class HudArt {
         bossTrail = fill("hud.boss.trail_", RUNS_128, null, false);
         bossShield = fill("hud.boss.shield_", RUNS_128, null, false);
 
-        skinTrail = fill("hud.bossbar.trail_", RUNS_128, null, false);
-        skinShield = fill("hud.bossbar.shield_", RUNS_128, null, false);
-        skinEnrage = fill("hud.bossbar.enrage_", RUNS_128, "hud.bossbar.enrage_edge", false);
+        skin = skinParts();
 
         trackerIcon = opt("icon.ui.quest_in_progress");
 
@@ -296,16 +308,35 @@ public final class HudArt {
 
     /** The own health bar of a boss, or null when it has none (the common bar is drawn then). */
     public BossSkin bossSkin(String mob) {
-        if (mob == null || skinTrail == null || skinShield == null || skinEnrage == null) return null;
+        if (mob == null || skin == null) return null;
         return bossSkins.computeIfAbsent(mob, id -> {
             String p = "hud.bossbar." + id + ".";
-            Glyphs.Glyph frame = src.find(p + "frame");
-            if (frame == null) return Optional.empty();
-            FillSet f = FillSet.resolve(src, p + "fill_", RUNS_128, p + "edge");
-            Glyphs.Glyph rage = src.find(p + "frame_enrage"), lit = src.find(p + "pip"), spent = src.find(p + "pip_spent");
-            return f == null || rage == null || lit == null || spent == null ? Optional.empty()
-                    : Optional.of(new BossSkin(frame, rage, f, lit, spent));
+            Glyphs.Glyph fl = src.find(p + "frame_l"), fr = src.find(p + "frame_r");
+            if (fl == null || fr == null) return Optional.empty();
+            Glyphs.Glyph[] l = new Glyphs.Glyph[BossSkin.FLOW], r = new Glyphs.Glyph[BossSkin.FLOW];
+            for (int k = 0; k < l.length; k++) {
+                l[k] = src.find(p + "f" + k + "l");
+                r[k] = src.find(p + "f" + k + "r");
+                if (l[k] == null || r[k] == null) return Optional.empty();
+            }
+            List<Glyphs.Glyph> name = new ArrayList<>();
+            for (Glyphs.Glyph g; (g = src.find(p + "name_" + name.size())) != null; ) name.add(g);
+            return name.isEmpty() ? Optional.empty() : Optional.of(new BossSkin(l, r, fl, fr, name.toArray(Glyphs.Glyph[]::new)));
         }).orElse(null);
+    }
+
+    private SkinParts skinParts() {
+        String p = "hud.bossbar.";
+        Glyphs.Glyph[] ends = new Glyphs.Glyph[BossSkin.CAP];
+        for (int i = 0; i < ends.length; i++) ends[i] = opt(p + "end_" + (i + 1));
+        Glyphs.Glyph[] digits = new Glyphs.Glyph[10];
+        for (int i = 0; i < 10; i++) digits[i] = opt(p + "num." + i);
+        SkinParts s = new SkinParts(fill(p + "empty_", RUNS_128, null, false), ends, fill(p + "trail_", RUNS_128, null, false),
+                fill(p + "shield_", RUNS_128, null, false), opt(p + "surface"), opt(p + "tick"), opt(p + "tick_spent"),
+                opt(p + "rage_l"), opt(p + "rage_r"),
+                new Lettering(digits, opt(p + "num.lv"), opt(p + "num.percent")));
+        boolean whole = s.empty != null && s.trail != null && s.shield != null && ends[0] != null && ends[1] != null && ends[2] != null;
+        return whole ? s : null;
     }
 
     /** HUD skill icon {@code icon.skill.<id>} (16×16, ART.md §13.1), or null. */
