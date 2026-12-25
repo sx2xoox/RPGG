@@ -22,6 +22,8 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
 import org.bukkit.Location;
+import gg.resona.mob.body.BodyMath;
+import gg.resona.mob.body.BodySpec;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -56,7 +58,11 @@ final class NpcEntities {
     private final Supplier<ItemService> items;
     private final Logger log;
 
-    NpcEntities(Supplier<NpcConfig> config, PackTextures textures, Supplier<ItemService> items, Logger log) {
+    private final java.util.function.Function<String, BodySpec> bodies;
+
+    NpcEntities(Supplier<NpcConfig> config, PackTextures textures, Supplier<ItemService> items,
+                java.util.function.Function<String, BodySpec> bodies, Logger log) {
+        this.bodies = bodies;
         this.config = config;
         this.textures = textures;
         this.items = items;
@@ -96,9 +102,46 @@ final class NpcEntities {
             }
             Pose pose = pose(d.pose());
             if (pose != Pose.STANDING) m.setPose(pose, true);
+            if (d.body() != null) m.setInvisible(true);
             m.setRotation(at.getYaw(), 0);
             m.setBodyYaw(at.getYaw());
         });
+    }
+
+    /** The drawn body of an NPC that wears a mob's ({@code body:}): its parts at rest, turned with the display itself. */
+    org.bukkit.entity.ItemDisplay[] body(NpcHandle h) {
+        BodySpec spec = h.def.body() == null ? null : bodies.apply(h.def.body());
+        if (spec == null) {
+            if (h.def.body() != null) log.warning("[npc] " + h.id() + ": mob '" + h.def.body() + "' has no body");
+            return new org.bukkit.entity.ItemDisplay[0];
+        }
+        org.bukkit.entity.ItemDisplay[] out = new org.bukkit.entity.ItemDisplay[spec.parts().size()];
+        for (int i = 0; i < out.length; i++) {
+            BodySpec.Part p = spec.parts().get(i);
+            boolean first = i == 0;
+            out[i] = h.home.getWorld().spawn(h.home, org.bukkit.entity.ItemDisplay.class, e -> {
+                e.setPersistent(false);
+                e.getPersistentDataContainer().set(PLATE, PersistentDataType.STRING, h.id());
+                e.setItemStack(ItemBuilder.of(Material.PAPER).model(p.model()).build());
+                e.setItemDisplayTransform(org.bukkit.entity.ItemDisplay.ItemDisplayTransform.NONE);
+                e.setBillboard(Display.Billboard.FIXED);
+                e.setTeleportDuration(3);
+                if (first) e.setShadowRadius((float) spec.shadow());
+                e.setTransformation(BodyMath.transform(p, h.def.scale(), 0, 0, 0, 0, 0, 1));
+            });
+        }
+        return out;
+    }
+
+    /** One breath in or out: the chest rises by a hundredth, the feet stay where they are. */
+    void breathe(NpcHandle h, boolean in, int ticks) {
+        BodySpec spec = bodies.apply(h.def.body());
+        if (spec == null || spec.parts().size() != h.body.length) return;
+        for (int i = 0; i < h.body.length; i++) {
+            h.body[i].setInterpolationDelay(0);
+            h.body[i].setInterpolationDuration(ticks);
+            h.body[i].setTransformation(BodyMath.transform(spec.parts().get(i), h.def.scale(), 0, 0, 0, 0, 0, in ? 1.012f : 1));
+        }
     }
 
     /** Skin: the pack texture when the pack has it, else the vanilla fallback skin. */
@@ -211,6 +254,8 @@ final class NpcEntities {
      * brims hide the plate's lower edge from eye height. 0 bare-headed.
      */
     float headLift(NpcHandle h) {
+        BodySpec b = h.def.body() == null ? null : bodies.apply(h.def.body());
+        if (b != null) return (float) (b.plateLift() * h.def.scale());
         Equipment e = h.def.equipment().get(Equipment.Slot.HEAD);
         if (e == null) return 0;
         return (float) config.get().headLift(e.kind().name().toLowerCase(Locale.ROOT), e.value());

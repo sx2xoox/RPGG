@@ -24,6 +24,8 @@ glyphs:
   screen.portrait.brita.worry: {gen: portrait/brita/worry}
   screen.portrait.brita.angry: {gen: portrait/brita/angry}
   screen.portrait.brita.surprise: {gen: portrait/brita/surprise}
+  screen.portrait.camillo: {gen: portrait/camillo}
+  screen.portrait.camillo: {gen: portrait/camillo}
   screen.portrait.cecil: {gen: portrait/cecil}
   screen.portrait.colette: {gen: portrait/colette}
   screen.portrait.colette.angry: {gen: portrait/colette/angry}
@@ -62,6 +64,8 @@ glyphs:
   screen.portrait.gren.worry: {gen: portrait/gren/worry}
   screen.portrait.gren.angry: {gen: portrait/gren/angry}
   screen.portrait.gren.surprise: {gen: portrait/gren/surprise}
+  screen.portrait.gudrun: {gen: portrait/gudrun}
+  screen.portrait.gudrun: {gen: portrait/gudrun}
   screen.portrait.hagen: {gen: portrait/hagen}
   screen.portrait.hagen.smile: {gen: portrait/hagen/smile}
   screen.portrait.hagen.worry: {gen: portrait/hagen/worry}
@@ -83,6 +87,8 @@ glyphs:
   screen.portrait.ibra.worry: {gen: portrait/ibra/worry}
   screen.portrait.ibra.angry: {gen: portrait/ibra/angry}
   screen.portrait.ibra.surprise: {gen: portrait/ibra/surprise}
+  screen.portrait.isolde: {gen: portrait/isolde}
+  screen.portrait.isolde: {gen: portrait/isolde}
   screen.portrait.isu: {gen: portrait/isu}
   screen.portrait.isu.smile: {gen: portrait/isu/smile}
   screen.portrait.isu.worry: {gen: portrait/isu/worry}
@@ -158,6 +164,8 @@ glyphs:
   screen.portrait.orban.angry: {gen: portrait/orban/angry}
   screen.portrait.orban.surprise: {gen: portrait/orban/surprise}
   screen.portrait.osk: {gen: portrait/osk}
+  screen.portrait.ottma: {gen: portrait/ottma}
+  screen.portrait.ottma: {gen: portrait/ottma}
   screen.portrait.pio: {gen: portrait/pio}
   screen.portrait.pippin: {gen: portrait/pippin}
   screen.portrait.pippin.smile: {gen: portrait/pippin/smile}
@@ -172,8 +180,12 @@ glyphs:
   screen.portrait.rahim: {gen: portrait/rahim}
   screen.portrait.raila: {gen: portrait/raila}
   screen.portrait.raila.worry: {gen: portrait/raila/worry}
+  screen.portrait.ransha: {gen: portrait/ransha}
+  screen.portrait.ransha: {gen: portrait/ransha}
   screen.portrait.rena: {gen: portrait/rena}
   screen.portrait.rena.worry: {gen: portrait/rena/worry}
+  screen.portrait.rinomaren: {gen: portrait/rinomaren}
+  screen.portrait.rinomaren: {gen: portrait/rinomaren}
   screen.portrait.ronan: {gen: portrait/ronan}
   screen.portrait.ronan.smile: {gen: portrait/ronan/smile}
   screen.portrait.ronan.worry: {gen: portrait/ronan/worry}

@@ -36,6 +36,11 @@ final class NpcHandle {
     long nodUntil;
     boolean bobUp;
 
+    /** Parts of a drawn body ({@link NpcDef#body}); the mannequin under them is invisible. */
+    org.bukkit.entity.ItemDisplay[] body = {};
+    long nextBreath;
+    boolean breathIn;
+
     NpcHandle(NpcDef def) {
         this.def = def;
     }
@@ -58,6 +63,7 @@ final class NpcHandle {
 
     /** True when {@code id} is one of this NPC's plate or marker displays. */
     boolean ownsDisplay(java.util.UUID id) {
+        for (var b : body) if (b.getUniqueId().equals(id)) return true;
         for (WorldPlate p : plates) {
             if (p != null && (p.back().getUniqueId().equals(id) || p.front().getUniqueId().equals(id))) return true;
         }
@@ -68,7 +74,9 @@ final class NpcHandle {
     }
 
     boolean spawned() {
-        return entity != null && entity.isValid();
+        if (entity == null || !entity.isValid()) return false;
+        for (var b : body) if (!b.isValid()) return false;
+        return true;
     }
 
     float homeYaw() {

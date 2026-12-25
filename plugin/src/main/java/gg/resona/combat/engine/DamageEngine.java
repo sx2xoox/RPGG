@@ -194,6 +194,7 @@ public final class DamageEngine {
         if (target == null || target.isSnapshot() || !(amount > 0) || !Double.isFinite(amount)) return 0;
         LivingEntity te = target.entity();
         if (te == null || !te.isValid() || target.health() <= 0 || deaths.isDying(te)) return 0;
+        if (!service.healAllowed(source, target)) return 0;
         if (target.isPlayer() && te instanceof Player p && sessions.active(p) == null) return 0;
         double mult = 1 + (source == null ? 0 : Math.max(-0.9, source.stats().get(Stat.HEALING_PERCENT)));
         double before = target.health();

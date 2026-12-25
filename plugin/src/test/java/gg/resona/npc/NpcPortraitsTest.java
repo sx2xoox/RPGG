@@ -82,7 +82,7 @@ class NpcPortraitsTest {
     private static NpcDef npc(String id, String portrait, String icon) {
         NpcDef base = npcs.values().iterator().next();
         return new NpcDef(id, id, "", icon, "", null, base.placement(), base.skin(), Map.of(), null, portrait,
-                base.pose(), false, base.gestures(), 1.0, base.voice(), false);
+                base.pose(), false, base.gestures(), 1.0, base.voice(), false, null);
     }
 
     @Test

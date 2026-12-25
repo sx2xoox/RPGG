@@ -1,0 +1,367 @@
+# RESONA - 결투가 6인 대화 (duel 모듈). 「결투」 선택지의 open: duel 은 DuelModule 이 처리한다. flag duel.<이름> = 이긴 횟수.
+
+gudrun:
+  npc: gudrun
+  start:
+    - {if: {not_met: gudrun}, node: first}
+    - {if: {all: [{flag: duel.gudrun}, {flag: duel.rinomaren}, {flag: duel.isolde}, {flag: duel.ottma}, {flag: duel.camillo}, {flag: duel.ransha}]}, node: done}
+    - {if: {flag: duel.gudrun}, node: again}
+    - greet
+  nodes:
+    first:
+      text: "거기 문턱이야. …문이 없어도 문턱은 문턱이지. 밟지 말고 넘어와."
+      next: greet
+    done:
+      text: "여섯 다 넘었다며. 항구 북쪽 들판에 불 피워 놨어. 가 있을 테니 와."
+      choices:
+        - text: "줄 그어. 넘어갈게."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: gudrun}]
+        - text: "<c:muted>들판에서 봐.</c:muted>"
+    again:
+      text: "무릎은 괜찮아. 묻지 마. …한 번 더 할래?"
+      choices:
+        - text: "줄 그어. 넘어갈게."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: gudrun}]
+        - text: "다른 결투가도 있어?"
+          goto: hint
+        - text: "<c:muted>오늘은 그냥 지나가.</c:muted>"
+    greet:
+      text: "또 왔어? 문은 열려 있어. 늘."
+      choices:
+        - text: "줄 그어. 넘어갈게."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: gudrun}]
+        - text: "어떻게 싸우는데?"
+          goto: rule
+        - text: "여기서 뭐 해?"
+          goto: about
+        - text: "<c:muted>다음에.</c:muted>"
+    rule:
+      text: "내가 바닥에 줄을 그어. 넘어오면 친다. 안 넘어오면 나도 안 가. 간단하지. 넘는 척만 하고 빠지는 놈들이 제일 얄밉더라."
+      next: greet
+    about:
+      text: "북문을 서른한 해 봤어. 부서지던 날 다들 물건 챙길 때 난 빗장을 뽑았지. 이거. 이게 제일 쓸 만했거든."
+      next: about2
+    about2:
+      text: "도둑도 받아 보고 영주도 돌려보내 봤어. 요즘은 그냥 서 있어. 넘어올 놈이 있나 보려고."
+      next: greet
+    hint:
+      text: "리노란 애가 있어. 바람문 옆에서 짚더미에 화살질하는. 걔는 가난해서 끈질겨."
+      next: again
+
+gudrun_fire:
+  npc: gudrun_fire
+  start:
+    - sit
+  nodes:
+    sit:
+      text: "문 볼 일이 없으니까 저녁이 길어. 나쁘진 않네. …빗장은 왜 들고 왔냐고? 손이 허전해서."
+      choices:
+        - text: "<c:muted>불이나 쬐자.</c:muted>"
+
+rinomaren:
+  npc: rinomaren
+  start:
+    - {if: {not_met: rinomaren}, node: first}
+    - {if: {all: [{flag: duel.gudrun}, {flag: duel.rinomaren}, {flag: duel.isolde}, {flag: duel.ottma}, {flag: duel.camillo}, {flag: duel.ransha}]}, node: done}
+    - {if: {flag: duel.rinomaren}, node: again}
+    - greet
+  nodes:
+    first:
+      text: "아 잠깐, 거기 발밑! …휴, 안 밟았네. 화살이에요. 한 발에 빵 두 개 값인데 풀에 섞이면 안 보여요."
+      next: greet
+    done:
+      text: "구드룬 할머니가 다 모이래요. 항구 북쪽 들판이요. 고기는 제가 구해 놨어요. 어디서 났는지는 묻지 말고요."
+      choices:
+        - text: "좋아, 화살 걸고 하자."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: rinomaren}]
+        - text: "<c:muted>들판에서 봐.</c:muted>"
+    again:
+      text: "지난번에 부러진 거 두 개, 달아 놨어요. 한 판 이기면 없던 걸로 해 줄게요."
+      choices:
+        - text: "좋아, 화살 걸고 하자."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: rinomaren}]
+        - text: "다른 결투가도 있어?"
+          goto: hint
+        - text: "<c:muted>오늘은 그냥 지나가.</c:muted>"
+    greet:
+      text: "왔어요? 오늘 일곱 발 있어요. 아까 여덟 발이었는데."
+      choices:
+        - text: "좋아, 화살 걸고 하자."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: rinomaren}]
+        - text: "어떻게 싸우는데?"
+          goto: rule
+        - text: "여기서 뭐 해?"
+          goto: about
+        - text: "<c:muted>다음에.</c:muted>"
+    rule:
+      text: "멀면 활이고 붙으면 단검이에요. 쏜 화살은 주워서 또 써요. 그러니까 밟지 마요, 제발. 부러지면 저 진짜로 손해예요."
+      next: greet
+    about:
+      text: "형이 셋인데 다 잡혀갔어요. 저만 빨랐거든요. 지금은 합법이에요. 과녁 쏘고 내기하고. 거의 합법."
+      next: about2
+    about2:
+      text: "보석금이 한 명에 이백이에요. 큰형부터 뺄지 말 잘 듣는 셋째부터 뺄지 고민 중이고요."
+      next: greet
+    hint:
+      text: "이졸데 선생님이요. 유리 호수 동쪽 모래밭에 칠판 세워 놨어요. 저 거기서 글 배우다 도망쳤어요."
+      next: again
+
+rinomaren_fire:
+  npc: rinomaren_fire
+  start:
+    - sit
+  nodes:
+    sit:
+      text: "셋째 형 나왔어요. 나오자마자 제 저녁을 먹더라고요. 도로 넣을까 봐요."
+      choices:
+        - text: "<c:muted>불이나 쬐자.</c:muted>"
+
+isolde:
+  npc: isolde
+  start:
+    - {if: {not_met: isolde}, node: first}
+    - {if: {all: [{flag: duel.gudrun}, {flag: duel.rinomaren}, {flag: duel.isolde}, {flag: duel.ottma}, {flag: duel.camillo}, {flag: duel.ransha}]}, node: done}
+    - {if: {flag: duel.isolde}, node: again}
+    - greet
+  nodes:
+    first:
+      text: "앉으세요. 아무 데나요. 자리는 많습니다. 첫째, 이름. 둘째, 오늘 배울 것. …둘 다 몰라도 괜찮아요."
+      next: greet
+    done:
+      text: "다 풀었다면서요. 항구 북쪽 들판에서 모입니다. 숙제는 없어요. 필기도구는 가져오시고요."
+      choices:
+        - text: "첫째 줄부터 읽어 주세요."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: isolde}]
+        - text: "<c:muted>들판에서 봐.</c:muted>"
+    again:
+      text: "이번엔 순서를 조금 바꿔 보겠습니다. 외워서 온 티가 나서요."
+      choices:
+        - text: "첫째 줄부터 읽어 주세요."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: isolde}]
+        - text: "다른 결투가도 있어?"
+          goto: hint
+        - text: "<c:muted>오늘은 그냥 지나가.</c:muted>"
+    greet:
+      text: "왔군요. 지난 시간에 어디까지 했더라. 불, 얼음, 그다음이요."
+      choices:
+        - text: "첫째 줄부터 읽어 주세요."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: isolde}]
+        - text: "어떻게 싸우는데?"
+          goto: rule
+        - text: "여기서 뭐 해?"
+          goto: about
+        - text: "<c:muted>다음에.</c:muted>"
+    rule:
+      text: "주문 세 개를 석판에 적고, 적은 순서대로 읽습니다. 불은 쫓아가고 얼음은 바닥에서 솟고 번개는 곧게 가요. 다 알려 줬는데 맞으면 복습이 모자란 겁니다."
+      next: greet
+    about:
+      text: "학교에서 쫓겨났어요. 시험 전날 문제를 다 읽어 줬거든요. 배운 걸 묻는 게 시험이지, 숨긴 걸 묻는 게 시험인가요."
+      next: about2
+    about2:
+      text: "그래도 칠판은 제 돈으로 산 거라 가져왔습니다. 모래 위라 다리가 자꾸 기울어요."
+      next: greet
+    hint:
+      text: "아치 옆에 가면 쓴 춤꾼이 있어요. 란샤요. 제 수업 때 창밖에서 학생들 발만 보고 있더군요. 창문은 없었지만요."
+      next: again
+
+isolde_fire:
+  npc: isolde_fire
+  start:
+    - sit
+  nodes:
+    sit:
+      text: "학생이 둘 생겼어요. 하나는 리노고 하나는 리노가 데려온 염소예요. 염소가 더 오래 앉아 있습니다."
+      choices:
+        - text: "<c:muted>불이나 쬐자.</c:muted>"
+
+ottma:
+  npc: ottma
+  start:
+    - {if: {not_met: ottma}, node: first}
+    - {if: {all: [{flag: duel.gudrun}, {flag: duel.rinomaren}, {flag: duel.isolde}, {flag: duel.ottma}, {flag: duel.camillo}, {flag: duel.ransha}]}, node: done}
+    - {if: {flag: duel.ottma}, node: again}
+    - greet
+  nodes:
+    first:
+      text: "어? 뭐라고? 아, 사람이구나. 난 또 바람인 줄 알고. 어서 와, 어서 와."
+      next: greet
+    done:
+      text: "다들 항구 북쪽 들판에 간대. 난 두 번 물어보고 알았어. 자네도 와. 죽 끓일 거야."
+      choices:
+        - text: "싸우자고! 싸우자고요!"
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: ottma}]
+        - text: "<c:muted>들판에서 봐.</c:muted>"
+    again:
+      text: "또? 그래, 그래. 망치 어디 뒀더라. 아, 들고 있구나."
+      choices:
+        - text: "싸우자고! 싸우자고요!"
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: ottma}]
+        - text: "다른 결투가도 있어?"
+          goto: hint
+        - text: "<c:muted>오늘은 그냥 지나가.</c:muted>"
+    greet:
+      text: "어, 왔어? 밥은? …밥 말고? 아, 싸우자고."
+      choices:
+        - text: "싸우자고! 싸우자고요!"
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: ottma}]
+        - text: "어떻게 싸우는데?"
+          goto: rule
+        - text: "여기서 뭐 해?"
+          goto: about
+        - text: "<c:muted>다음에.</c:muted>"
+    rule:
+      text: "내가 망치를 세 번 울리면 아픈 게 좀 가셔. 그러니까 세 번 울리기 전에 한 대 세게 때려. 응? 왜 알려 주냐고? 물어봤잖아."
+      next: greet
+    about:
+      text: "저 종이 원래 물 밑에 있었어. 가라앉은 줄도 모르고 며칠을 빈 줄만 당겼지 뭐야. 허허. 밥이 맛있어서 몰랐나."
+      next: about2
+    about2:
+      text: "귀는 안 들려도 종은 알아. 치면 여기, 배가 울리거든. 배가 커서 잘 울려."
+      next: greet
+    hint:
+      text: "남쪽 선창에 카밀로라고 있어. 그 친구는 목소리가 커서 나도 반은 들려. 물이 차면 배가 온다던데, 물이 안 차."
+      next: again
+
+ottma_fire:
+  npc: ottma_fire
+  start:
+    - sit
+  nodes:
+    sit:
+      text: "여기 앉으면 다들 입을 벌리고 웃어. 무슨 말인지는 모르겠는데 나도 웃어. 그럼 더 웃더라고."
+      choices:
+        - text: "<c:muted>불이나 쬐자.</c:muted>"
+
+camillo:
+  npc: camillo
+  start:
+    - {if: {not_met: camillo}, node: first}
+    - {if: {all: [{flag: duel.gudrun}, {flag: duel.rinomaren}, {flag: duel.isolde}, {flag: duel.ottma}, {flag: duel.camillo}, {flag: duel.ransha}]}, node: done}
+    - {if: {flag: duel.camillo}, node: again}
+    - greet
+  nodes:
+    first:
+      text: "어이, 거기. 짐이야, 사람이야? 사람이면 그 줄 안쪽에 서지 마. 감겨."
+      next: greet
+    done:
+      text: "들판에 불 피웠대. 항구 북쪽. 배 들어오면 어쩌냐고 했더니 란샤가 웃더라. …하루쯤은 비워도 되겠지."
+      choices:
+        - text: "당겨 봐. 안 끌려가."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: camillo}]
+        - text: "<c:muted>들판에서 봐.</c:muted>"
+    again:
+      text: "이번엔 단단히 묶어 줄게. 저번엔 매듭을 대충 했어."
+      choices:
+        - text: "당겨 봐. 안 끌려가."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: camillo}]
+        - text: "다른 결투가도 있어?"
+          goto: hint
+        - text: "<c:muted>오늘은 그냥 지나가.</c:muted>"
+    greet:
+      text: "왔네. 물은 아직이야. 몸이나 풀까."
+      choices:
+        - text: "당겨 봐. 안 끌려가."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: camillo}]
+        - text: "어떻게 싸우는데?"
+          goto: rule
+        - text: "여기서 뭐 해?"
+          goto: about
+        - text: "<c:muted>다음에.</c:muted>"
+    rule:
+      text: "사슬은 끝이 제일 아파. 가까이 오면 별거 없어. 그래서 가까이 오면 닻으로 밀어. 당겨질 때 옆으로 구르는 놈도 있던데, 짐이 그러면 안 되지."
+      next: greet
+    about:
+      text: "이 나루에 배가 하루 여덟 척 들어왔어. 닻줄은 다 내가 감았고. 지금은 물이 빠져서 그렇지, 다시 들어와. 물이라는 게 원래 그래."
+      next: about2
+    about2:
+      text: "팔이 왜 이렇게 기냐고들 묻는데, 스무 해 동안 배를 당겨 봐. 배가 안 오면 팔이 늘어나."
+      next: greet
+    hint:
+      text: "북쪽 고개에 문지기 할멈 있잖아. 구드룬. 거긴 내가 당겨도 안 끌려와. 발에 뿌리가 났나 봐."
+      next: again
+
+camillo_fire:
+  npc: camillo_fire
+  start:
+    - sit
+  nodes:
+    sit:
+      text: "아까 배 봤어. 진짜야. 멀리. 아주 작게. 리노는 오리라던데 걔가 뭘 알아."
+      choices:
+        - text: "<c:muted>불이나 쬐자.</c:muted>"
+
+ransha:
+  npc: ransha
+  start:
+    - {if: {not_met: ransha}, node: first}
+    - {if: {all: [{flag: duel.gudrun}, {flag: duel.rinomaren}, {flag: duel.isolde}, {flag: duel.ottma}, {flag: duel.camillo}, {flag: duel.ransha}]}, node: done}
+    - {if: {flag: duel.ransha}, node: again}
+    - greet
+  nodes:
+    first:
+      text: "오른발부터 디디네. 대부분 왼발인데. …아, 안녕. 얼굴은 나중에 볼게."
+      next: greet
+    done:
+      text: "불 피운대. 항구 북쪽 들판에서. 춤출 자리는 내가 발로 다져 놨어."
+      choices:
+        - text: "그래, 따라와 봐."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: ransha}]
+        - text: "<c:muted>들판에서 봐.</c:muted>"
+    again:
+      text: "저번 그 걸음, 연습했거든. 보여 줄까."
+      choices:
+        - text: "그래, 따라와 봐."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: ransha}]
+        - text: "다른 결투가도 있어?"
+          goto: hint
+        - text: "<c:muted>오늘은 그냥 지나가.</c:muted>"
+    greet:
+      text: "발소리 듣고 알았어. 뒤꿈치가 급하더라."
+      choices:
+        - text: "그래, 따라와 봐."
+          tooltip: ["<c:muted>1대1 결투 · 상대 레벨은 내 레벨과 같음</c:muted>", "<c:muted>물약 사용 불가 · 져도 잃는 것 없음</c:muted>"]
+          actions: [{open: duel, id: ransha}]
+        - text: "어떻게 싸우는데?"
+          goto: rule
+        - text: "여기서 뭐 해?"
+          goto: about
+        - text: "<c:muted>다음에.</c:muted>"
+    rule:
+      text: "네가 마지막에 한 걸 내가 한 박자 뒤에 해. 구르면 나도 구르고, 뛰면 나도 뛰고. 그러니까 재밌는 걸 해 봐. 심심한 발은 금방 지겨워."
+      next: greet
+    about:
+      text: "가면? 내기에서 졌어. 저번엔 이가 아파서라고 했던가. 둘 다 맞는 걸로 해."
+      next: about2
+    about2:
+      text: "춤은 다 남의 걸음이야. 절름발이 상인, 화난 신부, 술 깬 군인. 너도 하나 두고 가."
+      next: greet
+    hint:
+      text: "늪에 종 치는 수도사 알아? 오트마. 귀가 안 들리는데 박자는 나보다 정확해. 좀 분해."
+      next: again
+
+ransha_fire:
+  npc: ransha_fire
+  start:
+    - sit
+  nodes:
+    sit:
+      text: "가면 이유, 진짜로 말해 줄까. …구드룬한테만 했어. 문지기는 입이 무겁거든."
+      choices:
+        - text: "<c:muted>불이나 쬐자.</c:muted>"

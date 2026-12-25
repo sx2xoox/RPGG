@@ -407,6 +407,17 @@ public final class ItemService {
         return h;
     }
 
+    private volatile java.util.function.Function<Player, String> potionBan = p -> null;
+
+    /** Where potions are refused (a duel): message key for the player, null = allowed. */
+    public void setPotionBan(java.util.function.Function<Player, String> rule) {
+        potionBan = rule == null ? p -> null : rule;
+    }
+
+    public @org.jetbrains.annotations.Nullable String potionBan(Player p) {
+        return potionBan.apply(p);
+    }
+
     /** Registers the cosmetic look provider (wardrobe). Null removes it. */
     public void setLookSource(LookSource source) {
         this.lookSource = source;

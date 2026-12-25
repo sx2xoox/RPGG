@@ -105,6 +105,8 @@ public final class ConsumableListener implements Listener {
     private Refusal refusal(Player p, ItemDef def, ConsumeSpec c) {
         PlayerSession s = plugin.sessions().active(p);
         if (s == null || s.isDead()) return new Refusal(null);
+        String ban = items.potionBan(p);
+        if (ban != null) return new Refusal(ban);
         if (s.level() < def.baseRequiredLevel()) {
             return new Refusal("item.msg.deny_level", Text.ph("level", def.baseRequiredLevel()));
         }

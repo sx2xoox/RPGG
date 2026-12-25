@@ -25,7 +25,7 @@ public final class Hooks {
     public static final Set<String> BUILTIN_OPEN = Set.of("forge", "spec_change", "skill_reset", "skills", "talents", "equipment");
     /** Open targets owned by modules that may not be installed. */
     public static final Set<String> RESERVED_OPEN = Set.of("shop", "bank", "market", "mail", "guild", "rift", "bounty_board",
-            "reputation_shop", "profession", "codex", "wardrobe", "tutorial", "commission_board", "arena_desk");
+            "reputation_shop", "profession", "codex", "wardrobe", "tutorial", "commission_board", "arena_desk", "duel");
 
     private final Map<String, ConditionProvider> conditions = new ConcurrentHashMap<>();
     private final Map<String, ActionHook> actions = new ConcurrentHashMap<>();

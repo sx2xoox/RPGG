@@ -23,7 +23,7 @@ public final class NpcParser implements ContentParser<NpcDef> {
     /** Poses a mannequin can hold. */
     public static final Set<String> POSES = Set.of("standing", "sneaking", "sleeping");
     private static final Set<String> KEYS = Set.of("name", "role", "icon", "place", "zone", "location", "skin", "equipment",
-            "dialogue", "portrait", "pose", "look_at", "gestures", "scale", "voice", "left_handed");
+            "dialogue", "portrait", "pose", "look_at", "gestures", "scale", "voice", "left_handed", "body");
 
     private final Predicate<String> isMaterial;
 
@@ -73,7 +73,7 @@ public final class NpcParser implements ContentParser<NpcDef> {
         boolean left = Boolean.TRUE.equals(m.get("left_handed"));
         if (placement == null) placement = new Placement(Placement.Kind.COORDS, null, null, 0, Double.NaN, 0, Float.NaN);
         return new NpcDef(id, name, role, icon, place, zone, placement, skin, eq, dialogue, portrait, pose, look, g, scale,
-                voice, left);
+                voice, left, m.containsKey("body") ? ConditionParser.id(m.get("body"), id + ".body", p) : null);
     }
 
     private static String str(Object o) {

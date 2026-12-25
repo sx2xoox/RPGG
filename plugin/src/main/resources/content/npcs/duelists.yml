@@ -1,0 +1,236 @@
+# RESONA - 결투가 6인 (duel 모듈). 몸은 content/mobs/14_duelists.yml 의 보스 몸을 그대로 쓴다(body:). 싸우는 동안에는 자리를 비운다.
+# <이름>_fire 는 여섯을 다 이긴 사람이 가까이 있을 때만 모닥불 둘레에 나타난다.
+
+gudrun:
+  name: 구드룬
+  role: 뱅가드 결투가
+  icon: trainer
+  zone: hushed_tundra
+  place: 문짝 없는 문
+  location: {anchor: duel_gudrun.duelist}
+  body: gudrun
+  gestures: {nod: false}
+  dialogue: gudrun
+  voice:
+    age: 60대
+    origin: 루멘 북문지기 서른한 해. 문이 부서진 날 빗장만 챙겨 나옴
+    register: 짧은 퉁명 반말. 문과 문턱 얘기로 돌려 말함
+    tics: ["빗장 끝으로 바닥을 긁음", "문은 열려 있어", "숨을 코로 내쉼"]
+    wants: 누가 제대로 문턱을 넘어 보는 것
+    fears: 다시 문을 닫을 일이 없어지는 것
+    avoid: 감탄, 존댓말, 옛날 자랑
+
+gudrun_fire:
+  name: 구드룬
+  role: 뱅가드 결투가
+  icon: trainer
+  zone: whispering_fields
+  place: 여섯 명 앉을 불가
+  location: {anchor: duel_fire.seat1}
+  body: gudrun
+  portrait: gudrun
+  gestures: {nod: false}
+  dialogue: gudrun_fire
+  voice:
+    age: 60대
+    origin: 루멘 북문지기 서른한 해. 문이 부서진 날 빗장만 챙겨 나옴
+    register: 짧은 퉁명 반말. 문과 문턱 얘기로 돌려 말함
+    tics: ["빗장 끝으로 바닥을 긁음", "문은 열려 있어", "숨을 코로 내쉼"]
+    wants: 누가 제대로 문턱을 넘어 보는 것
+    fears: 다시 문을 닫을 일이 없어지는 것
+    avoid: 감탄, 존댓말, 옛날 자랑
+
+rinomaren:
+  name: 리노 마른
+  role: 윈드체이서 결투가
+  icon: trainer
+  zone: whispering_fields
+  place: 과녁 세 개
+  location: {anchor: duel_rinomaren.duelist}
+  body: rinomaren
+  gestures: {nod: false}
+  dialogue: rinomaren
+  voice:
+    age: 22살
+    origin: 밀렵꾼 집안 막내. 형 셋은 잡혀감
+    register: 급한 해요체, 돈 얘기가 빠지지 않음
+    tics: ["화살 수를 셈", "아", "그거", "풀잎을 씹음"]
+    wants: 화살촉 살 돈과 형들 보석금
+    fears: 산림지기, 부러진 화살
+    avoid: 격식, 긴 설명
+
+rinomaren_fire:
+  name: 리노 마른
+  role: 윈드체이서 결투가
+  icon: trainer
+  zone: whispering_fields
+  place: 여섯 명 앉을 불가
+  location: {anchor: duel_fire.seat2}
+  body: rinomaren
+  portrait: rinomaren
+  gestures: {nod: false}
+  dialogue: rinomaren_fire
+  voice:
+    age: 22살
+    origin: 밀렵꾼 집안 막내. 형 셋은 잡혀감
+    register: 급한 해요체, 돈 얘기가 빠지지 않음
+    tics: ["화살 수를 셈", "아", "그거", "풀잎을 씹음"]
+    wants: 화살촉 살 돈과 형들 보석금
+    fears: 산림지기, 부러진 화살
+    avoid: 격식, 긴 설명
+
+isolde:
+  name: 이졸데
+  role: 아르카나 결투가
+  icon: trainer
+  zone: glass_dunes
+  place: 칠판 앞
+  location: {anchor: duel_isolde.duelist}
+  body: isolde
+  gestures: {nod: false}
+  dialogue: isolde
+  voice:
+    age: 50대
+    origin: 사구 마법 학교에서 쫓겨난 교사
+    register: 또박또박한 수업 말투, 해요체
+    tics: ["첫째 둘째를 붙여 말함", "안경을 밀어 올림", "틀리면 다시 읽어 줌"]
+    wants: 끝까지 앉아 있는 학생 한 명
+    fears: 시험 문제를 숨기던 옛 동료들처럼 되는 것
+    avoid: 반말, 얼버무림
+
+isolde_fire:
+  name: 이졸데
+  role: 아르카나 결투가
+  icon: trainer
+  zone: whispering_fields
+  place: 여섯 명 앉을 불가
+  location: {anchor: duel_fire.seat3}
+  body: isolde
+  portrait: isolde
+  gestures: {nod: false}
+  dialogue: isolde_fire
+  voice:
+    age: 50대
+    origin: 사구 마법 학교에서 쫓겨난 교사
+    register: 또박또박한 수업 말투, 해요체
+    tics: ["첫째 둘째를 붙여 말함", "안경을 밀어 올림", "틀리면 다시 읽어 줌"]
+    wants: 끝까지 앉아 있는 학생 한 명
+    fears: 시험 문제를 숨기던 옛 동료들처럼 되는 것
+    avoid: 반말, 얼버무림
+
+ottma:
+  name: 수사 오트마
+  role: 오라클 결투가
+  icon: trainer
+  zone: ashen_mire
+  place: 건져 올린 종
+  location: {anchor: duel_ottma.duelist}
+  body: ottma
+  gestures: {nod: false}
+  dialogue: ottma
+  voice:
+    age: 60대
+    origin: 늪의 예배당 종지기 수도사 사십 년
+    register: 느긋한 반말. 귀가 먹어 되묻고 엉뚱하게 알아들음
+    tics: ["어? 뭐라고?", "귀에 손을 댐", "웃음"]
+    wants: 종소리를 배로 한 번 더 느끼는 것
+    fears: 종이 다시 가라앉는 것
+    avoid: 화내기, 어려운 교리
+
+ottma_fire:
+  name: 수사 오트마
+  role: 오라클 결투가
+  icon: trainer
+  zone: whispering_fields
+  place: 여섯 명 앉을 불가
+  location: {anchor: duel_fire.seat4}
+  body: ottma
+  portrait: ottma
+  gestures: {nod: false}
+  dialogue: ottma_fire
+  voice:
+    age: 60대
+    origin: 늪의 예배당 종지기 수도사 사십 년
+    register: 느긋한 반말. 귀가 먹어 되묻고 엉뚱하게 알아들음
+    tics: ["어? 뭐라고?", "귀에 손을 댐", "웃음"]
+    wants: 종소리를 배로 한 번 더 느끼는 것
+    fears: 종이 다시 가라앉는 것
+    avoid: 화내기, 어려운 교리
+
+camillo:
+  name: 카밀로
+  role: 체인리퍼 결투가
+  icon: trainer
+  zone: ashen_mire
+  place: 배 없는 선창
+  location: {anchor: duel_camillo.duelist}
+  body: camillo
+  gestures: {nod: false}
+  dialogue: camillo
+  voice:
+    age: 40대
+    origin: 잉걸 나루 닻줄꾼
+    register: 능청스러운 반말. 사람도 짐처럼 말함
+    tics: ["사슬을 손등에 감았다 풂", "가만있어", "물때 얘기"]
+    wants: 배가 다시 들어오는 것
+    fears: 빈 선창에서 늙는 것
+    avoid: 존댓말, 배가 안 온다는 말
+
+camillo_fire:
+  name: 카밀로
+  role: 체인리퍼 결투가
+  icon: trainer
+  zone: whispering_fields
+  place: 여섯 명 앉을 불가
+  location: {anchor: duel_fire.seat5}
+  body: camillo
+  portrait: camillo
+  gestures: {nod: false}
+  dialogue: camillo_fire
+  voice:
+    age: 40대
+    origin: 잉걸 나루 닻줄꾼
+    register: 능청스러운 반말. 사람도 짐처럼 말함
+    tics: ["사슬을 손등에 감았다 풂", "가만있어", "물때 얘기"]
+    wants: 배가 다시 들어오는 것
+    fears: 빈 선창에서 늙는 것
+    avoid: 존댓말, 배가 안 온다는 말
+
+ransha:
+  name: 란샤
+  role: 윈드댄서 결투가
+  icon: trainer
+  zone: glass_dunes
+  place: 등불 무대
+  location: {anchor: duel_ransha.duelist}
+  body: ransha
+  gestures: {nod: false}
+  dialogue: ransha
+  voice:
+    age: 나이를 물으면 매번 다름
+    origin: 떠돌이 춤꾼. 고향은 말할 때마다 바뀜
+    register: 나른한 반말, 발 얘기를 먼저 함
+    tics: ["상대 발을 봄", "박자를 셈", "가면 이유를 지어냄"]
+    wants: 처음 보는 걸음
+    fears: 똑같은 춤을 두 번 추는 것
+    avoid: 진지한 고백, 존댓말
+
+ransha_fire:
+  name: 란샤
+  role: 윈드댄서 결투가
+  icon: trainer
+  zone: whispering_fields
+  place: 여섯 명 앉을 불가
+  location: {anchor: duel_fire.seat6}
+  body: ransha
+  portrait: ransha
+  gestures: {nod: false}
+  dialogue: ransha_fire
+  voice:
+    age: 나이를 물으면 매번 다름
+    origin: 떠돌이 춤꾼. 고향은 말할 때마다 바뀜
+    register: 나른한 반말, 발 얘기를 먼저 함
+    tics: ["상대 발을 봄", "박자를 셈", "가면 이유를 지어냄"]
+    wants: 처음 보는 걸음
+    fears: 똑같은 춤을 두 번 추는 것
+    avoid: 진지한 고백, 존댓말

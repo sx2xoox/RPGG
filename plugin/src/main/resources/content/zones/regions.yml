@@ -663,6 +663,119 @@ wet_hollow:
   description:
     - 비가 없는 날에도 처마 끝이 젖어 있다. 섬 밑에 구름이 붙어 있는데 그 구름은 숨을 쉰다.
 
+# 결투장(docs/modules/region_bosses.md §결투). 안에는 몬스터가 나지 않는다.
+duel_gudrun:
+  name: 문짝 없는 문
+  subtitle: 늑대 고개 아래, 벽도 문짝도 없이 선 문
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [-478, -2084]
+    radius: 22
+  title:
+    style: subtle
+  discovery_xp: 7500
+  description:
+    - 문틀만 남아 있다. 누가 빗장 자리를 매일 닦는지 거기만 눈이 안 쌓였다.
+
+duel_rinomaren:
+  name: 과녁 세 개
+  subtitle: 바람문 옆 풀밭에 세운 짚 과녁
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [333, -36]
+    radius: 22
+  title:
+    style: subtle
+  discovery_xp: 25
+  description:
+    - 과녁마다 구멍이 가운데 하나씩뿐이다. 울타리에는 기운 조끼가 널려 있다.
+
+duel_isolde:
+  name: 칠판 앞
+  subtitle: 유리 호수 동쪽, 모래 위의 교실
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [1351, -1082]
+    radius: 22
+  title:
+    style: subtle
+  discovery_xp: 3200
+  description:
+    - 칠판과 긴 의자가 있는데 학생은 없다. 의자 위 모래에는 앉은 자국이 하나도 없다.
+
+duel_ottma:
+  name: 건져 올린 종
+  subtitle: 가라앉은 예배당 북쪽, 마른땅의 종틀
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [-1350, -554]
+    radius: 22
+  title:
+    style: subtle
+  discovery_xp: 13000
+  description:
+    - 늪에서 건진 종을 새 종틀에 매달았다. 종 치는 시각은 아무도 모른다. 치는 사람도 모른다.
+
+duel_camillo:
+  name: 배 없는 선창
+  subtitle: 잉걸 나루 건너편, 배가 안 닿는 말뚝
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [-995, -71]
+    radius: 22
+  title:
+    style: subtle
+  discovery_xp: 13000
+  description:
+    - 말뚝과 짐은 있는데 물이 멀다. 사슬 끄는 자국이 원을 그리며 나 있다.
+
+duel_ransha:
+  name: 등불 무대
+  subtitle: 노을 아치 옆, 줄등을 건 춤터
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [605, -1248]
+    radius: 22
+  title:
+    style: subtle
+  discovery_xp: 3200
+  description:
+    - 줄등은 낮에도 켜져 있다. 깔개 한가운데만 발뒤꿈치 모양으로 닳았다.
+
+duel_fire:
+  name: 여섯 명 앉을 불가
+  subtitle: 루멘 항구 북쪽 들판의 모닥불
+  type: field
+  world: resona
+  priority: 15
+  shape:
+    type: cylinder
+    center: [64, -132]
+    radius: 22
+  title:
+    style: subtle
+  discovery_xp: 25
+  description:
+    - 누가 피웠는지 불은 늘 살아 있다. 통나무 둘레에 풀이 눌린 자리가 여섯 군데다.
+
 uncharted:
   name: 미지의 바다
   subtitle: 해도에 없는 곳

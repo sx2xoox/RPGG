@@ -66,13 +66,17 @@ public final class NpcRuntime implements Listener {
     };
     private Consumer<NpcHandle> onDespawn = h -> {
     };
+    /** NPCs that are elsewhere for now (a duelist in a duel): not spawned until they are back. */
+    private final java.util.Set<String> away = new java.util.HashSet<>();
     private long tick;
 
     public NpcRuntime(ResonaPlugin plugin, NpcConfig config, PackTextures textures) {
         this.plugin = plugin;
         this.config = config;
         this.entities = new NpcEntities(() -> this.config, textures,
-                () -> plugin.services().find(ItemService.class).orElse(null), plugin.getLogger());
+                () -> plugin.services().find(ItemService.class).orElse(null),
+                id -> plugin.services().find(gg.resona.mob.MobService.class).flatMap(s -> s.def(id))
+                        .map(gg.resona.mob.model.MobDef::body).orElse(null), plugin.getLogger());
     }
 
     void listeners(Consumer<NpcHandle> onSpawn, Consumer<NpcHandle> onDespawn) {
@@ -310,6 +314,7 @@ public final class NpcRuntime implements Listener {
                     if (h.entity != null && !h.entity.isValid()) forget(h);
                     continue;
                 }
+                if (away.contains(h.id())) continue;
                 if (!h.spawned()) spawn(h);
                 else if (!h.platesValid()) mountPlate(h);
             } catch (RuntimeException ex) {
@@ -319,9 +324,21 @@ public final class NpcRuntime implements Listener {
         if (moved) reindex();
     }
 
+    /** Takes an NPC off its place, or puts it back. */
+    public void away(String id, boolean gone) {
+        if (!(gone ? away.add(id) : away.remove(id))) return;
+        NpcHandle h = handles.get(id);
+        if (h == null) return;
+        if (gone) despawn(h);
+        else if (h.home != null && h.home.getWorld().isChunkLoaded(h.chunkX(), h.chunkZ())) spawn(h);
+    }
+
     private void spawn(NpcHandle h) {
         forget(h);
+        if (away.contains(h.id())) return;
         h.entity = entities.spawn(h);
+        h.body = entities.body(h);
+        h.nextBreath = tick;
         h.generation++;
         h.yaw = h.homeYaw();
         h.pitch = 0;
@@ -405,6 +422,8 @@ public final class NpcRuntime implements Listener {
         h.plates = new WorldPlate[0];
         for (TextDisplay[] arr : h.markers.values()) for (TextDisplay t : arr) if (t != null && t.isValid()) t.remove();
         h.markers.clear();
+        for (var b : h.body) if (b.isValid()) b.remove();
+        h.body = new org.bukkit.entity.ItemDisplay[0];
         if (h.entity != null && h.entity.isValid()) h.entity.remove();
         h.entity = null;
     }
@@ -537,7 +556,12 @@ public final class NpcRuntime implements Listener {
                 h.yaw = ny;
                 h.pitch = np;
                 m.setRotation(ny, np);
+                for (var b : h.body) b.setRotation(ny, 0);
             }
+        }
+        if (h.body.length > 0 && tick >= h.nextBreath) {
+            h.nextBreath = tick + 34;
+            entities.breathe(h, h.breathIn = !h.breathIn, 34);
         }
         if (tick >= h.nextSwing) {
             h.nextSwing = tick + swingDelay(h);
@@ -560,6 +584,7 @@ public final class NpcRuntime implements Listener {
         Location at = h.entity.getLocation();
         h.yaw = LookMath.yawTo(at.getX(), at.getZ(), p.getX(), p.getZ());
         h.entity.setRotation(h.yaw, h.pitch);
+        for (var b : h.body) b.setRotation(h.yaw, 0);
     }
 
     /** Gentle up/down drift of visible quest markers (Display interpolation; one packet per marker per second). */

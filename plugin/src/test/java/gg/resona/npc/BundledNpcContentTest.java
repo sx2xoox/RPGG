@@ -217,7 +217,7 @@ class BundledNpcContentTest {
     void everyFieldZoneHasLoreNpcs() {
         for (String z : List.of("whispering_fields", "rustwood", "glass_dunes", "hushed_tundra", "ashen_mire", "hollow_deep",
                 "fallen_belfry")) {
-            long n = npcs.values().stream().filter(d -> z.equals(d.zone())).count();
+            long n = npcs.values().stream().filter(d -> z.equals(d.zone()) && d.body() == null).count();   // duelists are extra
             assertTrue(n >= 5 && n <= 10, z + " has " + n + " npcs");
         }
     }

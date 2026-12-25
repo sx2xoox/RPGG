@@ -123,7 +123,7 @@ class TownNpcPlacementTest {
 
     private static BlockPlan plan(Map<String, BlockPlan> plans, TerrainModel model, String town) {
         return plans.computeIfAbsent(town, t -> {
-            BlockPlan p = Planners.get(t).plan(new SiteContext(model.layout.site(t), model, -64, 320));
+            BlockPlan p = Planners.get(t).plan(new SiteContext(gg.resona.zone.build.SitePlanner.site(Planners.get(t), model), model, -64, 320));
             p.connect();
             return p;
         });

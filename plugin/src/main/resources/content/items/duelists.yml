@@ -1,0 +1,73 @@
+# RESONA 아이템: 결투가의 무기 외형 (docs/modules/region_bosses.md §결투). 처음 이기면 바로 익힌다. 모델은 tools/pack/art/boss_trophies.py
+
+look_gudrun:
+  name: 북문 빗장
+  category: token
+  rarity: epic
+  material: paper
+  model: look/gudrun
+  stack: 1
+  sell_value: 200
+  description: ["경첩이 그대로 달린 쇠빗장. 손때가 묻은 쪽이 손잡이다.", "쓰면 대검 외형으로 익힌다."]
+  flavor: "구드룬이 문턱 너머로 던져 준 것."
+  tags: [cosmetic, look_greatsword]
+
+look_rinomaren:
+  name: 뿔 덧댄 짧은 활
+  category: token
+  rarity: epic
+  material: paper
+  model: look/rinomaren
+  stack: 1
+  sell_value: 200
+  description: ["부러진 데마다 뿔을 덧대어 처음 나무는 반도 안 남았다.", "쓰면 활 외형으로 익힌다."]
+  flavor: "리노가 외상값 대신 내놓은 것."
+  tags: [cosmetic, look_bow]
+
+look_isolde:
+  name: 놋쇠 끝 지시봉
+  category: token
+  rarity: epic
+  material: paper
+  model: look/isolde
+  stack: 1
+  sell_value: 200
+  description: ["칠판을 짚던 지팡이. 끝에 분필 가루가 하얗게 배었다.", "쓰면 지팡이 외형으로 익힌다."]
+  flavor: "이졸데가 만점 답안에 붙여 준 것."
+  tags: [cosmetic, look_staff]
+
+look_ottma:
+  name: 종추 망치
+  category: token
+  rarity: epic
+  material: paper
+  model: look/ottma
+  stack: 1
+  sell_value: 200
+  description: ["종 안에서 떼어 낸 추에 자루를 달았다. 흔들면 아직 운다.", "쓰면 종망치 외형으로 익힌다."]
+  flavor: "오트마가 두 번 권해서 받은 것."
+  tags: [cosmetic, look_bellhammer]
+
+look_camillo:
+  name: 짐 갈고리 사슬
+  category: token
+  rarity: epic
+  material: paper
+  model: look/camillo
+  stack: 1
+  sell_value: 200
+  description: ["닻줄 끝에 짐 갈고리를 달았다. 소금기가 가시질 않는다.", "쓰면 사슬낫 외형으로 익힌다."]
+  flavor: "카밀로가 매듭째 풀어 준 것."
+  tags: [cosmetic, look_chain_sickle]
+
+look_ransha:
+  name: 쇠살 부채
+  category: token
+  rarity: epic
+  material: paper
+  model: look/ransha
+  stack: 1
+  sell_value: 200
+  description: ["살이 쇠라서 펼 때마다 칼 뽑는 소리가 난다.", "쓰면 전투 부채 외형으로 익힌다."]
+  flavor: "란샤가 걸음 하나와 바꾼 것."
+  tags: [cosmetic, look_war_fan]

@@ -1,0 +1,14 @@
+# RESONA 결투 (duel 모듈) 시스템 문구
+
+duel:
+  fight: "<c:gold>결투 시작</c:gold>"
+  won: "<c:gold>승리</c:gold>"
+  lost: "<c:muted>패배</c:muted>"
+  busy: "<prefix><c:warning>이미 결투 중 · 끝난 뒤 다시 신청</c:warning>"
+  too_far: "<prefix><c:warning>결투장 안에서만 신청 가능</c:warning>"
+  called_off: "<prefix><c:muted>결투 취소</c:muted>"
+  come_back: "<c:warning>밧줄 밖 · <seconds>초 안에 복귀</c:warning>"
+  left: "<prefix><c:muted>밧줄 밖에 오래 머물러 결투 종료</c:muted>"
+  no_potions: "<c:warning>결투 중 물약 사용 불가</c:warning>"
+  left_to_beat: "<prefix><c:text>이기지 못한 결투가 <c:gold><count>명</c:gold></c:text>"
+  all_beaten: "<prefix><c:gold>결투가 여섯 명에게 모두 승리</c:gold> <c:dim>·</c:dim> <c:text>루멘 항구 북쪽 들판의 모닥불에서 기다리는 중</c:text>"

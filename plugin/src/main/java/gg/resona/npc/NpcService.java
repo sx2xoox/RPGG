@@ -73,6 +73,11 @@ public final class NpcService {
         return npcId(e) != null;
     }
 
+    /** Takes an NPC off its place for a while (a duelist who is fighting), or puts it back. */
+    public void away(String id, boolean gone) {
+        runtime.away(id, gone);
+    }
+
     public void setQuestMarkerProvider(@Nullable QuestMarkerProvider provider) {
         markers.provider(provider);
     }

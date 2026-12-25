@@ -316,6 +316,17 @@ public final class CombatService {
         return damage.deal(request);
     }
 
+    private java.util.function.BiPredicate<UUID, UUID> healRule = (source, target) -> true;
+
+    /** Who may heal whom (a duel keeps helpers out); null = everyone. */
+    public void healRule(java.util.function.BiPredicate<UUID, UUID> rule) {
+        healRule = rule == null ? (source, target) -> true : rule;
+    }
+
+    public boolean healAllowed(Combatant source, Combatant target) {
+        return source == null || target == null || healRule.test(source.uuid(), target.uuid());
+    }
+
     /**
      * Heals {@code target}, applying the source's HEALING_PERCENT. Shows a heal number to the involved
      * players. Returns the health actually restored.

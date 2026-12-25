@@ -1,0 +1,36 @@
+# RESONA 칭호: 결투가. 얻는 곳: content/achievements/14_duelists.yml
+t_gudrun:
+  name: "<c:epic>문턱 넘은 사람"
+  description: 「문은 열려 있었다」 달성
+  source: achievement
+  order: 797
+t_rinomaren:
+  name: "<c:epic>화살값 물어 준 사람"
+  description: 「저녁값」 달성
+  source: achievement
+  order: 798
+t_isolde:
+  name: "<c:epic>만점 답안"
+  description: 「받아쓰기」 달성
+  source: achievement
+  order: 799
+t_ottma:
+  name: "<c:epic>귀에 들린 사람"
+  description: 「어? 뭐라고?」 달성
+  source: achievement
+  order: 800
+t_camillo:
+  name: "<c:epic>매듭을 푼 자"
+  description: 「안 끌려가는 짐」 달성
+  source: achievement
+  order: 801
+t_ransha:
+  name: "<c:epic>오른발부터 딛는 자"
+  description: 「한 박자 먼저」 달성
+  source: achievement
+  order: 802
+t_duel_fire:
+  name: "<c:legendary>일곱째로 앉은 사람"
+  description: 「여섯 명 앉을 자리」 달성
+  source: achievement
+  order: 803
