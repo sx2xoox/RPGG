@@ -24,7 +24,8 @@ public final class SiteContext {
         this.model = model;
         this.layout = model.layout;
         this.ground = new Ground(model);
-        this.y = (int) Math.round(model.siteY(site.id()));
+        double y = model.siteY(site.id());
+        this.y = Double.isNaN(y) ? ground.top((int) Math.floor(site.x()), (int) Math.floor(site.z())) : (int) Math.round(y);
         this.seed = Rand.seed(site.id());
         this.minY = minY;
         this.maxY = maxY;

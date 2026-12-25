@@ -51,7 +51,7 @@ class PlanDump {
             }
             long t0 = System.nanoTime();
             BlockPlan plan = hub ? gg.resona.zone.worldgen.HubPlanner.plan(0, 66, 0, -64, 320)
-                    : p.plan(new SiteContext(model.layout.site(id), model, -64, 320));
+                    : p.plan(new SiteContext(SitePlanner.site(p, model), model, -64, 320));
             if (!hub) plan.connect();
             else for (long k : new java.util.ArrayList<>(plan.cells().keySet())) {   // drop the character room far above
                 if (BlockPlan.keyY(k) > 200) plan.remove(BlockPlan.keyX(k), BlockPlan.keyY(k), BlockPlan.keyZ(k));

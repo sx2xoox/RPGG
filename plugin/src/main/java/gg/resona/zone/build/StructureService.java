@@ -112,7 +112,7 @@ public final class StructureService {
         BuiltState state = BuiltState.load(w);
         int n = 0;
         for (SitePlanner p : Planners.all()) {
-            WorldLayout.Site site = model.layout.site(p.site());
+            WorldLayout.Site site = SitePlanner.site(p, model);
             if (site == null) {
                 log.warning("Site planner " + p.site() + " has no layout site");
                 continue;

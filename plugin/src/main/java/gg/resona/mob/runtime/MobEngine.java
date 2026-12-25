@@ -56,6 +56,7 @@ public final class MobEngine implements CombatantResolver {
     public final gg.resona.mob.rule.Props props;
     public final SpawnDirector spawner;
     public final WorldBossScheduler worldBosses;
+    public final gg.resona.mob.boss.RegionBosses regionBosses;
     /** Original display bodies (docs/modules/mob_bodies.md). */
     public final gg.resona.mob.body.BodyRigs bodies;
     private final SessionRegistry sessions;
@@ -78,6 +79,7 @@ public final class MobEngine implements CombatantResolver {
         this.props = new gg.resona.mob.rule.Props(this);
         this.spawner = new SpawnDirector(this);
         this.worldBosses = new WorldBossScheduler(this);
+        this.regionBosses = new gg.resona.mob.boss.RegionBosses(this);
         this.bodies = new gg.resona.mob.body.BodyRigs(rt.models, () -> 1.0f);
         factory.onCreated(this::init);
     }
@@ -112,6 +114,7 @@ public final class MobEngine implements CombatantResolver {
         gg.resona.mob.ability.Omens.clear();
         bosses.clear();
         worldBosses.clear();
+        regionBosses.clear();
         bodies.clear();
         rt.registry.clear();
     }
@@ -130,6 +133,7 @@ public final class MobEngine implements CombatantResolver {
         run("locomotion", () -> locomotion.tick(brain.awake(), now));
         run("spawner", () -> spawner.tick(now));
         if (now % 20 == 10) run("world bosses", worldBosses::tick);
+        if (now % 10 == 5) run("region bosses", regionBosses::tick);
         run("nameplates", () -> plates.tick(brain.awake(), now));
         run("bodies", () -> bodies.tick(brain.awake()));
     }

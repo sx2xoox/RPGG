@@ -77,6 +77,8 @@ public final class BodyRigs {
         int index;
         String shown;
         boolean tint;
+        /** Taken off for now ({@link #hide}). */
+        boolean hidden;
         float spin;
         /** Frame set in use (the part's own, or a boss phase's on top) with its in-between frames. */
         BodyFrames frames;
@@ -126,6 +128,9 @@ public final class BodyRigs {
         boolean wasAttacking;
         boolean wasCasting;
         long castUntil;
+        /** Named frame held for now ({@link #pose}). */
+        String held;
+        long heldUntil;
         long fxNext;
         final int fxPhase;
 
@@ -279,6 +284,31 @@ public final class BodyRigs {
         r.poseNext = 0;
     }
 
+    /**
+     * Holds the frame {@code <rest>_<name>} on every part that has one (a dive, a roll, a raised head) for {@code ticks};
+     * 0 lets go. It wins over walking and striking.
+     */
+    public void pose(ActiveMob m, String name, int ticks) {
+        Rig r = rigs.get(m.uuid);
+        if (r == null || r.deathStart >= 0) return;
+        r.held = ticks > 0 ? name : null;
+        r.heldUntil = tick + ticks;
+        r.poseNext = 0;
+    }
+
+    /** Takes parts off the body, or puts them back: those whose model id contains one of {@code names} (none = every part). */
+    public void hide(ActiveMob m, boolean hidden, String... names) {
+        Rig r = rigs.get(m.uuid);
+        if (r == null || r.deathStart >= 0) return;
+        for (Slot sl : r.parts) {
+            boolean hit = names.length == 0;
+            for (String n : names) hit |= sl.p.model().contains(n);
+            if (!hit || sl.hidden == hidden) continue;
+            sl.hidden = hidden;
+            if (sl.d.isValid()) sl.d.setItemStack(hidden ? ItemStack.empty() : stack(sl.shown, sl.tint));
+        }
+    }
+
     /** Damage dealt outside a basic attack (abilities, contact): strike frame at once, unless a blow is under way. */
     public void attack(ActiveMob m) {
         Rig r = rigs.get(m.uuid);
@@ -304,7 +334,7 @@ public final class BodyRigs {
         float yaw = Float.isNaN(r.yaw) ? r.m.entity.getBodyYaw() : r.yaw;
         for (Slot sl : r.parts) {
             if (!sl.d.isValid()) continue;
-            if (r.spec.hurt() == BodySpec.Hurt.TINT) sl.d.setItemStack(stack(sl.shown, true));
+            if (r.spec.hurt() == BodySpec.Hurt.TINT && !sl.hidden) sl.d.setItemStack(stack(sl.shown, true));
             Transformation t = BodyMath.transform(sl.p, r.s, yaw, r.pitch, r.attach, 0, sl.spin, 1);
             if (r.spec.death() == BodySpec.Death.TOPPLE) t = BodyMath.topple(t, yaw, r.attach, 90);
             else t = new Transformation(t.getTranslation(), t.getLeftRotation(), new Vector3f(0.01f), t.getRightRotation());
@@ -476,7 +506,10 @@ public final class BodyRigs {
             }
             String want = sl.frames.at(r.moving || flying || glides, r.cycle, casting, r.m.cast != null || tick < r.castUntil,
                     attacking || in.since >= 0 ? (int) (tick - r.attackStart) : -1, in.lands, (int) (r.attackUntil - r.attackStart));
-            if (!attacking && !flip && !want.equals(sl.shown)) want = sl.shown;
+            String held = tick < r.heldUntil && r.held != null ? sl.frames.rest() + "_" + r.held : null;
+            if (held != null && models.has(held)) want = held;
+            else if (!attacking && !flip && !want.equals(sl.shown)) want = sl.shown;
+            if (sl.hidden) continue;
             if (!want.equals(sl.shown) || tint != sl.tint) {
                 if (!models.has(want)) want = sl.p.model();
                 sl.shown = want;

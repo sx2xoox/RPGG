@@ -255,3 +255,83 @@ items:
     model: mob_body/prop_old_serban
     textures: {"0": {png: item/mob_body/prop_old_serban.png}}
     tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_soil:
+    type: model
+    model: mob_body/prop_soil
+    textures: {"0": {png: item/mob_body/prop_soil.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_lynx_shadow:
+    type: model
+    model: mob_body/prop_lynx_shadow
+    textures: {"0": {png: item/mob_body/prop_lynx_shadow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_scrap_board:
+    type: model
+    model: mob_body/prop_scrap_board
+    textures: {"0": {png: item/mob_body/prop_scrap_board.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_scrap_shield:
+    type: model
+    model: mob_body/prop_scrap_shield
+    textures: {"0": {png: item/mob_body/prop_scrap_shield.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_scrap_nails:
+    type: model
+    model: mob_body/prop_scrap_nails
+    textures: {"0": {png: item/mob_body/prop_scrap_nails.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_steeple:
+    type: model
+    model: mob_body/prop_steeple
+    textures: {"0": {png: item/mob_body/prop_steeple.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_puddle:
+    type: model
+    model: mob_body/prop_puddle
+    textures: {"0": {png: item/mob_body/prop_puddle.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_lure_bell:
+    type: model
+    model: mob_body/prop_lure_bell
+    textures: {"0": {png: item/mob_body/prop_lure_bell.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_spent_arrow:
+    type: model
+    model: mob_body/prop_spent_arrow
+    textures: {"0": {png: item/mob_body/prop_spent_arrow.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_snare:
+    type: model
+    model: mob_body/prop_snare
+    textures: {"0": {png: item/mob_body/prop_snare.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_drawn_line:
+    type: model
+    model: mob_body/prop_drawn_line
+    textures: {"0": {png: item/mob_body/prop_drawn_line.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_slate_fire:
+    type: model
+    model: mob_body/prop_slate_fire
+    textures: {"0": {png: item/mob_body/prop_slate_fire.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_slate_ice:
+    type: model
+    model: mob_body/prop_slate_ice
+    textures: {"0": {png: item/mob_body/prop_slate_ice.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_slate_bolt:
+    type: model
+    model: mob_body/prop_slate_bolt
+    textures: {"0": {png: item/mob_body/prop_slate_bolt.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_ring_stake:
+    type: model
+    model: mob_body/prop_ring_stake
+    textures: {"0": {png: item/mob_body/prop_ring_stake.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/prop_open_fan:
+    type: model
+    model: mob_body/prop_open_fan
+    textures: {"0": {png: item/mob_body/prop_open_fan.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

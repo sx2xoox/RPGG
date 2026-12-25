@@ -10,6 +10,7 @@ import gg.resona.core.event.RpgActivityEvent;
 import gg.resona.core.text.Messages;
 import gg.resona.core.text.Text;
 import gg.resona.core.util.Formats;
+import gg.resona.mob.boss.RegionBosses;
 import gg.resona.mob.hook.RewardPolicy;
 import gg.resona.mob.logic.RewardMath;
 import gg.resona.mob.model.LootSpec;
@@ -48,9 +49,11 @@ public final class KillRewards implements Listener {
     private final MobRuntime rt;
     private final SessionRegistry sessions;
     private final LevelService levels;
+    private final RegionBosses dens;
 
-    public KillRewards(MobRuntime rt) {
+    public KillRewards(MobRuntime rt, RegionBosses dens) {
         this.rt = rt;
+        this.dens = dens;
         this.sessions = rt.plugin.sessions();
         this.levels = rt.plugin.levels();
     }
@@ -85,11 +88,17 @@ public final class KillRewards implements Listener {
         boolean loot = !m.options.noLoot() && !m.options.minion() && !m.options.noRewards();
         LootSpec.Roll roll = loot ? def.loot().forRank(m.rank) : null;
         var rng = ThreadLocalRandom.current();
+        boolean region = RegionBosses.of(m);
+        if (region) dens.killed(m);
         for (RewardPolicy.Share share : shares) {
             Player p = share.player();
             PlayerSession s = sessions.active(p);
             if (s == null) continue;
-            if (!m.options.noRewards()) {
+            if (region && share.loot() && !RegionBosses.claim(s, def.id(), RegionBosses.today(rt))) {
+                // the second time in a day: only what can be cut off it
+                if (eligibleForLoot(m, p, killer, c)) rt.items.rollAndDrop(def.loot().forRank(m.rank).table() + RegionBosses.AGAIN, p, at, m.level);
+                Messages.send(p, "mob.region.again", Text.ph("name", m.displayName()));
+            } else if (!m.options.noRewards()) {
                 double factor = share.xpFactor() * (m.options.minion() ? rt.config.minionXp() : 1);
                 // Rift mobs keep the share of a level bar they paid before the curve change (below 100).
                 if ("rift".equals(m.options.zone())) factor *= gg.resona.core.balance.Balance.riftXpScale(m.level);

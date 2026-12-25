@@ -99,3 +99,20 @@ world-boss:
       days: [SUNDAY]
       zone: deep
       level: 100
+
+# 지역 보스(docs/modules/region_bosses.md): 지역마다 한 마리, 정해진 보금자리에 산다.
+region-bosses:
+  # 잡힌 뒤 돌아오기까지(분).
+  respawn-minutes: 30
+  # 싸우는 사람 1명 추가마다 생명력 +75%, 4명까지 센다.
+  health-per-extra-player: 0.75
+  max-players: 4
+  # 몬스터: 보금자리 부지(zone.build.lair).
+  dens:
+    plowbadger: badger_sett
+    nailback: nailess_smithy
+    emptyshadow: glass_den
+    soundowl: bell_burrow
+    coldember: cinder_den
+    spareleg: spare_shelf
+    undercloud: wet_hollow

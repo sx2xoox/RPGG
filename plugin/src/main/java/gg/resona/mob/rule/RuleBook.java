@@ -40,6 +40,20 @@ public final class RuleBook {
             Map.entry("rift_tongueless_bell", new Entry(BellRule::new, Set.of("leap"), Set.of("rift_tongueless_bell_shut"))),
             Map.entry("rift_veil_fold", new Entry(VeilRule::new, Set.of("curtain", "tear"), Set.of("rift_veil_fold_half", "rift_veil_fold_other"))),
             Map.entry("velkar", new Entry(VelkarRule::new, Set.of("hands", "shards", "peal"), Set.of("velkar_handless", "velkar_hand"))),
+            Map.entry("plowbadger", new Entry(BadgerRule::new, Set.of("furrow", "paws", "clods", "crossing", "twin"))),
+            Map.entry("nailback", new Entry(NailbackRule::new, Set.of("board", "shield", "nails", "butt", "wheel", "ball"), Set.of("nailback_bare", "nailback_ball"))),
+            Map.entry("emptyshadow", new Entry(ShadowRule::new, Set.of("fade", "leap", "claws", "twin", "run"))),
+            Map.entry("soundowl", new Entry(OwlRule::new, Set.of("stoop", "clap", "quills", "shake"), Set.of("soundowl_bell"))),
+            Map.entry("coldember", new Entry(EmberRule::new, Set.of("bite", "blast", "tail", "boil", "embers"))),
+            Map.entry("spareleg", new Entry(BridgeRule::new, Set.of("circle", "jaws", "legs", "drop"),
+                    Set.of("spareleg_seg", "spareleg_bare", "spareleg_torn", "spareleg_tail"))),
+            Map.entry("undercloud", new Entry(CloudRule::new, Set.of("under", "wing", "tail", "spire", "pass"))),
+            Map.entry("gudrun", new Entry(DuelRule::new, Set.of("line", "cleave", "hinge", "gate"))),
+            Map.entry("rinomaren", new Entry(DuelRule::new, Set.of("shot", "back", "snare", "daggers"))),
+            Map.entry("isolde", new Entry(DuelRule::new, Set.of("recite", "blink", "two"))),
+            Map.entry("ottma", new Entry(DuelRule::new, Set.of("tolls", "swing", "ring", "slam"))),
+            Map.entry("camillo", new Entry(DuelRule::new, Set.of("haul", "round", "anchor", "both"))),
+            Map.entry("ransha", new Entry(DuelRule::new, Set.of("echo", "turn", "throw", "steps"))),
             Map.entry("dune_whale", new Entry(WhaleRule::new, Set.of("dive", "wave", "arcs"), Set.of("dune_whale_ridge", "dune_whale_back")))
     );
 

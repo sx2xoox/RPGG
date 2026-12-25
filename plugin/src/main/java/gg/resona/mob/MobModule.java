@@ -127,7 +127,7 @@ public final class MobModule implements RpgModule, Listener {
         PluginManager pm = Bukkit.getPluginManager();
         pm.registerEvents(listener, plugin);
         pm.registerEvents(natural, plugin);
-        pm.registerEvents(new KillRewards(rt), plugin);
+        pm.registerEvents(new KillRewards(rt, engine.regionBosses), plugin);
         pm.registerEvents(this, plugin);
         plugin.services().register(MobService.class, new MobService(engine));
         new MobCommands(engine).register(plugin.commands());

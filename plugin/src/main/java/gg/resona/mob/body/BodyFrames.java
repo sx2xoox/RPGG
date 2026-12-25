@@ -57,6 +57,10 @@ public final class BodyFrames {
         return List.copyOf(out);
     }
 
+    public String rest() {
+        return rest;
+    }
+
     public List<String> walk() {
         return walk;
     }

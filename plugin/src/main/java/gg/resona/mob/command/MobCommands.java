@@ -210,6 +210,7 @@ public final class MobCommands {
             Messages.send(sender, "mob.cmd.boss_started", Text.ph("id", id));
             return Command.SINGLE_SUCCESS;
         }
+        engine.regionBosses.back(id);                                      // a den's own boss is home again too
         Location at = target(ctx.getSource());
         ActiveMob m = engine.spawn(def, at, def.level().max(), SpawnOptions.DEFAULT);
         if (m == null) {

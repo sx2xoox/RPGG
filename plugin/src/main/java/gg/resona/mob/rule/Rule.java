@@ -217,6 +217,48 @@ public abstract class Rule {
         return delay + warn - 2 + ticks;
     }
 
+    /** Jumps to {@code to} in an arc {@code high} blocks tall, leaving after {@code delay} ticks and down {@code ticks} later. */
+    protected void hop(Location to, double high, int delay, int ticks) {
+        Location[] from = new Location[1];
+        for (int i = 0; i < ticks; i++) {
+            double k = (i + 1) / (double) ticks;
+            later(delay + i, () -> {
+                if (from[0] == null) from[0] = at();
+                Vector v = from[0].toVector().multiply(1 - k).add(to.toVector().multiply(k));
+                v.setY(from[0].getY() + (to.getY() - from[0].getY()) * k + high * 4 * k * (1 - k)).subtract(at().toVector());
+                if (v.length() > 3.5) v.normalize().multiply(3.5);
+                m.entity.setFallDistance(0);
+                m.entity.setVelocity(v);
+            });
+        }
+        later(delay + ticks, () -> {
+            m.entity.setVelocity(new Vector());
+            m.entity.setFallDistance(0);
+        });
+    }
+
+    /** Stands still this tick. */
+    protected void still() {
+        m.entity.getPathfinder().stopPathfinding();
+        m.entity.setVelocity(new Vector(0, Math.min(0, m.entity.getVelocity().getY()), 0));
+    }
+
+    /** Free run of the body along the ground: up to a wall, a brink or the edge of the arena. */
+    protected double run(Location from, Vector dir, double max) {
+        double len = reach(from, dir, max);
+        return Math.max(1, Math.min(len, flat(from, floor(step(from, dir, len)))));
+    }
+
+    /** The attack of this name, from whichever phase has it, or null. */
+    protected AbilityDef ability(String script) {
+        for (var p : m.boss.spec.phases()) for (AbilityDef a : p.abilities()) if (script.equals(a.script())) return a;
+        return null;
+    }
+
+    protected void dust(Location l, org.bukkit.Material of, int n, double r) {
+        l.getWorld().spawnParticle(org.bukkit.Particle.BLOCK, l.clone().add(0, 0.3, 0), n, r, 0.3, r, 0, of.createBlockData());
+    }
+
     /** The first of these on a strip, as the distance to it; {@code len} when none is in the way. */
     protected static double meets(List<Props.Prop> things, Location from, Vector d, double len, double half) {
         for (Props.Prop p : things) {

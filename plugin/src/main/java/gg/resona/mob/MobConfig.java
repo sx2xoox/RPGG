@@ -20,7 +20,7 @@ public record MobConfig(
         double despawnRange, int despawnTicks, int bossDespawnTicks,
         double nameplateRange, float nameplateHeight,
         double creditShare, double minionXp, double groupAggroRadius,
-        RingLayout rings, WorldBossSettings worldBoss) {
+        RingLayout rings, WorldBossSettings worldBoss, RegionBossSettings regionBoss) {
 
     /** One scheduled world boss. {@code days} = weekdays its daily times apply on (empty = every day). */
     public record WorldBossEntry(String mob, List<LocalTime> times, java.util.Set<java.time.DayOfWeek> days, Duration interval,
@@ -30,6 +30,17 @@ public record MobConfig(
     public record WorldBossSettings(ZoneId timezone, double healthPerPlayer, double maxHealthScale, List<Integer> announce,
                                     int leaderboardSize, int lifetimeMinutes, double participationRadius,
                                     List<WorldBossEntry> bosses) {
+    }
+
+    /** A region boss and the den it lives in: a structure whose anchors are {@code <site>.boss} and so on. */
+    public record RegionBossEntry(String mob, String site) {
+    }
+
+    public record RegionBossSettings(int respawnMinutes, double healthPerPlayer, int maxPlayers, List<RegionBossEntry> bosses) {
+        public RegionBossEntry of(String mob) {
+            for (RegionBossEntry e : bosses) if (e.mob().equals(mob)) return e;
+            return null;
+        }
     }
 
     public static MobConfig load(YamlConfiguration y, String mainWorld, Consumer<String> warn) {
@@ -118,6 +129,14 @@ public record MobConfig(
                 clamp(y.getDouble("world-boss.participation-radius", 64), 8, 256),
                 List.copyOf(entries));
 
+        List<RegionBossEntry> dens = new ArrayList<>();
+        ConfigurationSection rb = y.getConfigurationSection("region-bosses.dens");
+        if (rb != null) for (String mob : rb.getKeys(false)) dens.add(new RegionBossEntry(mob, rb.getString(mob, "")));
+        RegionBossSettings region = new RegionBossSettings(
+                (int) clamp(y.getInt("region-bosses.respawn-minutes", 30), 1, 1440),
+                clamp(y.getDouble("region-bosses.health-per-extra-player", 0.75), 0, 5),
+                (int) clamp(y.getInt("region-bosses.max-players", 4), 1, 20), List.copyOf(dens));
+
         double halfFov = clamp(y.getDouble("spawner.view-half-angle", 70), 10, 180);
         return new MobConfig(
                 List.copyOf(worlds),
@@ -141,7 +160,7 @@ public record MobConfig(
                 clamp(y.getDouble("rewards.credit-share", 0.10), 0, 1),
                 clamp(y.getDouble("rewards.minion-xp", 0.25), 0, 1),
                 clamp(y.getDouble("ai.group-aggro-radius", 6), 0, 32),
-                layout, wb);
+                layout, wb, region);
     }
 
     private static double clamp(double v, double lo, double hi) {

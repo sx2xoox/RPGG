@@ -14,6 +14,12 @@ import sys
 import numpy as np
 
 import mob_amur as A
+import mob_isolde as Q
+import mob_nailback as B
+import mob_ransha as R
+import mob_rinomaren as J
+import mob_soundowl as S
+import mob_undercloud as E
 import mob_catcher as K
 import mob_clocara as C
 import mob_herald as T
@@ -583,6 +589,166 @@ def old_serban(s):
         L = 3.0 + 1.6 * (1 - abs(i - 3) / 3)
         s.box(f"bd{i}", (-2.6 + .87 * i, 13.4 - L * .6, -4.0 - .3 * (i % 2)), (.5, L * .75, .6), WHITE, rot(x=-6, z=2 * (3 - i)))
     s.box("mu", (0, 14.2, -4.6), (1.9, .5, .5), WHITE)
+
+
+# ---------------------------------------------------------------------------------- region bosses and duelists (§11)
+SOIL, SOILD, SOILL = K.mottle(["4a3624", "5d452e", "70563a"], seed=300, f=.5, top=.1), K.mottle(["2c1f14", "38281a"], seed=301, f=.5), K.mottle(["6b5136", "836544", "9a7a54"], seed=302, f=.6, top=.15)
+
+
+@prop
+def soil(s):
+    """Two blocks of a furrow, running along z: a dark trench with the turned earth on both sides."""
+    for i in range(5):
+        s.box(f"t{i}", (.8 * (-1) ** i, .3, -13 + 6.5 * i), (5.0, .3 + .05 * (i % 2), 3.6), SOILD, rot(y=5 * (-1) ** i))
+    for x, d in SIDE:
+        for i in range(8):
+            z = -14 + 4.0 * i
+            h = 2.2 + .9 * ((i * 5 + (x > 0)) % 3)
+            s.box(f"r{d}{i}", ((8.6 + .9 * ((i * 3) % 3)) * x, h * .55, z), (3.5 + .5 * (i % 2), h, 2.9), (SOIL, SOILL)[(i * 5 + (x > 0)) % 3 == 0], rot(y=(23 * i) % 50 - 25, z=-24 * x))
+        for i in range(5):
+            s.box(f"c{d}{i}", ((13.4 + (i * 7) % 4) * x, .9, -13 + 6.4 * i), (1.3, 1.1, 1.2), SOILL if i % 2 else SOIL, rot(x=31 * i, y=40 * i))
+
+
+@prop
+def lynx_shadow(s):
+    """The shadow of a lynx on the ground, head towards -z."""
+    K0 = flat("1a1210")
+    b = lambda n, x, z, w, d, a=0: s.box(n, (x, .3, z), (w, .12, d), K0, rot(y=a), alpha=190)  # noqa: E731
+    b("bd", 0, 4, 7.0, 15)
+    b("ch", 0, -9, 7.8, 6)
+    b("nk", 0, -17, 4.6, 6)
+    b("hd", 0, -25, 5.8, 5.4)
+    b("mz", 0, -31, 3.0, 2.4)
+    b("hp", 0, 18, 7.4, 6)
+    b("tl", 1.5, 27, 2.0, 5, -12)
+    for x, d in SIDE:
+        b("ea" + d, 5.6 * x, -21.5, 1.5, 5.0, 38 * x)
+        b("wh" + d, 5.6 * x, -28.5, 5.0, .6, -12 * x)
+        b("fl" + d, 8.4 * x, -13.5, 2.4, 8.0, 16 * x)
+        b("hl" + d, 8.6 * x, 21.5, 2.6, 8.0, -18 * x)
+
+
+@prop
+def scrap_board(s):
+    q = rot(y=12)
+    for i, (w, o) in enumerate(((18.0, .8), (19.0, -.8), (17.4, .4))):
+        s.box(f"p{i}", q @ V3(o, 2.6 + .3 * (i % 2), -8 + 8.0 * i), (w, 1.4, 3.7), B.MUSTARD, q @ rot(x=2 * (-1) ** i))
+    for x in (-10, 9):
+        s.box(f"b{x}", q @ V3(x, 4.6, 0), (2.0, 1.1, 14), B.OAK, q @ rot(y=3))
+        s.box(f"n{x}", q @ V3(x, 6.0, -8), (.9, .6, .9), B.DARKI, q)
+    s.box("f", (4, 1.2, 15), (9, 1.2, 2.0), B.RUST, rot(y=-31))
+
+
+@prop
+def scrap_shield(s):
+    B.round_shield(s, V3(0, 5.0, 0), rot(x=81, z=8), 15.5)
+    s.box("f", (12, 1.4, -13), (6.5, 1.4, 1.8), B.RUST, rot(y=40))
+
+
+@prop
+def scrap_nails(s):
+    for i in range(9):
+        a = 40 * i + 11 * (i % 3)
+        d = rot(y=a) @ V3(0, .16 + .22 * (i % 3), -1)
+        (B.blade if i % 3 == 0 else B.nail)(s, f"n{i}", rot(y=a) @ V3(0, 2.4 + 1.5 * (i % 3), 5), d, 15 + 2.5 * (i % 4), 1.5)
+    s.box("k", (0, 2.6, 0), (6, 2.6, 5), B.RUST, rot(y=20))
+
+
+@prop
+def steeple(s):
+    """The spire once it stands in the floor by itself."""
+    E.spire(s)
+
+
+@prop
+def puddle(s):
+    ink = K.mottle(["2c3a40", "384a50", "47605f"], seed=305, f=.1, top=0)
+    for i in range(7):
+        a = 360 / 7 * i + 8
+        d = 19 + 3 * (i % 3)
+        s.box(f"w{i}", rot(y=a) @ V3(0, .16 + .03 * i, -d), (13 + 2 * (i % 2), .16, 17 - 2 * (i % 3)), ink, rot(y=a), alpha=200)
+    s.box("wm", (0, .42, 0), (22, .16, 22), ink, rot(y=20), alpha=200)
+    for i in range(16):
+        a = 22.5 * i
+        s.box(f"m{i}", rot(y=a) @ V3(0, .7, -(39 + 2.5 * ((i * 5) % 3))), (7.6 + (i % 3), .7 + .3 * (i % 2), 2.4), SOILD, rot(y=a + 8 * (-1) ** i))
+
+
+@prop
+def lure_bell(s):
+    """A stolen bell on a chain from the ceiling."""
+    s.chain("ch", [V3(0, 64 - 6.4 * i, 0) for i in range(6)], S.CHAINC, .8)
+    k = 5.4
+    S.bell(s, "b", V3(0, 26, 0), rot(z=4), k)
+    s.box("lip", (0, 8.8, 0), (12.6, .9, 12.6), S.BRASS, rot(z=4, y=45))
+
+
+@prop
+def spent_arrow(s):
+    q = rot(x=-24, z=8)
+    a = V3(0, 0, 0)
+    s.box("w", a + q @ V3(0, 11, 0), (.55, 11, .55), J.WOOD, q)
+    for i in range(3):
+        s.box(f"f{i}", a + q @ V3(0, 19.5, 0), (.25, 2.9, 2.0), J.RED, q @ rot(y=120 * i))
+    s.box("e", (0, .5, 0), (1.8, .5, 1.8), SOIL, rot(y=30))
+
+
+@prop
+def snare(s):
+    with s.swell(1.7):
+        J.trap(s, "t", V3(0, 1.6, 0), rot(x=90))
+    for i in range(8):
+        a = 45 * i
+        s.box(f"o{i}", rot(y=a) @ V3(0, .8, -12.5), (4.6, .5, .5), J.HORN, rot(y=a))
+
+
+@prop
+def drawn_line(s):
+    """Three blocks of a line scored into the ground along x."""
+    for i in range(12):
+        s.box(f"l{i}", (-22 + 4 * i, .35, .5 * sin(i * 1.9)), (2.3, .3, 1.3 + .2 * (i % 2)), SOILD, rot(y=7 * (-1) ** i))
+        s.box(f"e{i}", (-22 + 4 * i, .8, 2.4 * (-1) ** i), (1.3, .7, .8), SOILL if i % 3 else SOIL, rot(y=33 * i, x=20 * i))
+    for i in range(6):
+        s.box(f"g{i}", (-20 + 8 * i, .72, 0), (3.2, .08, .45), flat("cfc8b8"))
+
+
+def spell_slate(mark):
+    def f(s):
+        """One slate, its line replaced by a sign one can read from across the ring."""
+        s.box("a", (0, 16, 0), (12.6, 15, 1.2), Q.SLATE)
+        for y in (30.8, 1.2):
+            s.box(f"b{y}", (0, y, 0), (12.8, 1.1, 1.7), Q.SLATEE)
+        for x in (-12, 12):
+            s.box(f"d{x}", (x, 16, 0), (1.1, 14.6, 1.7), Q.SLATEE)
+        ink = flat("a9e6ff")
+        for z in (-1.45, 1.45):
+            for i, (x, y, w, h, r) in enumerate(mark):
+                s.box(f"m{z}{i}", (x, 16 + y, z), (w, h, .2), ink, rot(z=r), glow=15)
+    return f
+
+
+PROPS["slate_fire"] = spell_slate(((0, -7.4, 5.4, 1.2, 0), (-5.6, -3.4, 1.2, 4.2, 14), (5.6, -3.4, 1.2, 4.2, -14), (-3.4, 3.2, 1.2, 4.0, -30), (3.0, 1.6, 1.2, 2.6, 30), (.8, 6.4, 1.2, 3.8, 18), (0, -3.6, 1.6, 2.4, 0)))
+PROPS["slate_ice"] = spell_slate(((0, 0, 1.0, 9.4, 0), (0, 0, 1.0, 9.0, 60), (0, 0, 1.0, 9.0, -60), (-2.2, 7.0, .8, 2.2, 45), (2.2, 7.0, .8, 2.2, -45), (-2.2, -7.0, .8, 2.2, -45), (2.2, -7.0, .8, 2.2, 45)))
+PROPS["slate_bolt"] = spell_slate(((1.6, 6.0, 1.4, 4.6, -28), (0, 1.4, 4.6, 1.2, 8), (-1.0, -4.2, 1.4, 6.2, -28)))
+
+
+@prop
+def ring_stake(s):
+    """Corner of a duel ring: an iron stake and the rope to the next one (4.4 blocks along +x)."""
+    s.box("p", (0, 8, 0), (1.3, 9, 1.3), B.BARE, rot(y=45))
+    s.box("k", (0, 17.4, 0), (2.0, 1.2, 2.0), B.DARKI)
+    s.box("r0", (0, 14.0, 0), (1.9, 1.3, 1.9), K.ROPE, rot(y=20))
+    n = 11
+    for i in range(n):
+        x0, x1 = 70 * i / n, 70 * (i + 1) / n
+        y = lambda x: 14 - 5.0 * (1 - (2 * x / 70 - 1) ** 2)  # noqa: E731
+        s.beam(f"r{i}a", (x0 - 0, y(x0), 0), (x1, y(x1), 0), .55, .55, K.ROPE, over=.3)
+    s.box("fl", (6, 9.4, .3), (1.1, 3.6, .25), flat("a8372c"), rot(z=5))
+
+
+@prop
+def open_fan(s):
+    with s.swell(1.8):
+        R.fan(s, "f", V3(0, 3, 6), rot(x=-90), 118)
 
 
 def main():

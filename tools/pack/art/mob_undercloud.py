@@ -194,8 +194,15 @@ def roof(s, P):
         rail(s, "r3", V3(13.6, 8.6, 7), 11, 7.4, 4, -10, True)
         for i, (x, y, z, a, b, L) in enumerate(((18.6, 7.2, 20, 60, 6, 5.4), (20.4, 8.2, 18, -24, 9, 4.2), (-19.0, 7.2, 16, 24, 0, 3.6), (-21.6, 7.4, 21, 96, 8, 2.8), (-17.6, 7.6, -4, 70, 5, 3.2))):
             s.box(f"db{i}", (x, y, z), (1.2, .9, L), RAILC, rot(y=a, x=b))
+
+
+def back(s, P):
+    """What the spire is stuck in: a part of its own, so that it can come off. Before that only a brick inside the body."""
+    with s.turn(P["R"], O3, P["O"]):
         if P["p2"]:
             spire(s)
+        else:
+            s.box("in", (0, 4.0, 4.0), (1.5, .8, 1.5), BRICK0)
 
 
 def spire(s):
@@ -254,7 +261,7 @@ def tail(s, P):
         s.box(f"g{i}", a + V3(x, y, z), (.5, .5, .5), fl("8fd8cf", "c9f3ec"), glow=15)
 
 
-PARTS = {f"{ID}_{n}_rm": d for n, d in (("trunk", trunk), ("roof", roof), ("wingr", wing(1)), ("wingl", wing(-1)), ("tail", tail))}
+PARTS = {f"{ID}_{n}_rm": d for n, d in (("trunk", trunk), ("roof", roof), ("spire", back), ("wingr", wing(1)), ("wingl", wing(-1)), ("tail", tail))}
 
 if __name__ == "__main__":
     make(ID, F, SCALE, PARTS, FRAMES, pose, texel=.7)
