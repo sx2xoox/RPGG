@@ -135,7 +135,7 @@ frosthorn_goat:
 
 rime_wing:
   name: 눈보라 망령
-  entity: silverfish
+  entity: pig
   move: soar
   clearance: 3
   sounds:
@@ -149,7 +149,8 @@ rime_wing:
   damage: 1.1
   scale: 2.52
   body:
-    plate_lift: 0.37
+    box: 0.52
+    plate_lift: 0.16
     hide_base: true
     shadow: 0
     death: fade
@@ -214,7 +215,7 @@ hushed_captain:
 
 pack_alpha:
   name: 서리 늑대 우두머리
-  entity: pig
+  entity: cow
   move: prowl
   clearance: 4
   sounds:
@@ -232,7 +233,8 @@ pack_alpha:
   attack: {style: melee, element: frost}
   codex: beast
   body:
-    plate_lift: 0.88
+    box: 1.1
+    plate_lift: 0.24
     hide_base: true
     shadow: 0.4706
     parts:
@@ -249,7 +251,7 @@ pack_alpha:
 
 silent_king_orvin:
   name: 무음 기사왕 오르빈
-  entity: zombie
+  entity: iron_golem
   rank: boss
   level: [55, 55]
   weakness: holy
@@ -261,7 +263,8 @@ silent_king_orvin:
   codex: undead
   color: legendary
   body:
-    plate_lift: 0.8
+    box: 0.68
+    plate_lift: 0.98
     hide_base: true
     shadow: 1.5
     parts:

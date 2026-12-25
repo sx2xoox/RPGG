@@ -221,7 +221,7 @@ abyss_hierarch:
 
 tendril_mass:
   name: 공허 촉수 군체
-  entity: zombie
+  entity: pig
   move: surge
   speed: 1.2
   clearance: 4
@@ -238,7 +238,8 @@ tendril_mass:
   scale: 2.16
   codex: aberration
   body:
-    plate_lift: 0.198
+    box: 0.977
+    plate_lift: 1.36
     hide_base: true
     shadow: 0.5185
     death: fade
@@ -269,7 +270,8 @@ devourer_amur:
   scale: 3.4
   codex: aberration
   body:
-    plate_lift: 1.0
+    box: 0.85
+    plate_lift: 1.34
     hide_base: true
     shadow: 2.2
     parts:

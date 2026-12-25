@@ -19,10 +19,11 @@ import java.util.List;
  * @param ambient      particles drawn around the body while it is near players ({@link Fx#every()} ticks apart), or null
  * @param attackFx     particle burst when an attack frame starts (weapon resonance), or null
  * @param castFx       particle burst when an ability's telegraph starts (cast frame), or null: {@code attackFx}
+ * @param box          size of the carrier (hit box, room it needs) next to the drawn body: 1 = the mob's {@code scale}
  */
 public record BodySpec(boolean hideBase, double shadow, double plateLift, boolean pitch, double bob,
                        Hurt hurt, Death death, List<Part> parts,
-                       Fx ambient, Fx attackFx, Fx castFx) {
+                       Fx ambient, Fx attackFx, Fx castFx, double box) {
 
     public BodySpec {
         parts = List.copyOf(parts);

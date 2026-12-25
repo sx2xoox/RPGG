@@ -123,8 +123,8 @@ def shard(s, n, z, y, h, P, x=0.0, lean=20, w=None):
     p, g = (LIT, 13) if P["p2"] else (GLASS, 3)
     o = V3(x, y, z)
     for i, (a, b, zz, k) in enumerate(((0, .52, 0, 1), (.30, .78, .5, .72), (.6, 1.0, .9, .42))):
-        s.box(f"{n}{i}", o + r @ V3(0, h * (a + b) / 2, w * zz), (w * .42 * (1 - .22 * i), h * (b - a) / 2, w * k), p, r, g, alpha=225)
-    s.box(n + "e", o + r @ V3(0, h * .3, w * 1.25), (w * .3, h * .22, w * .4), p, r @ rot(x=16), g, alpha=225)
+        s.box(f"{n}{i}", o + r @ V3(0, h * (a + b) / 2, w * zz), (w * .42 * (1 - .22 * i), h * (b - a) / 2, w * k), p, r, g)
+    s.box(n + "e", o + r @ V3(0, h * .3, w * 1.25), (w * .3, h * .22, w * .4), p, r @ rot(x=16), g)
     s.box(n + "s", o, (w * .9, 1.6, w * 1.9), flat("ffe6b8") if P["p2"] else SANDP, r, 9 if P["p2"] else 0)
 
 
@@ -132,24 +132,38 @@ SANDP = mottle(["b98a45", "cfa257", "e0b96b"], seed=80, f=.3)
 
 
 # ---------------------------------------------------------------------------------------------------- head
+CUTS = (0, 4, 9, 15, 23, 34, 49, 86)
+
+
+def girth(z):
+    """Half width of the head ``z`` behind the nose, and how full its section is there (0..1): a round snout."""
+    u = math.sqrt(max(0, 1 - (1 - min(1, (z + 5) / 58)) ** 2))
+    return 10 + 22.4 * u, min(1, (z + 7) / 82) ** .72
+
+
 def skull(s, P):
     f = dune(NOSE, belly=-5)
     with seg(s, P, 0):
         with s.turn(rot(x=P["gape"] * .55), (0, 0, 0), V3(0, 4, 74)):
             o = -74                                                 # local z of the nose, hinge at 0
-            for i, (z0, z1, w0, w1, top, lift) in enumerate(((0, 22, 24, 27, 23, 0), (20, 48, 27, 30, 26, 0), (46, 86, 30, 32.4, 27.5, 0))):
+            for i in range(len(CUTS) - 1):
+                z0, z1 = CUTS[i], CUTS[i + 1]
                 c, L = o + (z0 + z1) / 2, (z1 - z0) / 2
-                w = (w0 + w1) / 2
-                local(s, f"h{i}", (0, 4, c), (w, 15, L), f)
-                local(s, f"i{i}", (0, 19 + 1.2 * i, c + .5), (w * .82, 4.2, L), f)
-                local(s, f"j{i}", (0, 23.4 + 1.6 * i, c + 1), (w * .55, 2.6, L * .94), f)
-            local(s, "lip", (0, 1, o - 1.5), (21, 15.5, 2.5), f)
-            s.box("gum", (0, -10.6, o + 32), (22, 1.6, 31), GUM)
+                w, u = girth((z0 + z1) / 2)
+                top = 2.5 + 21 * u                                  # the brow runs down to the snout
+                local(s, f"h{i}", (0, (top - 11) / 2, c), (w, (top + 11) / 2, L + .5), f)
+                local(s, f"g{i}", (0, -1.5, c), (w + .7, 5 + 4 * u, L + .3), f)
+                local(s, f"k{i}", (0, (top - 11) / 2 + 1, c), (w * .9, (top + 11) / 2 + 1.3 * u, L + .4), f)
+                local(s, f"i{i}", (0, top + 2.4 * u, c + .5), (w * .82, 3.4 * u, L + .4), f)
+                local(s, f"j{i}", (0, top + 5.8 * u, c + 1), (w * .56, 2.4 * u, L + .3), f)
+            w = girth(1)[0]
+            local(s, "lip", (0, -2.2, o - 1.0), (w * .78, 5.4, 1.8), f)
+            s.box("gum", (0, -10.6, o + 32), (20, 1.6, 30), GUM)
             for i in range(11):
                 for x, sd in SIDE:
-                    s.box(f"t{sd}{i}", ((21.5 + .06 * i) * x, -12.4 - .5 * (i % 2), o + 3 + 5.6 * i), (1.5, 2.2, 1.7), TOOTH)
-            for i in range(7):
-                s.box(f"tf{i}", (-15 + 5 * i, -12.6 - .5 * (i % 2), o + .4), (1.7, 2.3, 1.4), TOOTH)
+                    s.box(f"t{sd}{i}", ((girth(3 + 5.6 * i)[0] - 4.2) * x, -10.6 - .5 * (i % 2), o + 3 + 5.6 * i), (1.5, 2.2, 1.7), TOOTH)
+            for i in range(5):
+                s.box(f"tf{i}", (-8 + 4 * i, -10.8 - .5 * (i % 2), o + 4.2), (1.7, 2.3, 1.4), TOOTH)
             for x, sd in SIDE:
                 e = V3(32.2 * x, 1, 2)
                 s.box("ea" + sd, e, (.8, 5.6, 6.8), mottle(["9c6a38", "b98149"], seed=81))
@@ -164,17 +178,22 @@ def skull(s, P):
 def jaw(s, P):
     f = dune(NOSE, belly=60, pleat=True)
     with seg(s, P, 0):
-        with s.turn(rot(x=-P["gape"]), (0, 0, 0), V3(0, -8, 74)):
+        with s.turn(rot(x=-P["gape"]), (0, 0, 0), V3(0, -3, 74)):
             o = -74
-            for i, (z0, z1, w, y, h) in enumerate(((2, 26, 19, -8.5, 6), (24, 52, 23.5, -10.5, 8), (50, 84, 27.5, -12.5, 10))):
-                local(s, f"j{i}", (0, y, o + (z0 + z1) / 2), (w, h, (z1 - z0) / 2), f)
-                local(s, f"k{i}", (0, y - h - 1.4, o + (z0 + z1) / 2 + 2), (w * .7, 2.4, (z1 - z0) / 2 - 1), f)
-            s.box("gum", (0, -2.2, o + 30), (17.5, 1.2, 27), GUM)
+            for i in range(len(CUTS) - 1):                          # the chin sweeps up to the lip
+                z0, z1 = max(2, CUTS[i]), CUTS[i + 1]
+                w, u = girth((z0 + z1) / 2)
+                w, h = w - 1.6, 11.0 + 10.6 * u
+                c, L = o + (z0 + z1) / 2, (z1 - z0) / 2
+                local(s, f"j{i}", (0, -3.4 - h / 2, c), (w, h / 2, L + .5), f)
+                local(s, f"k{i}", (0, -2.4 - h - 1.6 * u, c + 1), (w * .78, 1.9 * u, L + .3), f)
+                local(s, f"l{i}", (0, -2.4 - h - 4.6 * u, c + 2), (w * .5, 1.5 * u, L + .2), f)
+            s.box("gum", (0, -2.2, o + 32), (15.5, 1.2, 27), GUM)
             for i in range(10):
                 for x, sd in SIDE:
-                    s.box(f"t{sd}{i}", ((17.0 + .45 * i) * x, .2 + .5 * (i % 2), o + 5 + 5.2 * i), (1.4, 2.4, 1.6), TOOTH)
-            for i in range(6):
-                s.box(f"tf{i}", (-12.5 + 5 * i, .2 + .5 * (i % 2), o + 3.4), (1.5, 2.4, 1.3), TOOTH)
+                    s.box(f"t{sd}{i}", ((girth(5 + 5.2 * i)[0] - 5.6) * x, .2 + .5 * (i % 2), o + 5 + 5.2 * i), (1.4, 2.4, 1.6), TOOTH)
+            for i in range(4):
+                s.box(f"tf{i}", (-7.5 + 5 * i, .2 + .5 * (i % 2), o + 3.4), (1.5, 2.4, 1.3), TOOTH)
 
 
 # ---------------------------------------------------------------------------------------------------- body

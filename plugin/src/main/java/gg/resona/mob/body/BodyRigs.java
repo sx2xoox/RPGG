@@ -180,10 +180,10 @@ public final class BodyRigs {
         if (spec == null || rigs.containsKey(m.uuid)) return;
         if (!drawable(spec)) {
             // a part-less body (plate_lift only: a tall 3D helmet or crown on a shell) still raises the nameplate
-            if (spec.parts().isEmpty()) m.plateLift += (float) (spec.plateLift() * scale(m.entity));
+            if (spec.parts().isEmpty()) m.plateLift += (float) (spec.plateLift() * scale(m));
             return;
         }
-        double s = scale(m.entity);
+        double s = scale(m);
         Rig r = new Rig(m, spec, s);
         Location at = m.entity.getLocation();
         float range = viewRange.get() * (float) Math.max(1, s);
@@ -241,10 +241,11 @@ public final class BodyRigs {
         return true;
     }
 
-    private static double scale(LivingEntity e) {
-        var a = e.getAttribute(org.bukkit.attribute.Attribute.SCALE);
+    /** Size the body is drawn at (its carrier may be cut smaller, {@link BodySpec#box()}). */
+    private static double scale(ActiveMob m) {
+        var a = m.entity.getAttribute(org.bukkit.attribute.Attribute.SCALE);
         double s = a == null ? 1 : a.getValue();
-        return s;
+        return m.def.body() == null ? s : s / m.def.body().box();
     }
 
     public boolean has(ActiveMob m) {

@@ -22,6 +22,7 @@ import gg.resona.dungeon.world.BlockWriter;
 import gg.resona.hud.Toast;
 import gg.resona.mob.MobView;
 import gg.resona.mob.SpawnOptions;
+import gg.resona.mob.runtime.MobFactory;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -576,13 +577,18 @@ public final class RiftRun {
                 EquipmentSlotGroup.ANY));
     }
 
+    /** Widest body (blocks) that still walks freely round the guardian room and between its columns. */
+    static final double GUARDIAN_WIDTH = 4.0;
+
     private void spawnGuardian(RoomRuntime r) {
         String id = guardianId();
         int n = activeMembers().size();
         SpawnOptions o = SpawnOptions.builder().rank(MobRank.BOSS)
                 .hpScale(RiftScaling.bossHealth(tier, n, cfg().healthPerMember(), cfg().bossHealthPerMember(), hpMult))
                 .damageScale(RiftScaling.damage(tier, dmgMult)).noLoot(true).zone("rift").tag(tag)
-                .home(loc(r.features.guardian)).leash(r.room.halfX() + 8).build();
+                .home(loc(r.features.guardian)).leash(r.room.halfX() + 2)
+                // bosses built for an open field arena come into the closed room at a size they can turn round in
+                .scaleMult(mgr.mobs().def(id).map(d -> MobFactory.fit(d, GUARDIAN_WIDTH)).orElse(1.0)).build();
         MobView v = mgr.mobs().spawn(id, loc(r.features.guardian), mobLevel, o).orElse(null);
         if (v == null) {
             mgr.plugin().getLogger().warning("Rift guardian '" + id + "' could not spawn; completing run " + id);

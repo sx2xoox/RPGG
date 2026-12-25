@@ -85,7 +85,7 @@ public final class MobFactory {
         MobRank rank = opt.rank() != null ? opt.rank() : def.rank();
         List<MobAffixDef> affixes = affixes(def, rank, opt, rng);
         int lvl = Math.clamp(level, 1, 200);
-        double scale = def.scale() * opt.scaleMult();
+        double scale = def.carrierScale() * opt.scaleMult();
         @SuppressWarnings("unchecked")
         Class<? extends Mob> type = (Class<? extends Mob>) def.entity().getEntityClass();
         Mob entity;
@@ -132,6 +132,22 @@ public final class MobFactory {
     }
 
     @SuppressWarnings("deprecation") // setRemoveWhenFarAway: still the only switch for vanilla far-away despawn
+    /** Hit box width (blocks) of the carriers at scale 1. */
+    private static double width(org.bukkit.entity.EntityType type) {
+        return switch (type) {
+            case RAVAGER -> 1.95;
+            case IRON_GOLEM, SPIDER, POLAR_BEAR -> 1.4;
+            case COW, PIG -> 0.9;
+            case SILVERFISH -> 0.4;
+            default -> 0.6;
+        };
+    }
+
+    /** {@link SpawnOptions#scaleMult()} that brings a mob into a room for bodies up to {@code widest} blocks wide. */
+    public static double fit(MobDef def, double widest) {
+        return Math.min(1, widest / (width(def.entity()) * def.carrierScale()));
+    }
+
     private void configure(Mob e, MobDef def, int level, MobRank rank, double scale) {
         var pdc = e.getPersistentDataContainer();
         pdc.set(Keys.MOB_ID, PersistentDataType.STRING, def.id());
@@ -294,7 +310,7 @@ public final class MobFactory {
         Mob entity;
         spawning = true;
         try {
-            entity = world.spawn(at, type, CreatureSpawnEvent.SpawnReason.CUSTOM, false, e -> configure(e, def, level, rank, def.scale()));
+            entity = world.spawn(at, type, CreatureSpawnEvent.SpawnReason.CUSTOM, false, e -> configure(e, def, level, rank, def.carrierScale()));
         } catch (Exception ex) {
             rt.plugin.getLogger().log(Level.SEVERE, "Spawning companion '" + def.id() + "' failed", ex);
             return null;

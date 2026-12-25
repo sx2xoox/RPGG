@@ -210,7 +210,7 @@ logger_veteran:
 
 glass_jackal_spotted:
   name: 점박이 자칼
-  entity: pig
+  entity: cow
   move: prowl
   sounds:
     ambient: {sound: resona:mob.jackal.ambient, pitch: 1.06}
@@ -231,7 +231,8 @@ glass_jackal_spotted:
   tags: [variant, colour]
   lore: [모래 위에서 점박이 무늬가 그림자처럼 보인다. 대상들은 그림자가 움직이면 활부터 든다.]
   body:
-    plate_lift: 0.85
+    box: 1.1
+    plate_lift: 0.21
     hide_base: true
     shadow: 0.4706
     parts:

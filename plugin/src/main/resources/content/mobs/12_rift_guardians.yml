@@ -163,7 +163,7 @@ rift_winch:
       #</rift_winch:parts>
 rift_mirror_tailor:
   name: 유리 재단사
-  entity: zombie
+  entity: iron_golem
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -225,7 +225,8 @@ rift_mirror_tailor:
 
 # ---------------------------------------------------------------- 얼음 묘실: 묘실 노병
   body:
-    plate_lift: 0.4
+    box: 0.64
+    plate_lift: 0.68
     hide_base: true
     shadow: 0.43
     parts:
@@ -237,7 +238,7 @@ rift_mirror_tailor:
       #</rift_mirror_tailor:parts>
 rift_crypt_warden:
   name: 묘실 노병
-  entity: zombie
+  entity: iron_golem
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -299,7 +300,8 @@ rift_crypt_warden:
 
 # ---------------------------------------------------------------- 가라앉은 수문: 뿌리 수문지기
   body:
-    plate_lift: 0.4
+    box: 0.68
+    plate_lift: 0.58
     hide_base: true
     shadow: 0.54
     parts:
@@ -525,7 +527,7 @@ rift_tongueless_bell:
       #</rift_tongueless_bell:parts>
 rift_veil_fold:
   name: 장막 자락
-  entity: zombie
+  entity: iron_golem
   rank: boss
   tags: [rift_guardian]
   level: [70, 70]
@@ -585,7 +587,8 @@ rift_veil_fold:
   lore:
     - "항구 앞 장막에서 떨어져 나온 자락. 균열이 깊을수록 자주 보인다고 자하가 말했다. 돌면서 긋는 빛줄기는 도는 방향을 보고 같이 걸으면 된다."
   body:
-    plate_lift: 0.4
+    box: 0.68
+    plate_lift: 0.58
     hide_base: true
     shadow: 0.7
     bob: 0.07

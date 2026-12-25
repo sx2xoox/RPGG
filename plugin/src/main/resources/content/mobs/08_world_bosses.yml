@@ -19,7 +19,8 @@ herald_of_silence:
   speed: 0.9
   codex: construct
   body:
-    plate_lift: 0.4
+    box: 0.75
+    plate_lift: 1.07
     hide_base: true
     shadow: 1.8
     parts:
@@ -92,7 +93,7 @@ herald_of_silence:
 # ---------------------------------------------------------------- 녹슨 숲: 제재소 황소
 sawmill_ox:
   name: 제재소 황소
-  entity: iron_golem
+  entity: ravager
   move: barge
   rank: world_boss
   level: [100, 100]
@@ -171,7 +172,8 @@ sawmill_ox:
 
 # ---------------------------------------------------------------- 유리 사구: 모래고래 큰등
   body:
-    plate_lift: 0.6
+    box: 0.724
+    plate_lift: 1.66
     hide_base: true
     shadow: 2.0
     parts:
@@ -267,8 +269,8 @@ dune_whale:
     shadow: 2.2
     parts:
       #<dune_whale:parts> tools/pack/art/mob_whale.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/dune_whale_skull_rm, at: [0.0, 2.1045, 0.6235], scale: 1.8684, walk: [mob_body/dune_whale_skull_rm_a, mob_body/dune_whale_skull_rm, mob_body/dune_whale_skull_rm_b, mob_body/dune_whale_skull_rm], attack: mob_body/dune_whale_skull_rm_atk}
-      - {model: mob_body/dune_whale_jaw_rm, at: [0.0, 0.8519, 0.8852], scale: 1.3641, walk: [mob_body/dune_whale_jaw_rm_a, mob_body/dune_whale_jaw_rm, mob_body/dune_whale_jaw_rm_b, mob_body/dune_whale_jaw_rm], attack: mob_body/dune_whale_jaw_rm_atk}
+      - {model: mob_body/dune_whale_skull_rm, at: [0.0, 1.9974, 0.5708], scale: 1.7558, walk: [mob_body/dune_whale_skull_rm_a, mob_body/dune_whale_skull_rm, mob_body/dune_whale_skull_rm_b, mob_body/dune_whale_skull_rm], attack: mob_body/dune_whale_skull_rm_atk}
+      - {model: mob_body/dune_whale_jaw_rm, at: [0.0, 0.9448, 0.8407], scale: 1.3745, walk: [mob_body/dune_whale_jaw_rm_a, mob_body/dune_whale_jaw_rm, mob_body/dune_whale_jaw_rm_b, mob_body/dune_whale_jaw_rm], attack: mob_body/dune_whale_jaw_rm_atk}
       - {model: mob_body/dune_whale_chest_rm, at: [0.0, 0.8443, -0.9182], scale: 1.6733, walk: [mob_body/dune_whale_chest_rm_a, mob_body/dune_whale_chest_rm, mob_body/dune_whale_chest_rm_b, mob_body/dune_whale_chest_rm], attack: mob_body/dune_whale_chest_rm_atk}
       - {model: mob_body/dune_whale_mid_rm, at: [0.0, 0.1217, -2.0189], scale: 1.1766, walk: [mob_body/dune_whale_mid_rm_a, mob_body/dune_whale_mid_rm, mob_body/dune_whale_mid_rm_b, mob_body/dune_whale_mid_rm], attack: mob_body/dune_whale_mid_rm_atk}
       - {model: mob_body/dune_whale_aft_rm, at: [0.0, -0.0752, -2.8831], scale: 1.2055, walk: [mob_body/dune_whale_aft_rm_a, mob_body/dune_whale_aft_rm, mob_body/dune_whale_aft_rm_b, mob_body/dune_whale_aft_rm], attack: mob_body/dune_whale_aft_rm_atk}

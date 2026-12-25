@@ -80,7 +80,7 @@ field_bandit_archer:
 
 breeze_hawk:
   name: 바람결 매
-  entity: silverfish
+  entity: pig
   move: soar
   clearance: 2
   sounds:
@@ -95,7 +95,8 @@ breeze_hawk:
   aggro: 16
   codex: beast
   body:
-    plate_lift: 1.14
+    box: 0.907
+    plate_lift: 0.59
     hide_base: true
     shadow: 0.3
     pitch: true
@@ -250,7 +251,7 @@ old_ram:
 
 bandit_king_bran:
   name: 도적왕 브란
-  entity: zombie
+  entity: iron_golem
   speed: 1.4
   sounds:
     ambient: {sound: resona:mob.brigand.ambient, pitch: 0.8}
@@ -265,9 +266,10 @@ bandit_king_bran:
   codex: humanoid
   color: legendary
   body:
+    box: 0.787
     hide_base: true
     shadow: 0.9
-    plate_lift: 1.35
+    plate_lift: 1.24
     parts:
       #<bandit_king_bran:parts> tools/pack/art/mob_bran.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/bandit_king_bran_body_rm, at: [0.0041, 1.2287, -0.0561], scale: 0.8466, walk: [mob_body/bandit_king_bran_body_rm_a, mob_body/bandit_king_bran_body_rm, mob_body/bandit_king_bran_body_rm_b, mob_body/bandit_king_bran_body_rm], attack: mob_body/bandit_king_bran_body_rm_atk}

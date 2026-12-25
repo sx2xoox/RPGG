@@ -40,6 +40,11 @@ public record MobDef(
         tags = List.copyOf(tags);
     }
 
+    /** Scale of the carrier entity: the drawn body keeps {@code scale}, the hit box may be cut smaller or larger. */
+    public double carrierScale() {
+        return body == null ? scale : scale * body.box();
+    }
+
     public boolean isBoss() {
         return rank == MobRank.BOSS || rank == MobRank.WORLD_BOSS;
     }

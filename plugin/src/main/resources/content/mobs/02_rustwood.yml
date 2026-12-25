@@ -239,7 +239,7 @@ logger_foreman:
       - {model: mob_body/logger_foreman_body, at: [0, 0.7891, 0], scale: 1.5783, walk: [mob_body/logger_foreman_body_a, mob_body/logger_foreman_body_b], attack: mob_body/logger_foreman_body_atk}
 cog_queen_clocara:
   name: 톱니 여왕 클로카라
-  entity: spider
+  entity: ravager
   move: skitter
   rank: boss
   level: [25, 25]
@@ -250,14 +250,15 @@ cog_queen_clocara:
   speed: 1.14
   codex: construct
   body:
-    plate_lift: 0.9
+    box: 0.667
+    plate_lift: 0.16
     hide_base: true
     shadow: 1.6
     parts:
       #<cog_queen_clocara:parts> tools/pack/art/mob_clocara.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/cog_queen_clocara_body_rm, at: [0.0, 0.6787, 0.1987], scale: 0.672, walk: [mob_body/cog_queen_clocara_body_rm_a, mob_body/cog_queen_clocara_body_rm, mob_body/cog_queen_clocara_body_rm_b, mob_body/cog_queen_clocara_body_rm], attack: mob_body/cog_queen_clocara_body_rm_atk}
-      - {model: mob_body/cog_queen_clocara_legr_rm, at: [0.5849, 1.0467, 0.1179], scale: 0.879, walk: [mob_body/cog_queen_clocara_legr_rm_a, mob_body/cog_queen_clocara_legr_rm, mob_body/cog_queen_clocara_legr_rm_b, mob_body/cog_queen_clocara_legr_rm], attack: mob_body/cog_queen_clocara_legr_rm_atk}
-      - {model: mob_body/cog_queen_clocara_legl_rm, at: [-0.5849, 1.0467, 0.1179], scale: 0.879, walk: [mob_body/cog_queen_clocara_legl_rm_a, mob_body/cog_queen_clocara_legl_rm, mob_body/cog_queen_clocara_legl_rm_b, mob_body/cog_queen_clocara_legl_rm], attack: mob_body/cog_queen_clocara_legl_rm_atk}
+      - {model: mob_body/cog_queen_clocara_legr_rm, at: [0.5845, 1.0455, 0.1159], scale: 0.8776, walk: [mob_body/cog_queen_clocara_legr_rm_a, mob_body/cog_queen_clocara_legr_rm, mob_body/cog_queen_clocara_legr_rm_b, mob_body/cog_queen_clocara_legr_rm], attack: mob_body/cog_queen_clocara_legr_rm_atk}
+      - {model: mob_body/cog_queen_clocara_legl_rm, at: [-0.5845, 1.0455, 0.1159], scale: 0.8776, walk: [mob_body/cog_queen_clocara_legl_rm_a, mob_body/cog_queen_clocara_legl_rm, mob_body/cog_queen_clocara_legl_rm_b, mob_body/cog_queen_clocara_legl_rm], attack: mob_body/cog_queen_clocara_legl_rm_atk}
       - {model: mob_body/cog_queen_clocara_wheel_rm, at: [0.0, 1.1609, -0.8088], scale: 0.672, walk: [mob_body/cog_queen_clocara_wheel_rm_a, mob_body/cog_queen_clocara_wheel_rm, mob_body/cog_queen_clocara_wheel_rm_b, mob_body/cog_queen_clocara_wheel_rm], attack: mob_body/cog_queen_clocara_wheel_rm_atk}
       #</cog_queen_clocara:parts>
   loot: zone_rustwood_boss

@@ -145,7 +145,7 @@ class TopLayoutTest {
     @Test
     void bossBarUnderAHostilePlate() {
         TopRenderer r = renderer();
-        BossView b = new BossView(UUID.randomUUID(), Component.text("메아리 군주"), 30, 0.62, 0, 1,
+        BossView b = new BossView(UUID.randomUUID(), null, Component.text("메아리 군주"), 30, 0.62, 0, 1,
                 new double[]{0.7, 0.35}, false, false, 0);
         PackGlyphs.Walk w = walk(r.boss(b, Component.text("메아리 군주  Lv.30"), 0.7, HudSettings.Scale.NORMAL));
         assertEquals(0, w.pen());
@@ -153,7 +153,7 @@ class TopLayoutTest {
         PackGlyphs.Placed frame = w.first("hud.boss.frame");
         assertEquals(-95, frame.x());
         int x0 = frame.x() + CFG.bossInset;
-        int interior = r.bossInterior();
+        int interior = r.bossInterior(b);
         assertEquals(160, interior);
         int fill = w.prefixed("hud.boss.fill_").stream().mapToInt(p -> Integer.parseInt(p.name().substring("hud.boss.fill_".length()))).sum();
         assertEquals(Math.round(0.62 * 160), fill);
@@ -169,14 +169,43 @@ class TopLayoutTest {
         assertTrue(w.has("hud.font.percent@boss"));
     }
 
+    /** Every boss of the content has its own bar, its name fits the board, and all parts sit on one canvas. */
+    @Test
+    void everyBossHasItsOwnBar() throws Exception {
+        TopRenderer r = renderer();
+        java.util.Set<String> bosses = new java.util.TreeSet<>();
+        try (var files = java.nio.file.Files.list(java.nio.file.Path.of("src/main/resources/content/mobs"))) {
+            for (java.nio.file.Path f : files.filter(p -> p.toString().endsWith(".yml")).toList()) {
+                var y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f.toFile());
+                for (String id : y.getKeys(false)) {
+                    if (!y.isConfigurationSection(id + ".boss")) continue;
+                    bosses.add(id);
+                    BossView b = new BossView(UUID.randomUUID(), id, Component.text("x"), 1, 0.62, 0, 1,
+                            new double[]{0.7, 0.35}, false, false, 0);
+                    String label = y.getString(id + ".name") + "  Lv.100";
+                    PackGlyphs.Walk w = walk(r.boss(b, Component.text(label), 0.7, HudSettings.Scale.NORMAL));
+                    assertEquals(0, w.pen(), id);
+                    String p = "hud.bossbar." + id + ".";
+                    assertTrue(w.has(p + "frame"), id + " has no bar of its own");
+                    assertEquals(-125, w.first(p + "frame").x(), id);
+                    assertEquals(-88, w.prefixed(p + "fill_").stream().mapToInt(PackGlyphs.Placed::x).min().orElseThrow(), id);
+                    assertEquals(-88 + Math.round(176 * .35f) - 3, w.first(p + "pip").x(), id);
+                    assertEquals(176, r.bossInterior(b));
+                    assertFalse(w.has("hud.plate_hostile.left"), id);
+                }
+            }
+        }
+        assertTrue(bosses.size() >= 21, "bosses " + bosses);
+    }
+
     @Test
     void enragedAndInvulnerableStyles() {
         TopRenderer r = renderer();
-        BossView enraged = new BossView(UUID.randomUUID(), Component.text("x"), 1, 0.3, 0, 0, null, true, false, 0);
+        BossView enraged = new BossView(UUID.randomUUID(), null, Component.text("x"), 1, 0.3, 0, 0, null, true, false, 0);
         PackGlyphs.Walk w = walk(r.boss(enraged, Component.text("x"), 0.3, HudSettings.Scale.NORMAL));
         assertTrue(w.has("hud.boss.frame_enrage"));
         assertFalse(w.prefixed("hud.boss.enrage_").isEmpty());
-        BossView inv = new BossView(UUID.randomUUID(), Component.text("x"), 1, 0.5, 0, 0, null, false, true, 0);
+        BossView inv = new BossView(UUID.randomUUID(), null, Component.text("x"), 1, 0.5, 0, 0, null, false, true, 0);
         PackGlyphs.Walk w2 = walk(r.boss(inv, Component.text("x"), 0.5, HudSettings.Scale.NORMAL));
         assertFalse(w2.prefixed("hud.boss.shield_").isEmpty());
     }

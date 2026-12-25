@@ -35,7 +35,7 @@ final class AmurRule extends Rule {
 
     private final List<Props.Prop> timbers = new ArrayList<>(), lamps = new ArrayList<>();
     private final Map<String, ActiveMob> beasts = new HashMap<>();
-    private double size;
+    private double full;
     private long joinAt, nextStep, nextDig, nextSpit, strongUntil;
     private Strike dig, spit;
     private Player held;
@@ -107,7 +107,7 @@ final class AmurRule extends Rule {
     /** Everyone is drawn to the mouth, then it shuts. Beside a fallen pit prop one can hold on. */
     private int inhale(AbilityDef a, Strike s, Player target) {
         Vector f = facing(target);
-        Location mouth = floor(step(at(), f, 6.5));
+        Location mouth = floor(step(at(), f, 6.5 * size()));
         int pull = 50;
         swing(0, pull + 14);
         sound(at(), "minecraft:entity.ravager.roar", 1.4, 0.5);
@@ -150,7 +150,7 @@ final class AmurRule extends Rule {
             held = null;
             return;
         }
-        Location in = step(at(), facing(held), 5.2).add(0, 1.2, 0);
+        Location in = step(at(), facing(held), 5.2 * size()).add(0, 1.2, 0);
         held.setVelocity(in.toVector().subtract(held.getLocation().toVector()).multiply(0.25));
         held.setFallDistance(0);
         if (now % 20 == 0) sound(in, "minecraft:entity.generic.eat", 1.2, 0.5);
@@ -158,7 +158,7 @@ final class AmurRule extends Rule {
 
     private int rubble(AbilityDef a, Strike s, Player target) {
         swing(0, 14);
-        throwStones(s, step(at(), facing(target), 5), a.count(), a.radius(), target);
+        throwStones(s, step(at(), facing(target), 5 * size()), a.count(), a.radius(), target);
         return 26;
     }
 
@@ -337,7 +337,7 @@ final class AmurRule extends Rule {
     private void resize(double k) {
         AttributeInstance a = m.entity.getAttribute(Attribute.SCALE);
         if (a == null) return;
-        if (size == 0) size = a.getBaseValue();
-        a.setBaseValue(size * k);
+        if (full == 0) full = a.getBaseValue();
+        a.setBaseValue(full * k);
     }
 }

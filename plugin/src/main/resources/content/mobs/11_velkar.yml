@@ -5,7 +5,7 @@
 
 velkar:
   name: 적막왕 벨카르
-  entity: zombie
+  entity: iron_golem
   speed: 0.92
   rank: boss
   tags: [staged]          # 생성 그룹 없이 첨탑 연출(finale 모듈)이 부른다 (MobContentTest 가 생성 그룹 검사에서 뺀다)
@@ -22,8 +22,9 @@ velkar:
   attack: {style: caster, element: void, range: 14, interval: 1.5, model: mob/orb_hush}
   codex: cultist
   body:
+    box: 0.95
     solo: true            # 한 번에 하나만 산다. 부품 예산 10
-    plate_lift: 2.15
+    plate_lift: 1.6
     bob: 0.05
     hide_base: true
     shadow: 1.1
@@ -127,15 +128,16 @@ velkar:
 velkar_handless:
   name: 적막왕 벨카르
   tags: [summoned]
-  entity: zombie
+  entity: iron_golem
   level: [100, 100]
   weakness: holy
   resist: {void: 0.75, physical: 0.85}
   scale: 2.6
   move: glide
   body:
+    box: 0.95
     solo: true
-    plate_lift: 2.15
+    plate_lift: 1.6
     bob: 0.05
     hide_base: true
     shadow: 1.1

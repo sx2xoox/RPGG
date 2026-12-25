@@ -696,6 +696,9 @@ public final class RiftBuilder {
         ringSpawns(r, f, reserved, 5, 6, Math.PI / 6, 1);
     }
 
+    /** Distance of the guardian room's columns from its centre. */
+    static final double COLUMNS = 15.5;
+
     private void boss(Room r, RoomFeatures f, Set<Long> reserved) {
         int half = r.halfX();
         floor(r, (dx, dz) -> {
@@ -703,7 +706,7 @@ public final class RiftBuilder {
             boolean spoke = (dx == 0 || dz == 0 || Math.abs(dx) == Math.abs(dz)) && d > 5.5;
             if (d < 3) return FLOOR_INLAY;
             if (spoke) return FLOOR_ACCENT;
-            if (d >= 5.5 && d < 6.5 || d >= 10.5 && d < 11.5 || d >= half - 0.5 && d < half + 0.5) return FLOOR_ACCENT;
+            if (d >= 5.5 && d < 6.5 || d >= 10.5 && d < 11.5 || d >= 15.5 && d < 16.5 || d >= half - 0.5 && d < half + 0.5) return FLOOR_ACCENT;
             return Math.floorMod((int) Math.floor(d / 2.5), 2) == 0 ? FLOOR : FLOOR_ALT;
         });
         // dais: raised disc and a slab step around it
@@ -716,16 +719,17 @@ public final class RiftBuilder {
             }
         }
         int h = r.height();
-        // eight columns between the spokes
+        // eight columns between the spokes, set back to the walls: the widest guardian (RiftRun.GUARDIAN_WIDTH) walks the
+        // whole inner ring and passes between any two of them
         for (int i = 0; i < 8; i++) {
             double a = Math.PI / 8 + i * Math.PI / 4;
-            int x = r.cx() + (int) Math.round(Math.cos(a) * 11), z = r.cz() + (int) Math.round(Math.sin(a) * 11);
+            int x = r.cx() + (int) Math.round(Math.cos(a) * COLUMNS), z = r.cz() + (int) Math.round(Math.sin(a) * COLUMNS);
             pillar(r, x, z, h, reserved, true);
         }
-        // braziers on the diagonal spokes
+        // braziers on the diagonal spokes, in the corners behind the columns
         for (int i = 0; i < 4; i++) {
             double a = Math.PI / 4 + i * Math.PI / 2;
-            int x = r.cx() + (int) Math.round(Math.cos(a) * 8.5), z = r.cz() + (int) Math.round(Math.sin(a) * 8.5);
+            int x = r.cx() + (int) Math.round(Math.cos(a) * 22), z = r.cz() + (int) Math.round(Math.sin(a) * 22);
             pedestal(x, z, BRAZIER, reserved);
         }
         // chandeliers over the dais ring
@@ -740,6 +744,6 @@ public final class RiftBuilder {
         corners(r, reserved, 5);
         edgeClutter(r, reserved, 0.04);
         f.guardian = new int[]{r.cx(), 2, r.cz()};
-        ringSpawns(r, f, reserved, 9, 8, 0, 1);
+        ringSpawns(r, f, reserved, 12, 8, 0, 1);
     }
 }

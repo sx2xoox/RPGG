@@ -18,7 +18,7 @@ public enum RoomType {
     /** Champion pack in a heavy hall. Branch room. */
     ELITE(9, 9, 9, true),
     /** Guardian arena. Locked until the rift meter is full. */
-    BOSS(15, 15, 13, true);
+    BOSS(19, 19, 16, true);
 
     public final int halfX;
     public final int halfZ;

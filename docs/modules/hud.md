@@ -211,7 +211,8 @@ hud.setMarker(player, "quest:echo_rats", MarkerKind.QUEST, location);
   `hud.toast.left_<info|quest|loot|level|warn|achieve>`, `hud.toast.right`, `hud.toast.mid_<1..128>`
   + 액션바 알림 줄 변형 `@toast0/@toast1/@toast2`(ascent 31/48/65, `gen/hud.py` `TOAST_VARIANTS`),
   문구 폰트 `resona:screen/body_-15/-32/-49`, 재화 아이콘 변형 `icon.currency.<id>@toast0..2`
-- 보스: `hud.boss.frame`, `frame_enrage`, `fill_<1..128>`, `enrage_<1..128>`, `trail_<1..128>`, `shield_<1..128>`, `edge`, `enrage_edge`, `pip`, `pip_spent`
+- 보스 전용 체력바: `hud.bossbar.<몹 id>.{frame,frame_enrage,fill_<1..128>,edge,pip,pip_spent}`, 공용 `hud.bossbar.{trail_,shield_,enrage_}<1..128>`, `enrage_edge` (캔버스 250×40, x −125, 채움 x −88 폭 176, 줄 위 +16..+22; ART.md §13.2)
+- 보스 공용(전용 틀이 없을 때): `hud.boss.frame`, `frame_enrage`, `fill_<1..128>`, `enrage_<1..128>`, `trail_<1..128>`, `shield_<1..128>`, `edge`, `enrage_edge`, `pip`, `pip_spent`
 - 숫자: `hud.font.<c>` / `hud.small.<c>` + 변형 `@bar @skill @stack @boss` (c = `0-9 comma slash k m b dot percent plus minus colon x`, `hud.font.s`)
 - 기타: `icon.ui.quest_in_progress`(추적기 제목), `icon.currency.<id>`(재화 알림)
 

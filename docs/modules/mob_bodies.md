@@ -162,6 +162,7 @@ rust_golem:
     hide_base: true          # R = 기반 몸 숨김(setInvisible). false = P(바닐라 몸 + 부품)
     shadow: 0.7              # 숨긴 몸은 그림자가 없다 → 리그가 그린다(블록)
     plate_lift: 0.4          # 이름표를 리그 키만큼 올림(블록)
+    box: 0.8                 # 실제 몸(맞는 크기·걷는 폭) 배율 = 몹 scale × box. 그림 크기는 그대로(기본 1). `tools/pack/audit_mob_size.py` 로 그림과 비교
     pitch: false             # 비행형: 부품이 기반 피치를 따른다(매·가고일·까마귀)
     squash: false            # 점액: 점프·착지 때 0.85/1.15 찌그러짐
     bob: 0.0                 # 떠 있는 몸: 위아래 흔들림 폭(블록)

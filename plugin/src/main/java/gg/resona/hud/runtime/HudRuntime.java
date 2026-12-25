@@ -892,7 +892,7 @@ public final class HudRuntime {
         ZoneDef z = zone(h, now);
         long c1;
         if (boss != null) {
-            int interior = topR.bossInterior();
+            int interior = topR.bossInterior(boss);
             Trail trail = h.bossTrails.computeIfAbsent(boss.id(), k -> new Trail(cfg.trailHoldMs, cfg.trailDecayMs));
             double tf = trail.update(boss.fraction(), now);
             sig.reset().add(1).add(boss.id().getMostSignificantBits()).add(boss.id().getLeastSignificantBits())

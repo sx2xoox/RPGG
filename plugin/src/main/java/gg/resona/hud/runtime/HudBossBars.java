@@ -29,7 +29,7 @@ final class HudBossBars implements BossBarHook {
     @Override
     public void update(BossState state, Collection<Player> players) {
         double max = state.maxHealth();
-        BossView view = new BossView(state.boss(), state.name(), state.level(), state.fraction(),
+        BossView view = new BossView(state.boss(), state.mobId(), state.name(), state.level(), state.fraction(),
                 max > 0 ? Math.clamp(state.shield() / max, 0, 1) : 0, state.phase(), state.phaseMarks(),
                 state.enraged(), state.invulnerable(), state.enrageAtMillis());
         Set<UUID> now = new HashSet<>(players.size() * 2);

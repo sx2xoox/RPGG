@@ -276,8 +276,18 @@ x = 프레임 x + 6), `@boss` −9(보스 채움 중앙). 기본 ascent 6 = 일�
 | `hud.boss.frame` / `frame_enrage` | 190×15 | 무쇠 소켓 + 보라 보석 / 격노: 고금 소켓 + 빨강 트림. 10% 새김 |
 | `hud.boss.fill_<n>` `enrage_<n>` `trail_<n>` `shield_<n>` `edge` `enrage_edge` | n×15 | n = 1…128 |
 | `hud.boss.pip` / `pip_spent` | 7×15 | 단계 경계 보석(앞으로 남은 단계 = 주황, 지난 단계 = 꺼진 무쇠) + 홈을 가로지르는 1px 새김 눈금. 채움 **뒤에** 그린다 |
+| `hud.bossbar.<몹 id>.*` | 250×40 | 보스 전용 체력바(§13.2): `frame` `frame_enrage` `fill_<n>` `edge` `pip` `pip_spent`. 공용 `hud.bossbar.trail_<n>` `shield_<n>` `enrage_<n>` |
 | `hud.mob.frame` / `frame_elite` / `frame_rare` | 46×8 | 일반(강철), 정예(금 + 주황 보석), 희귀 변종(보라 트림 + 보라 보석) |
 | `hud.mob.hostile_<n>` `ally_<n>` `trail_<n>` `shield_<n>` | n×8 | n = 1…32. ally = 호위 대상·NPC |
+
+### 13.2 보스 전용 체력바
+
+원본 `tools/pack/gen/boss_bars.py`, 미리보기 `python3 tools/pack/preview_boss_bars.py [id…] [--k=4]`.
+보스마다 그 보스의 재료로 만든 한 장짜리 틀(이름판 + 홈 + 좌우 장식), 채움 무늬, 단계 보석을 가진다.
+캔버스는 모두 250×40, 홈은 x 37부터 176px, 채움은 21~27행. 이름은 이름판 가운데(최대 132px)에 플러그인이 쓴다.
+왼쪽 장식 = 그 보스의 얼굴이나 몸, 오른쪽 장식 = 그 보스의 무기나 물건. 격노하면 눈·불꽃·테두리가 붉어진다.
+새 보스는 `BARS` 에 그리는 함수, 채움 램프, 8px 무늬 7행, 보석 색을 넣고 `python3 tools/pack/hud_catalog.py` 를 돌린다.
+전용 틀이 없는 보스는 공용 `hud.boss.*` 로 그린다. 모든 보스가 전용 틀을 갖는지는 `TopLayoutTest` 가 본다.
 
 ## 14. 메뉴 레이아웃 · 아이콘 세트 (UI 키트 B, 구현 완료)
 

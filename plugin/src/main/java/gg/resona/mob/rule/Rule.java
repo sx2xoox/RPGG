@@ -106,6 +106,12 @@ public abstract class Rule {
         return m.entity.getLocation();
     }
 
+    /** Size next to the one it was made for: below 1 for a field boss inside a rift. Distances to body parts go by this. */
+    protected double size() {
+        var a = m.entity.getAttribute(org.bukkit.attribute.Attribute.SCALE);
+        return a == null || m.def.carrierScale() <= 0 ? 1 : a.getBaseValue() / m.def.carrierScale();
+    }
+
     protected Location home() {
         return m.home.clone();
     }
@@ -164,7 +170,10 @@ public abstract class Rule {
     /** Standing ground near a point, kept inside the arena. */
     protected Location floor(Location p) {
         Location h = home();
-        double max = (m.boss == null ? 28 : m.boss.spec.arenaRadius()) - 3, d = flat(h, p);
+        double max = m.boss == null ? 28 : m.boss.spec.arenaRadius();
+        if (m.leash > 0) max = Math.min(max, m.leash); // a rift room is smaller than the boss's own arena
+        max -= 3;
+        double d = flat(h, p);
         if (d > max) {
             p = h.clone().add((p.getX() - h.getX()) * max / d, p.getY() - h.getY(), (p.getZ() - h.getZ()) * max / d);
         }

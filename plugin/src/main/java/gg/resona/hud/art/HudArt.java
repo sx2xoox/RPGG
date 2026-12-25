@@ -15,6 +15,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.TreeSet;
 
 /**
@@ -74,6 +75,14 @@ public final class HudArt {
             return icons.computeIfAbsent(name, n -> src.find(n + "@" + variant));
         }
     }
+    /**
+     * A boss's own health bar: one picture with the name board, the trough and the ornaments (tools/pack/gen/boss_bars.py),
+     * its fill and its phase gems. All parts share one canvas, {@link #WIDTH} px wide, fill from {@link #FILL_X}.
+     */
+    public record BossSkin(Glyphs.Glyph frame, Glyphs.Glyph enraged, FillSet fill, Glyphs.Glyph pip, Glyphs.Glyph pipSpent) {
+        public static final int WIDTH = 250, FILL_X = 37, INTERIOR = 176, NAME_MAX = 132;
+    }
+
     static final int[] RUNS_128 = {1, 2, 4, 8, 16, 32, 64, 128};
 
     private final GlyphSource src;
@@ -104,6 +113,9 @@ public final class HudArt {
     // plates
     public final Glyphs.Glyph plateLeft, plateRight, hostileLeft, hostileRight;
     public final FillSet plateMid, hostileMid;
+    // bosses with their own bar
+    public final FillSet skinTrail, skinShield, skinEnrage;
+    private final Map<String, Optional<BossSkin>> bossSkins = new java.util.concurrent.ConcurrentHashMap<>();
     // toasts
     public final Map<Toast.Kind, Glyphs.Glyph> toastLeft;
     public final Glyphs.Glyph toastRight;
@@ -221,6 +233,10 @@ public final class HudArt {
         bossTrail = fill("hud.boss.trail_", RUNS_128, null, false);
         bossShield = fill("hud.boss.shield_", RUNS_128, null, false);
 
+        skinTrail = fill("hud.bossbar.trail_", RUNS_128, null, false);
+        skinShield = fill("hud.bossbar.shield_", RUNS_128, null, false);
+        skinEnrage = fill("hud.bossbar.enrage_", RUNS_128, "hud.bossbar.enrage_edge", false);
+
         trackerIcon = opt("icon.ui.quest_in_progress");
 
         int kern = cfg.numberKern;
@@ -276,6 +292,20 @@ public final class HudArt {
     /** Numeral renderer for a family and variant ({@code bar}, {@code skill}, {@code stack}, {@code boss}). */
     public HudText numerals(HudText.Family family, String variant) {
         return numerals.get(family.name() + "@" + variant);
+    }
+
+    /** The own health bar of a boss, or null when it has none (the common bar is drawn then). */
+    public BossSkin bossSkin(String mob) {
+        if (mob == null || skinTrail == null || skinShield == null || skinEnrage == null) return null;
+        return bossSkins.computeIfAbsent(mob, id -> {
+            String p = "hud.bossbar." + id + ".";
+            Glyphs.Glyph frame = src.find(p + "frame");
+            if (frame == null) return Optional.empty();
+            FillSet f = FillSet.resolve(src, p + "fill_", RUNS_128, p + "edge");
+            Glyphs.Glyph rage = src.find(p + "frame_enrage"), lit = src.find(p + "pip"), spent = src.find(p + "pip_spent");
+            return f == null || rage == null || lit == null || spent == null ? Optional.empty()
+                    : Optional.of(new BossSkin(frame, rage, f, lit, spent));
+        }).orElse(null);
     }
 
     /** HUD skill icon {@code icon.skill.<id>} (16×16, ART.md §13.1), or null. */

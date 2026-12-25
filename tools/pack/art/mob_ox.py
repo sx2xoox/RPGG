@@ -24,7 +24,7 @@ FRAMES = ["", "a", "b", "atk", "cast", *SWING, "p2", "p2_a", "p2_b", "p2_atk", "
 DARK = mottle(["262425", "343132", "444041", "555050"], seed=40, f=.20, top=.14)
 STEEL = mottle(["5a5a5c", "77777a", "959698", "b2b3b4"], seed=41, f=.22, top=.16)
 ROD = mottle(["7f868c", "a3aab0", "c4cad0"], seed=42, f=.3, top=.1)
-RED = [hx("55201b"), hx("732c25"), hx("8e3a30"), hx("a4493c")]
+RED = [hx("4a211d"), hx("642e28"), hx("7d3a32"), hx("91483d")]
 FACE, INK = flat("e9e2cf"), flat("1a1718")
 FIRE, FIRE2, EMBER = flat("ffb03a"), flat("ffe28a"), flat("ff5a22")
 BARK = mottle(["4a3216", "654620", "825c2b", "9c7337"], seed=43, f=.45, top=.1)
@@ -40,7 +40,7 @@ def coat(h, share=.42, seed=44):
         i = np.clip((.55 * b + .45 * a) * 1.15 - .12 + .12 * n[1], 0, .999) * 3
         lo = i.astype(int)
         red = np.array(RED)[lo] * (1 - (i - lo))[:, None] + np.array(RED)[lo + 1] * (i - lo)[:, None]
-        return np.where((k > 1.07 - share)[:, None], red, base)
+        return np.where((k > 1.07 - share * .60)[:, None], red, base)
     return f
 
 

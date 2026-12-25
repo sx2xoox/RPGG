@@ -249,7 +249,7 @@ mire_hunter:
       - {model: mob_body/remake/mire_hunter, at: [0, 0.532, 0.0], scale: 1.064, walk: [mob_body/remake/mire_hunter_a, mob_body/remake/mire_hunter_b], attack: mob_body/remake/mire_hunter_atk}
 bog_matron_hessa:
   name: 늪지기 대모 헤사
-  entity: zombie
+  entity: iron_golem
   speed: 0.92
   sounds:
     ambient: {sound: resona:mob.crone.ambient, pitch: 0.9}
@@ -265,7 +265,8 @@ bog_matron_hessa:
   attack: {style: caster, element: fire, range: 14, interval: 1.8, model: mob/orb_fire}
   codex: humanoid
   body:
-    plate_lift: 0.8
+    box: 0.68
+    plate_lift: 0.98
     hide_base: true
     shadow: 1.7
     parts:

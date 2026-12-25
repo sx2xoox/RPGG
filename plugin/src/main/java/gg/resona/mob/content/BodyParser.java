@@ -54,7 +54,7 @@ public final class BodyParser {
             castFx = fx(ctx, fx, "cast", false);
         }
         return new BodySpec(hide, shadow, lift, pitch, bob, hurt, death, parts, ambient, attackFx,
-                castFx);
+                castFx, Fields.num(ctx, b, "box", 1, 0.2, 3));
     }
 
     /**

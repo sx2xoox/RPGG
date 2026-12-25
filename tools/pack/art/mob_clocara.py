@@ -27,8 +27,8 @@ def rusted(cols, seed, cut=.60):
     def f(p, n):
         c = base(p, n)
         r = noise(p, .22, seed + 3)
-        c = np.where((r > cut)[:, None], c * .35 + hx("7a3a2a") * .65, c)
-        return np.where((r > cut + .13)[:, None], c * .4 + hx("4f2620") * .6, c)
+        c = np.where((r > cut)[:, None], c * .35 + hx("6e4032") * .60, c)
+        return np.where((r > cut + .13)[:, None], c * .4 + hx("4d2c24") * .6, c)
     return f
 
 
@@ -141,22 +141,22 @@ def leg(s, P, x, i):
         kn = V3(root[0], 0, root[2]) + out * reach * .46 + V3(0, knee_h * .92 + P["y"], -1.5 * swing)
         mid = kn * .42 + foot * .58 + out * 4.2
     d1 = look(kn - root)
-    s.beam(n + "a", root, kn, 2.0, 2.0, STEELD, over=1)
+    s.beam(n + "a", root, kn, 1.35, 1.35, STEELD, over=1)
     for u in (-1, 1):                # leaf spring and piston run along the strut
-        s.beam(n + f"ap{u}", root + d1 @ V3(1.9 * u, 1.2, 0), kn + d1 @ V3(1.7 * u, .6, 0), .75, .75, BRASSD if u < 0 else STEEL)
-    s.box(n + "ac", root + (kn - root) * .34, (2.7, 2.7, 1.7), BRASS, d1)
-    s.box(n + "k", kn, (3.5, 3.3, 3.5), STEEL, look(mid - kn))
+        s.beam(n + f"ap{u}", root + d1 @ V3(1.35 * u, .9, 0), kn + d1 @ V3(1.2 * u, .5, 0), .5, .5, BRASSD if u < 0 else STEEL)
+    s.box(n + "ac", root + (kn - root) * .34, (1.9, 1.9, 1.4), BRASS, d1)
+    s.box(n + "k", kn, (2.5, 2.4, 2.6), STEEL, look(mid - kn))
     d2 = look(mid - kn)
-    s.beam(n + "b", kn, mid, 2.15, 2.15, STEELD, over=.6)
-    s.beam(n + "bs", kn + (mid - kn) * .30, kn + (mid - kn) * .66, 2.8, 2.7, STEEL, over=0)
-    s.box(n + "j", mid, (3.2, 3.2, 2.9), STEEL, d2)
-    s.box(n + "jr", mid, (3.45, 1.4, 1.4), FACE, d2)
+    s.beam(n + "b", kn, mid, 1.35, 1.35, STEELD, over=.6)
+    s.beam(n + "bs", kn + (mid - kn) * .30, kn + (mid - kn) * .66, 1.85, 1.8, STEEL, over=0)
+    s.box(n + "j", mid, (2.2, 2.2, 2.1), STEEL, d2)
+    s.box(n + "jr", mid, (2.45, 1.0, 1.0), FACE, d2)
     ank = mid + (foot - mid) * .62
-    s.beam(n + "c", mid, ank, 2.3, 2.3, STEEL, over=.4)
-    s.box(n + "cr", ank, (2.6, 2.6, .8), STEELD, look(foot - mid))
+    s.beam(n + "c", mid, ank, 1.45, 1.45, STEEL, over=.4)
+    s.box(n + "cr", ank, (1.75, 1.75, .6), STEELD, look(foot - mid))
     tipd = nrm(foot - ank)
-    s.beam(n + "n1", ank, ank + (foot - ank) * .6 + out * .7, 1.35, 1.35, FACE, over=.4)
-    s.beam(n + "n2", ank + (foot - ank) * .55 + out * .7, foot + tipd * .2, .8, .8, BLADE, over=.2)
+    s.beam(n + "n1", ank, ank + (foot - ank) * .6 + out * .7, 1.0, 1.0, FACE, over=.4)
+    s.beam(n + "n2", ank + (foot - ank) * .55 + out * .7, foot + tipd * .2, .6, .6, BLADE, over=.2)
 
 
 def legs_r(s, P):
