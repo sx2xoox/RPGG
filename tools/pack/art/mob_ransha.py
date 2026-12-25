@@ -148,9 +148,9 @@ def limbs(s, P):
     for x, d in SIDE:
         e, h, S = P["E" + d], P["H" + d], P["S" + d]
         a = nrm(h - e)
-        s.beam("au" + d, S, e, 2.2, 2.6, SUN, over=1.1)
-        s.box("sh" + d, S, (2.3, 2.2, 2.8), SUN, P["R"] @ rot(z=-16 * x))
-        s.beam("al" + d, e, h - a * 1.4, 2.2, 2.5, SUN, over=.8)
+        s.beam("au" + d, S, e, 2.2, 2.6, SUN, over=1.1, soft="arm")
+        s.box("sh" + d, S, (2.3, 2.2, 2.8), SUN, P["R"] @ rot(z=-16 * x), soft="arm")
+        s.beam("al" + d, e, h - a * 1.4, 2.2, 2.5, SUN, over=1.1, soft="arm")
         s.beam("bd" + d, h - a * 5.4, h - a * 4.7, 2.4, 2.7, BAND, over=.05)
         s.beam("cu" + d, h - a * 4.0, h - a * 2.9, 2.6, 2.9, SUN, over=.2)
         fist(s, P, d, SUN, 1.8, SUND)                                    # gloves

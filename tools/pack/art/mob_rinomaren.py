@@ -186,7 +186,7 @@ def face(s, P):
 def limbs(s, P):
     for x, d in SIDE:
         arm(s, P, d, SKIN, SKIN, (2.2, 2.4), (2.0, 2.2))
-        s.box("sh" + d, P["S" + d], (2.4, 2.3, 2.7), SKIN, P["R"] @ rot(z=-10 * x))
+        s.box("sh" + d, P["S" + d], (2.4, 2.3, 2.7), SKIN, P["R"] @ rot(z=-10 * x), soft="arm")
         e, h = P["E" + d], P["H" + d]
         a = nrm(h - e)
         s.beam("wr" + d, h - a * 4.4, h - a * 2.4, 2.35, 2.5, STRAP, over=.2)

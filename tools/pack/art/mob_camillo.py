@@ -131,11 +131,11 @@ def limbs(s, P):
     for x, d in SIDE:
         e, h, S = P["E" + d], P["H" + d], P["S" + d]
         u, a = nrm(e - S), nrm(h - e)
-        s.beam("au" + d, S, e, 3.2, 3.5, SKIN, over=.9)
-        s.box("sh" + d, S + P["R"] @ V3(.2 * x, 0, 0), (3.4, 3.2, 3.9), SKIN, P["R"] @ rot(z=-10 * x))
-        s.beam("bi" + d, S + u * 3.6, S + u * 8.2, 3.45, 3.8, SKIN, over=0)
-        s.beam("al" + d, e, e + a * 6.2, 3.1, 3.3, SKIN, over=.9)
-        s.beam("am" + d, e + a * 5.4, h, 2.6, 2.8, SKIN, over=0)
+        s.beam("au" + d, S, e, 3.3, 3.6, SKIN, over=.9, soft="arm")
+        s.box("sh" + d, S + P["R"] @ V3(.2 * x, 0, 0), (3.4, 3.2, 3.9), SKIN, P["R"] @ rot(z=-10 * x), soft="arm")
+        s.beam("bi" + d, S + u * 3.6, S + u * 8.2, 3.5, 3.85, SKIN, over=0, soft="arm")
+        s.beam("al" + d, e, e + a * 6.2, 3.1, 3.3, SKIN, over=1.6, soft="arm")
+        s.beam("am" + d, e + a * 5.4, h, 2.7, 2.9, SKIN, over=0, soft="arm")
         if d == "r" or P["p2"] or P["k"] == "roll":
             fist(s, P, d, SKIN, 2.5, SKIND)
         else:
@@ -195,11 +195,15 @@ def wound(s, P):
     """The middle of the chain, five turns round the left arm."""
     S, e, h = P["Sl"], P["El"], P["Hl"]
     u, a = nrm(e - S), nrm(h - e)
-    for i, (o, ax, t, r) in enumerate(((S, u, 6.6, 3.9), (e, a, .8, 4.0), (e, a, 3.6, 3.7), (e, a, 5.8, 3.6), (e, a, 8.0, 3.3))):
+    for i, (o, ax, t, r) in enumerate(((S, u, 6.0, 4.1), (e, a, .6, 4.0), (e, a, 3.0, 3.7), (e, a, 5.3, 3.7), (e, a, 7.9, 3.3))):
         q = axes(-ax, P["R"] @ V3(0, 0, -1)) @ rot(z=(-9, 7, -6, 4, -5)[i], x=6 * (-1) ** i)
         c = o + ax * t
-        n = 9
-        pts = [c + q @ V3(r * 1.04 * math.cos(2 * math.pi * j / n), .35 * math.sin(4 * math.pi * j / n), r * 1.12 * math.sin(2 * math.pi * j / n)) for j in range(n + 1)]
+        n = 12
+        pts = []
+        for j in range(n + 1):                                           # hugs the square arm, corners and all
+            ca, sa = math.cos(2 * math.pi * j / n), math.sin(2 * math.pi * j / n)
+            f = r * (ca ** 6 + sa ** 6) ** (-1 / 6)
+            pts.append(c + q @ V3(f * ca, .35 * math.sin(4 * math.pi * j / n), f * 1.06 * sa))
         s.chain(f"w{i}", pts, CHAIN, .38)
     c = h - a * 2.2 + P["R"] @ V3(-3.4, 0, 1.0)
     links(s, "wt", [c, c + V3(-.6, -3, 0), c + V3(-.2, -6.5, .3)], .38)

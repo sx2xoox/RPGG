@@ -146,8 +146,8 @@ def limbs(s, P):
     for x, d in SIDE:
         e, h, S = P["E" + d], P["H" + d], P["S" + d]
         u, a = nrm(e - S), nrm(h - e)
-        s.beam("au" + d, S, e, 2.7, 2.9, chalked, over=1.2)
-        s.box("sh" + d, S + P["R"] @ V3(-.3 * x, .2, 0), (2.7, 2.5, 3.1), chalked, P["R"] @ rot(z=-16 * x))
+        s.beam("au" + d, S, e, 2.7, 2.9, chalked, over=1.2, soft="arm")
+        s.box("sh" + d, S + P["R"] @ V3(-.3 * x, .2, 0), (2.7, 2.5, 3.1), chalked, P["R"] @ rot(z=-16 * x), soft="arm")
         s.beam("al" + d, e - a * .6, e + a * 2.4, 3.0, 3.1, chalked, over=.3)
         s.beam("cf" + d, e + a * 1.4, e + a * 3.2, 3.3, 3.4, TRIM, over=.2)
         s.beam("sk" + d, e + a * 2.4, h, 1.8, 2.0, SKIN, over=.4)

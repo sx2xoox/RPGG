@@ -475,7 +475,8 @@ class Sheet:
             raw = np.rot90(raw, -face["rotation"] // 90)
         h, w = raw.shape[:2]
         big = scale2x(raw)
-        if b.glow or (b.opaque and self.buried(b, f, scene)):
+        skin = b.el.get("soft") if isinstance(b.el.get("soft"), str) else None                                # facets of one round do not darken each other
+        if b.glow or (b.opaque and not skin and self.buried(b, f, scene)):
             self.regions.append(big if b.glow else big // 2 + np.array([0, 0, 0, 128], np.uint8))
             return len(self.regions) - 1
         # light at raw resolution, at least 2x2 so gradients survive on tiny faces
@@ -490,7 +491,7 @@ class Sheet:
         t /= np.linalg.norm(t)
         frame = np.stack([t, np.cross(n, t), n], 0)
         dirs = np.broadcast_to(HEMI @ frame, (len(pts), RAYS, 3))
-        occ, spill = trace(pts, dirs, [scene[i] for i in scene.near(pts, reach, b)], reach)
+        occ, spill = trace(pts, dirs, [q for q in (scene[i] for i in scene.near(pts, reach, b)) if not skin or q.el.get("soft") != skin], reach)
         y = np.clip((pts[:, 1] - ground) / max(height, 1), 0, 1)
         lit = np.stack([occ, y], 1).reshape(gh, gw, 2)
         lit = resize(lit, h * UP, w * UP)

@@ -156,7 +156,7 @@ def limbs(s, P):
         e, h = P["E" + d], P["H" + d]
         a = nrm(h - e)
         if x > 0:
-            s.box("sh" + d + "k" * p2, P["S" + d] + P["R"] @ V3(-.4 * x, .4, 0), (3.9, 3.9, 4.7), cl, P["R"] @ rot(z=-14 * x))
+            s.box("sh" + d + "k" * p2, P["S" + d] + P["R"] @ V3(-.4 * x, .4, 0), (3.9, 3.9, 4.7), cl, P["R"] @ rot(z=-14 * x), soft="arm")
         if not p2:
             s.beam("cu" + d, h - a * 5.2, h - a * 2.4, 4.2, 4.2, FUR, over=.4)
             if x > 0:

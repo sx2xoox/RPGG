@@ -9,7 +9,7 @@ clapper of a bell. Second look: the robe is tied by its sleeves at the waist, an
 from __future__ import annotations
 
 from boss_kit import mottle, nrm
-from duel_kit import E3, Man, arm, axes, eyes, fist, head, leg, panel, show, skirt, split
+from duel_kit import E3, Man, arm, axes, eyes, fist, head, leg, panel, show, skirt, split, swell
 from mob_round import SIDE, V3, flat, rot
 
 ID, F = "ottma", "14_duelists.yml"
@@ -19,6 +19,7 @@ SKIN = mottle(["b3825f", "c99873", "dcae8a"], seed=230, f=.26, top=.08)
 SKIND = mottle(["94674a", "a77a5a"], seed=231, f=.4)
 BEARD = mottle(["35200f", "492e19", "5e3e25"], seed=232, f=.6, top=.1)
 ROBE = mottle(["4a2f1e", "603f29", "765037", "8c6446"], seed=233, f=.24, top=.1)
+ROBEL = mottle(["553826", "6c4931", "82593f", "976d4c"], seed=233, f=.24, top=.1)
 ROBED = mottle(["332015", "44291b"], seed=234, f=.3)
 ROPE = mottle(["a29a86", "c4bca8", "ddd7c6"], seed=235, f=.8, top=.12)
 CLOG = mottle(["6f5128", "8f6d3a", "ab8850"], seed=236, f=.5, top=.16)
@@ -50,33 +51,27 @@ def body(s, P):
     p2 = P["p2"]
     C, sk = (SKIN, "k") if p2 else (ROBE, "")                       # a box keeps one paint in every frame: bare skin is boxes of its own
     with s.turn(P["R"], V3(0, M.hip, 0), P["O"]):
-        s.box("ch" + sk, (0, 47.4, 0), (11.0, 5.4, 7.0), C)
-        s.box("ci" + sk, (0, 40.6, -.4), (11.6, 3.4, 8.0), C)
-        # belly in steps
-        for i, (w, h, z0, z1) in enumerate(((12.2, 6.4, -9.6, 7.8), (13.2, 5.0, -8.6, 7.0), (14.0, 3.4, -7.2, 5.6), (11.0, 5.6, -11.4, 0), (9.6, 4.7, -13.0, 0), (7.8, 3.7, -14.3, 0), (5.6, 2.6, -15.2, 0))):
-            s.box(f"b{i}{sk}", (0, 37.4 - .16 * i, (z0 + z1) / 2), (w, h, (z1 - z0) / 2), C)
+        s.box("ch" + sk, (0, 47.4, 0), (11.0, 5.4, 7.0), C, soft="skin")
+        s.box("ci" + sk, (0, 40.6, .6), (10.2, 3.4, 6.4), C, soft="skin")
+        # belly: one round of facets, full in the middle, running into the chest above and the rope below
+        s.box("bc" + sk, (0, 37.6, 1.6), (10.6, 6.6, 5.6), C, soft="skin")
+        swell(s, "bl" + sk, [(46.8, 11.0, 6.6), (44.4, 11.8, 9.0), (41.4, 13.0, 12.2), (38.2, 13.7, 13.9), (35.0, 13.7, 13.7), (32.4, 13.0, 11.8), (30.4, 11.9, 9.6)], C, cols=9)
         s.box("bb" + sk, (0, 39.0, 5.6), (10.0, 7.4, 3.0), C)
         s.box("nk", (0, 53.4, 0), (4.6, 2.0, 4.4), SKIN)
         if not p2:
             # hood and cape lying round the neck, ring over ring
-            for i, (y, w, d, h) in enumerate(((47.2, 12.6, 9.0, 1.5), (49.6, 12.2, 8.7, 1.6), (51.9, 10.4, 7.8, 1.5), (53.8, 8.2, 6.8, 1.2))):
-                z = .3 * i
-                s.box(f"hf{i}", (0, y - (.9 - .2 * i), -d + z), (w * .72, h, 1.2), ROBE if i % 2 == 0 else ROBE)
-                s.box(f"hk{i}", (0, y, d + z), (w * .8, h, 1.3), ROBE)
-                for x, e in SIDE:
-                    s.box(f"hs{e}{i}", ((w - .6) * x, y, z), (1.3, h, d * .8), ROBE, rot(z=-9 * x))
-                    s.box(f"hc{e}{i}", (w * .80 * x, y - .3, -d * .78 + z), (2.2, h, 1.6), ROBE, rot(y=36 * x))
-                    s.box(f"hd{e}{i}", (w * .80 * x, y, d * .80 + z), (2.2, h, 1.6), ROBE, rot(y=-36 * x))
-            s.box("ho", (0, 50.4, 9.6), (6.0, 2.6, 2.2), ROBE, rot(x=-16))
+            with s.turn(rot(x=-3), V3(0, 50, 0), (0, 0, .6)):
+                swell(s, "hf", [(52.6, 9.4, 7.6), (50.4, 12.6, 9.0), (47.4, 13.9, 9.9), (45.4, 13.6, 9.7)], ROBEL, cols=12, skin="hood", turn=180, back=None)
+                swell(s, "hg", [(55.2, 6.9, 6.7), (54.4, 8.9, 8.2), (52.4, 9.9, 8.8), (51.0, 9.4, 8.2)], ROBEL, cols=10, skin="hood2", turn=180, back=None)
+            s.box("ho", (0, 50.4, 10.4), (6.0, 2.6, 2.2), ROBEL, rot(x=-16))
             s.box("hp", (0, 47.4, 9.8), (4.0, 1.6, 1.8), ROBED, rot(x=-10))
-            s.box("fo", (0, 42.0, -8.6), (9.0, .5, .6), ROBED)
         else:
             for x, d in SIDE:
                 s.box("pc" + d, (5.2 * x, 46.4, -7.0), (4.8, 3.2, 1.0), SKIN, rot(z=-3 * x))
                 s.box("ps" + d, (5.4 * x, 43.0, -7.6), (4.4, .3, .5), SKIND)
                 s.box("ni" + d, (6.2 * x, 44.8, -8.1), (.6, .5, .2), SKIND)
                 s.box("tr" + d, (7.0 * x, 52.2, .4), (4.4, 1.2, 4.6), SKIN, rot(z=-16 * x))
-            s.box("bn", (0, 35.6, -15.3), (.9, .6, .2), SKIND)
+            s.box("bn", (0, 34.8, -13.7), (.8, .55, .25), SKIND)
             for i in range(9):                                           # old rope burn: left shoulder to the breastbone
                 s.box(f"sc{i}", (-9.6 + 1.35 * i, 51.0 - 1.35 * i, -7.4 - (.9 if i > 1 else 0)), (.9, .8, .45), SCAR, rot(z=-45))
     a = P["U"]
@@ -127,7 +122,7 @@ def face(s, P):
         put("co" + d, (-.7, 5.0), (.6, .6), 2.2, COTTON, 0, x)
         put("wr" + d, (3.8 * x, 6.0), (.5, .22), .25, SKIND)
     put("f0", (0, 9.8), (2.5, .22), .25, SKIND)
-    s.box("top", at((0, 12.2, .2)), (4.6, .5, 5.2), SKIN, q)
+    s.box("top", at((0, 12.2, .2)), (4.9, .5, 5.4), SKIN, q)
     put("bk", (0, 6.6), (4.8, 4.6), .8, SKIN, 0, 2)
 
 
@@ -137,12 +132,10 @@ def limbs(s, P):
     for x, d in SIDE:
         e, h, S = P["E" + d], P["H" + d], P["S" + d]
         a = nrm(h - e)
-        s.beam("au" + d + sk, S, e, 3.7 if p2 else 4.2, 3.9 if p2 else 4.4, C, over=1.4)
-        s.box("sh" + d + sk, S, (3.9, 3.8, 4.4), C, P["R"] @ rot(z=-14 * x))
+        s.beam("au" + d + sk, S, e, 3.9 if p2 else 4.2, 4.0 if p2 else 4.4, C, over=.6 if p2 else 1.4, soft="skin" if p2 else False)
+        s.box("sh" + d + sk, S, (3.9, 3.8, 4.4), C, P["R"] @ rot(z=-14 * x), soft="skin" if p2 else False)
         if p2:
-            s.beam("al" + d + sk, e, h - a * 1.0, 3.1, 3.3, SKIN, over=.8)
-            u = nrm(e - S)
-            s.beam("bi" + d, S + u * 3.4, e - u * 1.4, 4.0, 4.1, SKIN, over=0)
+            s.beam("al" + d + sk, e, h - a * 1.0, 3.2, 3.4, SKIN, over=1.0, soft="skin")
         else:
             s.beam("al" + d + sk, e, h - a * 3.4, 4.0, 4.2, ROBE, over=1.0)
             s.beam("cu" + d, h - a * 4.6, h - a * 2.2, 4.5, 4.7, ROBE, over=.2)

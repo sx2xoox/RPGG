@@ -93,7 +93,7 @@ class Sculpt:
     def __init__(self):
         self.frames = {}
         self.cur = None
-        self.soft = set()
+        self.soft, self.skin = set(), {}
         self.dens = 1.0  # texels per model unit
 
     def frame(self, name):
@@ -115,6 +115,8 @@ class Sculpt:
         self.cur.append((name, self.at(c), self.base[0] @ r, np.maximum(np.array(h, float), .05), paint, glow, alpha))
         if soft:  # no chamfer: facets of one skin
             self.soft.add(name)
+        if isinstance(soft, str):  # and no shadow from its neighbours in the skin of that name
+            self.skin[name] = soft
 
     def blob(self, name, c, h, paint, r=None, glow=0, fine=True):
         """Rounded lump: crossed boxes inside an ellipsoid of half axes h."""
@@ -202,7 +204,7 @@ class Sculpt:
                       "rotation": {"origin": [round(float(v), 4) for v in c], **{a: round(v, 3) for a, v in zip("xyz", mf.euler(r))}},
                       "faces": {}}
                 if name in self.soft:
-                    el["soft"] = True
+                    el["soft"] = self.skin.get(name, True)
                 if glow:
                     el["light_emission"] = glow
                 for f, px in faces[name].items():

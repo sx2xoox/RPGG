@@ -254,8 +254,8 @@ ottma:
     death: none
     parts:
       #<ottma:parts> tools/pack/art/mob_ottma.py 가 쓴다. 손으로 고치지 않는다
-      - {model: mob_body/ottma_body_rm, at: [-0.016, 0.77, 0.1263], scale: 0.8065, walk: [mob_body/ottma_body_rm_a, mob_body/ottma_body_rm, mob_body/ottma_body_rm_b, mob_body/ottma_body_rm], attack: mob_body/ottma_body_rm_atk}
-      - {model: mob_body/ottma_head_rm, at: [0.042, 1.4165, 0.3517], scale: 0.8065, walk: [mob_body/ottma_head_rm_a, mob_body/ottma_head_rm, mob_body/ottma_head_rm_b, mob_body/ottma_head_rm], attack: mob_body/ottma_head_rm_atk}
+      - {model: mob_body/ottma_body_rm, at: [-0.016, 0.7701, 0.1303], scale: 0.8065, walk: [mob_body/ottma_body_rm_a, mob_body/ottma_body_rm, mob_body/ottma_body_rm_b, mob_body/ottma_body_rm], attack: mob_body/ottma_body_rm_atk}
+      - {model: mob_body/ottma_head_rm, at: [0.042, 1.4173, 0.3548], scale: 0.8065, walk: [mob_body/ottma_head_rm_a, mob_body/ottma_head_rm, mob_body/ottma_head_rm_b, mob_body/ottma_head_rm], attack: mob_body/ottma_head_rm_atk}
       - {model: mob_body/ottma_limbs_rm, at: [-0.0036, 0.9919, 0.0184], scale: 0.8065, walk: [mob_body/ottma_limbs_rm_a, mob_body/ottma_limbs_rm, mob_body/ottma_limbs_rm_b, mob_body/ottma_limbs_rm], attack: mob_body/ottma_limbs_rm_atk}
       - {model: mob_body/ottma_held_rm, at: [0.3664, 0.9401, 0.5089], scale: 0.8864, walk: [mob_body/ottma_held_rm_a, mob_body/ottma_held_rm, mob_body/ottma_held_rm_b, mob_body/ottma_held_rm], attack: mob_body/ottma_held_rm_atk}
       #</ottma:parts>
@@ -320,7 +320,7 @@ camillo:
       #<camillo:parts> tools/pack/art/mob_camillo.py 가 쓴다. 손으로 고치지 않는다
       - {model: mob_body/camillo_body_rm, at: [0.0066, 0.8223, 0.1508], scale: 0.8065, walk: [mob_body/camillo_body_rm_a, mob_body/camillo_body_rm, mob_body/camillo_body_rm_b, mob_body/camillo_body_rm], attack: mob_body/camillo_body_rm_atk}
       - {model: mob_body/camillo_head_rm, at: [-0.0618, 1.28, 0.3131], scale: 0.8065, walk: [mob_body/camillo_head_rm_a, mob_body/camillo_head_rm, mob_body/camillo_head_rm_b, mob_body/camillo_head_rm], attack: mob_body/camillo_head_rm_atk}
-      - {model: mob_body/camillo_limbs_rm, at: [-0.0358, 0.9282, 0.1967], scale: 0.8065, walk: [mob_body/camillo_limbs_rm_a, mob_body/camillo_limbs_rm, mob_body/camillo_limbs_rm_b, mob_body/camillo_limbs_rm], attack: mob_body/camillo_limbs_rm_atk}
+      - {model: mob_body/camillo_limbs_rm, at: [-0.0343, 0.9282, 0.1886], scale: 0.8065, walk: [mob_body/camillo_limbs_rm_a, mob_body/camillo_limbs_rm, mob_body/camillo_limbs_rm_b, mob_body/camillo_limbs_rm], attack: mob_body/camillo_limbs_rm_atk}
       - {model: mob_body/camillo_chain_rm, at: [-0.101, 1.115, 0.9169], scale: 1.2861, walk: [mob_body/camillo_chain_rm_a, mob_body/camillo_chain_rm, mob_body/camillo_chain_rm_b, mob_body/camillo_chain_rm], attack: mob_body/camillo_chain_rm_atk}
       #</camillo:parts>
 ransha:

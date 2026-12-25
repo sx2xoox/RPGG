@@ -70,8 +70,8 @@ class Man:
 
 
 def arm(s, P, d, up, lo, w=(3.4, 3.4), v=(3.0, 3.0), over=1.0, tag=""):
-    s.beam("au" + d + tag, P["S" + d], P["E" + d], *w, up, over=over)
-    s.beam("al" + d + tag, P["E" + d], P["H" + d] - nrm(P["H" + d] - P["E" + d]) * 1.2, *v, lo, over=over * .6)
+    s.beam("au" + d + tag, P["S" + d], P["E" + d], *w, up, over=over, soft="arm")
+    s.beam("al" + d + tag, P["E" + d], P["H" + d] - nrm(P["H" + d] - P["E" + d]) * 1.2, *v, lo, over=over * .6, soft="arm")
 
 
 def fist(s, P, d, skin, k=2.4, line=None):
@@ -133,7 +133,7 @@ def eyes(put, y, gap, w=1.5, h=.95, iris=INK, look_=.35, brow=None, bt=0, by=2.0
             put("eb" + d, (gap * x, y + by), (bw, .6), 1.1, brow, bt * x)
 
 
-def panel(s, n, t0, t1, b0, b1, th, paint, hold=True):
+def panel(s, n, t0, t1, b0, b1, th, paint, hold=True, soft=False):
     """A flat piece of cloth between a top edge and a bottom edge (its width is the mean of both)."""
     t0, t1, b0, b1 = (V3(*v) for v in (t0, t1, b0, b1))
     a, b = (t0 + t1) / 2, (b0 + b1) / 2
@@ -142,7 +142,24 @@ def panel(s, n, t0, t1, b0, b1, th, paint, hold=True):
     x = nrm(x - y * (x @ y))
     q = np.stack([x, y, np.cross(x, y)], 1)
     c = (a + b) / 2
-    s.box(n, c, ((np.linalg.norm(t1 - t0) + np.linalg.norm(b1 - b0)) / 4 + .25, np.linalg.norm(a - b) / 2, th), s.held(paint, q, c) if hold else paint, q)
+    s.box(n, c, ((np.linalg.norm(t1 - t0) + np.linalg.norm(b1 - b0)) / 4 + .25, np.linalg.norm(a - b) / 2, th), s.held(paint, q, c) if hold else paint, q, soft=soft)
+
+
+def swell(s, n, rows, paint, cols=7, skin="skin", turn=104, e=2.5, th=.7, back=5):
+    """A rounded front (belly, chest) of flat facets that meet at their edges: rows = (y, half width, depth ahead), top to bottom."""
+    def at(r, i):
+        y, w, f = rows[r]
+        a = math.radians(-turn + 2 * turn * i / cols)
+        sx, cz = math.sin(a), math.cos(a)
+        k = (abs(sx) ** e + abs(cz) ** e) ** (-1 / e)
+        return V3(w * sx * k, y, -(f if cz > 0 else rows[r][2] if back is None else back) * cz * k)
+    for r in range(len(rows) - 1):                                      # back: depth behind (None: a full ring)
+        for i in range(cols):
+            a, b, c, d = at(r, i + 1), at(r, i), at(r + 1, i + 1), at(r + 1, i)
+            x = nrm((a - b) + (c - d))
+            m = nrm(np.cross(x, nrm((a + b) - (c + d))))                 # out of the body
+            o = m * (th if m @ ((a + b + c + d) / 4 * V3(1, 0, 1)) < 0 else -th)
+            panel(s, f"{n}{r}{i}", a + o, b + o, c + o, d + o, th, paint, hold=False, soft=skin)
 
 
 def skirt(s, P, y0, y1, top, bot, paint, n=(3, 3), th=.7, gap=0, hem=None, hh=.9, sway=(0, 0), rows=2, flare=None, tag="sk"):
