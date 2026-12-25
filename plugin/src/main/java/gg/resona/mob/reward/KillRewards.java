@@ -78,6 +78,8 @@ public final class KillRewards implements Listener {
             Player p = Bukkit.getPlayer(id);
             if (p != null && p.isOnline() && sessions.active(p) != null) credited.add(p);
         }
+        boolean region = RegionBosses.of(m);
+        if (region) dens.killed(m);
         if (credited.isEmpty()) return;
         List<RewardPolicy.Share> shares = shares(killer, credited);
         Map<String, String> ctx = new HashMap<>();
@@ -88,8 +90,6 @@ public final class KillRewards implements Listener {
         boolean loot = !m.options.noLoot() && !m.options.minion() && !m.options.noRewards();
         LootSpec.Roll roll = loot ? def.loot().forRank(m.rank) : null;
         var rng = ThreadLocalRandom.current();
-        boolean region = RegionBosses.of(m);
-        if (region) dens.killed(m);
         for (RewardPolicy.Share share : shares) {
             Player p = share.player();
             PlayerSession s = sessions.active(p);

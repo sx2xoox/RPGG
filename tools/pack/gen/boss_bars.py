@@ -45,6 +45,19 @@ BARS = {
     "rift_choir_conductor": ("120926", "3d2b90", "9352d8", "f6deff", "c2b4de"),
     "rift_tongueless_bell": ("2f1b06", "ad7a18", "f4cc54", "fffde6", "ecd598"),
     "rift_veil_fold": ("0c1332", "32508f", "a4b6d2", "f4faff", "bccbe0"),
+    "plowbadger": ("22150b", "6d4524", "a8894e", "f0dfae", "c9b48e"),
+    "nailback": ("20150f", "7c3f22", "98a0a6", "f0f2ee", "b8b4ae"),
+    "emptyshadow": ("3a1d0c", "c06a2c", "f2c48a", "fffaf0", "ecd9bc"),
+    "soundowl": ("1c2430", "6e7f92", "d2b45c", "fffbea", "d0d2cc"),
+    "coldember": ("120e10", "3c3438", "c8481c", "ffc070", "a69c98"),
+    "spareleg": ("141222", "4c4a62", "8458b8", "dcc2f6", "b0aebe"),
+    "undercloud": ("0c2420", "2c6a5e", "8fb8a4", "eefcf0", "b6ccc0"),
+    "gudrun": ("121a2e", "31486e", "a9b4be", "ffffff", "ccd2d8"),
+    "rinomaren": ("16260f", "4c7430", "b8a858", "f6f0bc", "c8c496"),
+    "isolde": ("1c1030", "58398a", "6fa6d8", "f0f8ff", "c4bcd6"),
+    "ottma": ("2a180b", "7a4a22", "d8a63a", "fff0b4", "d6bc8a"),
+    "camillo": ("0c1722", "24506c", "8a99a4", "f2f6f6", "aebac2"),
+    "ransha": ("2c1006", "c2521a", "f09a3c", "fff4e0", "e8cda8"),
 }
 STOPS = (.0, .36, .68, 1.0)
 
