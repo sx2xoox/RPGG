@@ -5,6 +5,7 @@ import gg.resona.hud.MarkerKind;
 import gg.resona.hud.Toast;
 import gg.resona.hud.layout.Sig;
 import gg.resona.hud.layout.ToastStack;
+import gg.resona.hud.layout.Drain;
 import gg.resona.hud.layout.Trail;
 import gg.resona.hud.render.BossView;
 import gg.resona.hud.render.BottomState;
@@ -75,7 +76,7 @@ final class PlayerHud {
     final ToastStack<Toast> toasts;
     final Map<String, Tally> tallies = new HashMap<>();
     final LinkedHashMap<UUID, BossView> bosses = new LinkedHashMap<>();
-    final Map<UUID, Trail> bossTrails = new HashMap<>();
+    final Map<UUID, Drain> bossDrains = new HashMap<>();
     final Set<String> suppressed = new HashSet<>();
     /** Reasons the HUD is blanked (HUD dialogue): bars kept with empty titles, no action bar, toast clocks stopped. */
     final Set<String> blanked = new HashSet<>();

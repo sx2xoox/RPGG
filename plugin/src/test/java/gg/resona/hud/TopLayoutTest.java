@@ -3,6 +3,7 @@ package gg.resona.hud;
 import gg.resona.hud.art.HudArt;
 import gg.resona.hud.layout.CompassRibbon;
 import gg.resona.hud.layout.DayPhase;
+import gg.resona.hud.layout.Drain;
 import gg.resona.hud.layout.HudLine;
 import gg.resona.hud.render.BossView;
 import gg.resona.hud.render.CompassFrame;
@@ -147,7 +148,7 @@ class TopLayoutTest {
         TopRenderer r = renderer();
         BossView b = new BossView(UUID.randomUUID(), null, Component.text("메아리 군주"), 30, 0.62, 0, 1,
                 new double[]{0.7, 0.35}, false, false, 0);
-        PackGlyphs.Walk w = walk(r.boss(b, Component.text("메아리 군주  Lv.30"), 0.7, HudSettings.Scale.NORMAL, 3));
+        PackGlyphs.Walk w = walk(r.boss(b, Component.text("메아리 군주  Lv.30"), Drain.still(0.7), HudSettings.Scale.NORMAL, 3));
         assertEquals(0, w.pen());
         assertTrue(w.has("hud.plate_hostile.left"));
         PackGlyphs.Placed frame = w.first("hud.boss.frame");
@@ -183,7 +184,7 @@ class TopLayoutTest {
                     BossView b = new BossView(UUID.randomUUID(), id, Component.text("x"), 100, 0.62, 0, 1,
                             new double[]{0.7, 0.35}, false, false, 0);
                     String label = y.getString(id + ".name") + "  Lv.100";
-                    PackGlyphs.Walk w = walk(r.boss(b, Component.text(label), 0.7, HudSettings.Scale.NORMAL, 3));
+                    PackGlyphs.Walk w = walk(r.boss(b, Component.text(label), Drain.still(0.7), HudSettings.Scale.NORMAL, 3));
                     assertEquals(0, w.pen(), id);
                     String p = "hud.bossbar." + id + ".";
                     assertTrue(w.has(p + "frame_l"), id + " has no bar of its own");
@@ -191,7 +192,9 @@ class TopLayoutTest {
                     assertEquals(-100, w.first(p + "f3l").x(), id);
                     assertEquals(0, w.first(p + "f3r").x(), id);
                     // the uncovered fluid is exactly the health left: the rest is covered up to the right end
-                    assertEquals(24, w.prefixed("hud.bossbar.empty_").stream().mapToInt(PackGlyphs.Placed::x).min().orElseThrow(), id);
+                    assertEquals(24, w.prefixed("hud.bossbar.veil").stream().mapToInt(PackGlyphs.Placed::x).min().orElseThrow(), id);
+                    assertEquals(40, w.prefixed("hud.bossbar.empty_").stream().mapToInt(PackGlyphs.Placed::x).min().orElseThrow(), id);
+                    assertEquals(39, w.prefixed("hud.bossbar.veil").stream().mapToInt(PackGlyphs.Placed::right).max().orElseThrow(), id);
                     assertEquals(99, w.first("hud.bossbar.end_3").right(), id);
                     assertEquals(200, r.bossInterior(b));
                     // name and level never run into the percent
@@ -205,15 +208,49 @@ class TopLayoutTest {
         assertTrue(bosses.size() >= 21, "bosses " + bosses);
     }
 
+    /** Every level of health and loss covers the bar without a gap. */
+    @Test
+    void drainedPartIsCoveredToTheEnd() {
+        TopRenderer r = renderer();
+        for (int hp = 1; hp <= 200; hp++) {
+            for (int from : new int[]{hp, Math.min(200, hp + 1), Math.min(200, hp + 23), 200}) {
+                BossView b = new BossView(UUID.randomUUID(), "velkar", Component.text("x"), 1, hp / 200.0, 0, 0, null, false, false, 0);
+                PackGlyphs.Walk w = walk(r.boss(b, Component.text("x"), Drain.still(from / 200.0), HudSettings.Scale.NORMAL, hp));
+                boolean[] covered = new boolean[200];
+                for (String p : new String[]{"hud.bossbar.veil", "hud.bossbar.empty_", "hud.bossbar.end_"}) {
+                    for (PackGlyphs.Placed g : w.prefixed(p)) for (int x = g.x(); x <= g.right(); x++) covered[x + 100] = true;
+                }
+                for (int x = 0; x < 200; x++) assertEquals(x >= hp, covered[x], "hp " + hp + " from " + from + " px " + x);
+            }
+        }
+    }
+
+    @Test
+    void drainEbbsSwingsAndRests() {
+        Drain d = new Drain().update(1, 0);
+        d.update(.8, 100);
+        assertEquals(1, d.heat());
+        assertEquals(0, d.sprayFrame());
+        double before = d.value();
+        assertTrue(before > .9);
+        d.update(.8, 400);
+        assertTrue(d.value() < before && d.value() > .8 && d.heat() < 1);
+        assertEquals(3, d.sprayFrame());
+        d.update(.8, 5000);
+        assertEquals(.8, d.value(), 1e-9);
+        assertEquals(0, d.heat());
+        assertEquals(.9, d.update(.9, 5100).value(), 1e-9);
+    }
+
     @Test
     void enragedAndInvulnerableStyles() {
         TopRenderer r = renderer();
         BossView enraged = new BossView(UUID.randomUUID(), null, Component.text("x"), 1, 0.3, 0, 0, null, true, false, 0);
-        PackGlyphs.Walk w = walk(r.boss(enraged, Component.text("x"), 0.3, HudSettings.Scale.NORMAL, 3));
+        PackGlyphs.Walk w = walk(r.boss(enraged, Component.text("x"), Drain.still(0.3), HudSettings.Scale.NORMAL, 3));
         assertTrue(w.has("hud.boss.frame_enrage"));
         assertFalse(w.prefixed("hud.boss.enrage_").isEmpty());
         BossView inv = new BossView(UUID.randomUUID(), null, Component.text("x"), 1, 0.5, 0, 0, null, false, true, 0);
-        PackGlyphs.Walk w2 = walk(r.boss(inv, Component.text("x"), 0.5, HudSettings.Scale.NORMAL, 3));
+        PackGlyphs.Walk w2 = walk(r.boss(inv, Component.text("x"), Drain.still(0.5), HudSettings.Scale.NORMAL, 3));
         assertFalse(w2.prefixed("hud.boss.shield_").isEmpty());
     }
 

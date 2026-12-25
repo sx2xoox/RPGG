@@ -81,12 +81,15 @@ public final class HudArt {
      */
     public record BossSkin(Glyphs.Glyph[] left, Glyphs.Glyph[] right, Glyphs.Glyph frameLeft, Glyphs.Glyph frameRight,
                            Glyphs.Glyph[] name) {
-        public static final int INTERIOR = 200, HALF = INTERIOR / 2, FLOW = 40, CAP = 3, SURFACE = 6;
+        public static final int INTERIOR = 200, HALF = INTERIOR / 2, FLOW = 40, CAP = 3;
     }
 
     /** The parts every {@link BossSkin} shares. */
-    public record SkinParts(FillSet empty, Glyphs.Glyph[] ends, FillSet trail, FillSet shield, Glyphs.Glyph surface,
+    public record SkinParts(FillSet empty, Glyphs.Glyph[] ends, FillSet[] veil, Glyphs.Glyph[][] edge, Glyphs.Glyph[][] rim,
+                            Glyphs.Glyph[] spray, FillSet shield,
                             Glyphs.Glyph tick, Glyphs.Glyph tickSpent, Glyphs.Glyph rageLeft, Glyphs.Glyph rageRight, Lettering numbers) {
+        /** Steps of the lost part from flare to trough; swings of the surface (calm, moved, struck) and their pictures. */
+        public static final int VEILS = 14, SWINGS = 3, WAVES = 10, EDGE_L = 8, EDGE_R = 4, SPRAY = 7, SPRAY_W = 30;
     }
 
     /**
@@ -331,11 +334,22 @@ public final class HudArt {
         for (int i = 0; i < ends.length; i++) ends[i] = opt(p + "end_" + (i + 1));
         Glyphs.Glyph[] digits = new Glyphs.Glyph[10];
         for (int i = 0; i < 10; i++) digits[i] = opt(p + "num." + i);
-        SkinParts s = new SkinParts(fill(p + "empty_", RUNS_128, null, false), ends, fill(p + "trail_", RUNS_128, null, false),
-                fill(p + "shield_", RUNS_128, null, false), opt(p + "surface"), opt(p + "tick"), opt(p + "tick_spent"),
+        FillSet[] veil = new FillSet[SkinParts.VEILS];
+        for (int i = 0; i < veil.length; i++) veil[i] = fill(p + "veil" + i + "_", RUNS_128, null, false);
+        Glyphs.Glyph[][] edge = new Glyphs.Glyph[SkinParts.SWINGS][SkinParts.WAVES], rim = new Glyphs.Glyph[SkinParts.SWINGS][SkinParts.WAVES];
+        for (int i = 0; i < SkinParts.SWINGS; i++) {
+            for (int k = 0; k < SkinParts.WAVES; k++) {
+                edge[i][k] = opt(p + "edge" + i + "_" + k);
+                rim[i][k] = opt(p + "rim" + i + "_" + k);
+            }
+        }
+        Glyphs.Glyph[] spray = new Glyphs.Glyph[SkinParts.SPRAY];
+        for (int k = 0; k < spray.length; k++) spray[k] = opt(p + "spray_" + k);
+        SkinParts s = new SkinParts(fill(p + "empty_", RUNS_128, null, false), ends, veil, edge, rim, spray,
+                fill(p + "shield_", RUNS_128, null, false), opt(p + "tick"), opt(p + "tick_spent"),
                 opt(p + "rage_l"), opt(p + "rage_r"),
                 new Lettering(digits, opt(p + "num.lv"), opt(p + "num.percent")));
-        boolean whole = s.empty != null && s.trail != null && s.shield != null && ends[0] != null && ends[1] != null && ends[2] != null;
+        boolean whole = s.empty != null && !java.util.Arrays.asList(veil).contains(null) && s.shield != null && ends[0] != null && ends[1] != null && ends[2] != null;
         return whole ? s : null;
     }
 

@@ -9,6 +9,7 @@ import gg.resona.hud.MarkerKind;
 import gg.resona.hud.Toast;
 import gg.resona.hud.art.HudArt;
 import gg.resona.hud.layout.CompassRibbon;
+import gg.resona.hud.layout.Drain;
 import gg.resona.hud.layout.FillSet;
 import gg.resona.hud.layout.HudLine;
 import gg.resona.hud.layout.HudText;
@@ -151,10 +152,10 @@ public final class TopRenderer {
      *
      * @param flow picture of the flowing fluid, counted up by the caller
      */
-    public Component boss(BossView b, Component label, double trailFraction, HudSettings.Scale scale, int flow) {
+    public Component boss(BossView b, Component label, Drain drain, HudSettings.Scale scale, int flow) {
         line.reset();
         HudArt.BossSkin skin = art.bossSkin(b.mob());
-        if (skin != null) return skinned(b, skin, trailFraction, flow);
+        if (skin != null) return skinned(b, skin, drain, flow);
         plate(label, true);
         int framePx = HudLine.pixelWidth(art.bossFrame);
         int bx = -Math.floorDiv(framePx, 2);
@@ -164,7 +165,7 @@ public final class TopRenderer {
         FillSet trail = art.bossTrail, shield = art.bossShield;
         Glyphs.Glyph pip = art.pip, pipSpent = art.pipSpent != null ? art.pipSpent : art.pip;
         int w = BottomRenderer.fillPx(b.fraction(), interior);
-        int wt = BottomRenderer.fillPx(trailFraction, interior);
+        int wt = BottomRenderer.fillPx(drain.value(), interior);
         if (trail != null && wt > w) trail.draw(line, x0, wt, false);
         fill.draw(line, x0, w, false);
         if (shield != null) {
@@ -183,7 +184,7 @@ public final class TopRenderer {
         return line.build();
     }
 
-    private Component skinned(BossView b, HudArt.BossSkin skin, double trailFraction, int flow) {
+    private Component skinned(BossView b, HudArt.BossSkin skin, Drain drain, int flow) {
         HudArt.SkinParts art = this.art.skin;
         final int full = HudArt.BossSkin.INTERIOR, x0 = -full / 2;
         line.glyph(x0 - 1, b.enraged() ? art.rageLeft() : skin.frameLeft());
@@ -194,10 +195,18 @@ public final class TopRenderer {
         int w = BottomRenderer.fillPx(b.fraction(), full), empty = full - w;
         if (empty > 0) {
             int cap = Math.min(empty, HudArt.BossSkin.CAP);
-            art.empty().draw(line, x0 + w, empty - cap, false);
+            int lost = Math.max(0, Math.min(BottomRenderer.fillPx(drain.value(), full), full - cap) - w);
+            veil(art, x0 + w, lost, drain.heat());
+            art.empty().draw(line, x0 + w + lost, empty - cap - lost, false);
             line.glyph(x0 + full - cap, art.ends()[cap - 1]);
-            int lost = Math.min(BottomRenderer.fillPx(trailFraction, full), full - 2) - w;
-            if (lost > 0) art.trail().draw(line, x0 + w, lost, false);
+            if (w >= HudArt.SkinParts.EDGE_L && empty >= HudArt.SkinParts.EDGE_R + HudArt.BossSkin.CAP) {
+                int swing = drain.heat() > .6 ? 2 : drain.heat() > .15 ? 1 : 0;
+                int wave = Math.floorMod(swing > 0 ? flow : flow / 2, HudArt.SkinParts.WAVES);
+                line.glyph(x0 + w - HudArt.SkinParts.EDGE_L, (lost > 0 ? art.rim() : art.edge())[swing][wave]);
+            }
+            if (drain.sprayFrame() < HudArt.SkinParts.SPRAY && empty > HudArt.SkinParts.SPRAY_W + 2) {
+                line.glyph(x0 + w, art.spray()[drain.sprayFrame()]);
+            }
         }
         if (b.invulnerable()) {
             art.shield().draw(line, x0, w, false);
@@ -205,10 +214,20 @@ public final class TopRenderer {
             int ws = BottomRenderer.shieldPx(w, b.shieldFraction(), full);
             art.shield().draw(line, x0 + BottomRenderer.shieldStart(w, ws, full), ws, false);
         }
-        if (empty > 0 && w >= HudArt.BossSkin.SURFACE) line.glyph(x0 + w - HudArt.BossSkin.SURFACE, art.surface());
         marks(b, x0, full, art.tick(), art.tickSpent());
         letters(b, skin, art.numbers(), x0 + full);
         return line.build();
+    }
+
+    /** The part a hit took: it flares next to the surface and has lost its light at the far end; the flare dies with the heat. */
+    private void veil(HudArt.SkinParts art, int x, int lost, double heat) {
+        int last = HudArt.SkinParts.VEILS - 1, n = Math.min(HudArt.SkinParts.VEILS, Math.max(1, lost / 2));
+        double base = (1 - heat) * 7;
+        for (int i = 0; lost > 0 && i < n; i++) {
+            int a = lost * i / n, b = lost * (i + 1) / n;
+            int level = (int) Math.round(base + (double) i / n * (last - base * .5));
+            art.veil()[Math.min(last, level)].draw(line, x + a, b - a, false);
+        }
     }
 
     /** Name and level centred over the bar, the percent at its right end ({@code right}). */

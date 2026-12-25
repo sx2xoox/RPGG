@@ -135,12 +135,65 @@ def flat(w, colour, alpha) -> np.ndarray:
     return out.round().astype(np.uint8)
 
 
-def surface() -> np.ndarray:
-    """The bright end of the fluid, right aligned."""
-    out = np.zeros((FILL_H * K, 6 * K, 4))
-    out[..., :3] = 255
-    out[..., 3] = [0, 0, 0, 0, 28, 38, 52, 70, 95, 130, 190, 245]
-    return out.astype(np.uint8)
+# ---- the surface of the fluid: it laps, and swings high after a hit
+WAVES, EDGE_L, EDGE_R = 10, 8, 4                    # frames of one swing; px left and right of the level
+SWING = (.45, 1.0, 1.7)                             # height of the wave, px: calm, moved, struck
+# what a hit took away: it flares, then loses its light until only the trough is left (light > 0, dark < 0)
+VEILS = (.62, .46, .31, .16, -.12, -.21, -.3, -.39, -.48, -.57, -.66, -.75, -.84, -.93)
+SPRAY, SPRAY_W = 7, 30
+
+
+def level_line(amp, k) -> np.ndarray:
+    """x of the surface for every texel row, texels from the left of the edge picture."""
+    y = (np.arange(FILL_H * K) + .5) / (FILL_H * K)
+    t = 2 * math.pi * k / WAVES
+    v = np.sin(2.6 * y + t) * .75 + np.sin(5.3 * y - t + .9) * .4
+    return (EDGE_L + amp * v) * K
+
+
+def edge(amp, k, trail) -> np.ndarray:
+    """The trough up to the curved surface (not over a trail), the bright film on it, the glow behind it."""
+    h, w = FILL_H * K, (EDGE_L + EDGE_R) * K
+    d = np.arange(w)[None, :] + .5 - level_line(amp, k)[:, None]       # > 0: past the surface
+    y = (np.arange(h) + .5) / h
+    past = np.clip(d + .5, 0, 1)
+    film = np.exp(-(np.clip(-d - .4, 0, None) / 1.1) ** 2) * (d < .5) * (1 - .25 * y[:, None])
+    glow = .5 * np.exp(-np.clip(-d, 0, None) / 5.5) * (d < .5)
+    light = np.maximum(film, glow)
+    out = np.zeros((h, w, 4))
+    floor = (np.array([13, 12, 17]) + np.outer(y ** 2, [17, 16, 22]))[:, None, :]
+    dark = past * (0 if trail else 1)
+    a = np.maximum(light, dark)
+    out[..., :3] = np.where((light >= dark)[..., None], np.array([255, 252, 244]), floor)
+    out[..., 3] = np.where(a < .1, 0, a * 255)
+    return out.round().astype(np.uint8)
+
+
+def veil(w, v) -> np.ndarray:
+    y = (np.arange(FILL_H * K) + .5) / (FILL_H * K)
+    out = np.zeros((FILL_H * K, w * K, 4))
+    out[..., :3] = (255, 246, 226) if v > 0 else (np.array([13, 12, 17]) + np.outer(y ** 2, [17, 16, 22]))[:, None, :]
+    out[..., 3] = abs(v) * 255
+    return out.round().astype(np.uint8)
+
+
+def spray(k) -> np.ndarray:
+    """Fine drops thrown ahead of the surface, slowing down and going out."""
+    rng = np.random.default_rng(7)
+    h, w = FILL_H * K, SPRAY_W * K
+    out = np.zeros((h, w, 4), np.uint8)
+    t = (k + 1) / SPRAY
+    for _ in range(11):
+        reach, y0, vy, size, life = rng.uniform(.25, 1), rng.uniform(.15, .85), rng.uniform(-.35, .35), rng.random(), rng.uniform(.6, 1.1)
+        x = int((1 - (1 - t) ** 2.2) * reach * (w - 3))
+        y = int(np.clip(y0 + vy * t, .08, .9) * h)
+        a = np.clip(1.15 - t / life, 0, 1)
+        if a < .12:
+            continue
+        s = 2 if size > .6 and t < .6 else 1
+        out[y:y + s, x:x + s] = (255, 248, 230, round(255 * a))
+    out[0, w - 1] = 0
+    return out
 
 
 def tick(lit) -> np.ndarray:
@@ -224,11 +277,17 @@ def build() -> dict:
     pair("rage_", frame("ff4a3c"), FRAME_ASCENT)
     for n in RUNS:
         put(f"empty_{n}", trough(n), FILL_ASCENT)
-        put(f"trail_{n}", flat(n, "f3e6cf", 205), FILL_ASCENT)
+        for i, v in enumerate(VEILS):
+            put(f"veil{i}_{n}", veil(n, v), FILL_ASCENT)
         put(f"shield_{n}", flat(n, "bff2ff", 120), FILL_ASCENT)
     for n in range(1, CAP + 1):
         put(f"end_{n}", trough(n, True), FILL_ASCENT)
-    put("surface", surface(), FILL_ASCENT)
+    for i, amp in enumerate(SWING):
+        for k in range(WAVES):
+            put(f"edge{i}_{k}", edge(amp, k, False), FILL_ASCENT)
+            put(f"rim{i}_{k}", edge(amp, k, True), FILL_ASCENT)
+    for k in range(SPRAY):
+        put(f"spray_{k}", spray(k), FILL_ASCENT)
     def letters(name, im):
         out["hud.bossbar." + name] = (im, LETTER_ASCENT, LETTER_H)
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Every boss health bar: resourcepack/build/previews/boss_bars.png and boss_bars.gif. [ids...] [--k=2] [--rage]"""
+import math
 import sys
 from pathlib import Path
 
@@ -24,15 +25,52 @@ def names():
     return out
 
 
-def bar(boss, k, frac, who, font, rage):
+class Drain:
+    """gg.resona.hud.layout.Drain"""
+    def __init__(self, v):
+        self.last = self.value = v
+        self.heat, self.age = 0., 99
+
+    def step(self, cur, dt=.1):
+        self.age += 1
+        if cur < self.last - 1e-9:
+            self.heat = 1.
+            if self.age >= 5:
+                self.age = 0
+        else:
+            self.heat = max(0, self.heat - dt / .9)
+        self.last = cur
+        self.value = max(cur, cur + (self.value - cur) * math.exp(-dt / .5) - .02 * dt)
+        return self
+
+
+def drained(put, w, y, k, dr):
+    e = B.W - w
+    if not e:
+        return
+    lost = min(round(B.W * dr.value), B.W - 2) - w
+    calm = 2 if dr.heat > .6 else 1 if dr.heat > .15 else 0
+    wave = (k if calm else k // 2) % B.WAVES
+    put(B.trough(e, True), 1 + w, y) if lost <= 0 else put(B.trough(e - lost, True), 1 + w + lost, y)
+    if lost > 0:
+        base = (1 - dr.heat) * 7
+        n = min(14, max(1, lost // 2))
+        for i in range(n):
+            a, b = lost * i // n, lost * (i + 1) // n
+            lv = min(len(B.VEILS) - 1, round(base + i / n * (len(B.VEILS) - 1 - base * .5)))
+            put(B.veil(b - a, B.VEILS[lv]), 1 + w + a, y)
+    if B.EDGE_L <= w <= B.W - B.EDGE_R - B.CAP:
+        put(B.edge(B.SWING[calm], wave, lost > 0), 1 + w - B.EDGE_L, y)
+    if dr.age < B.SPRAY and w + B.SPRAY_W < B.W - 2:
+        put(B.spray(dr.age), 1 + w, y)
+
+
+def bar(boss, k, frac, who, font, rage, dr=None):
     im = Image.new("RGBA", ((B.W + 2) * K, 27 * K))
     put = lambda a, x, y: im.alpha_composite(Image.fromarray(a, "RGBA"), (round(x * K), round(y * K)))  # noqa: E731
     w, y = round(B.W * frac), 18
     put(B.fluid(boss, k), 1, y)
-    if w < B.W:
-        put(B.trough(B.W - w, True), 1 + w, y)
-        put(B.flat(min(12, B.W - 2 - w), "f3e6cf", 205), 1 + w, y)
-        put(B.surface(), 1 + w - 6, y)
+    drained(put, w, y, k, dr or Drain(frac))
     put(B.frame("ff4a3c" if rage else B.BARS[boss][4]), 0, y - 1)
     for at in who[boss][2]:
         put(B.tick(at < frac), 1 + round(B.W * at), y)
@@ -69,17 +107,24 @@ def main():
     cols = 1 if len(ids) < 4 else 3
     cw, ch = (B.W + 16) * B.FINE, 34 * B.FINE
 
-    def sheet(f):
+    def sheet(f, frac=.30 if rage else .74, dr=None):
         sh = Image.new("RGBA", (cols * cw, -(-len(ids) // cols) * ch), (96, 122, 112, 255))
         for i, b in enumerate(ids):
-            sh.alpha_composite(bar(b, f, .30 if rage else .74, who, font, rage), (i % cols * cw + 28, i // cols * ch + 12))
+            sh.alpha_composite(bar(b, f, frac, who, font, rage, dr), (i % cols * cw + 28, i // cols * ch + 12))
         return sh.convert("RGB")
     out = ROOT / "resourcepack/build/previews/boss_bars.png"
     s = sheet(0)
     s.resize((s.width * k // 4, s.height * k // 4), Image.NEAREST).save(out)
     print(out)
     if "--gif" in sys.argv:
-        fs = [sheet(f) for f in range(B.FRAMES)]
+        fs, hp, dr = [], .92, Drain(.92)
+        for f in range(2 * B.FRAMES):                       # small hits, one great one, a rest
+            hp -= .035 if f in (6, 11, 16, 21, 26) else .2 if f == 36 else .06 if f in (56, 60) else 0
+            fs.append(sheet(f % B.FRAMES, hp, dr.step(hp)))
+        strip = Image.new("RGB", (cw, 12 * ch))
+        for i, f in enumerate((5, 6, 7, 16, 35, 36, 37, 38, 40, 42, 45, 50)):
+            strip.paste(fs[f].crop((0, 0, cw, ch)), (0, i * ch))
+        strip.save(out.with_name("boss_bars_hits.png"))
         fs[0].save(out.with_suffix(".gif"), save_all=True, append_images=fs[1:], duration=100, loop=0)
         print(out.with_suffix(".gif"))
 

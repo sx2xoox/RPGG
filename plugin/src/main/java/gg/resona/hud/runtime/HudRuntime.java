@@ -21,7 +21,7 @@ import gg.resona.hud.layout.HudLine;
 import gg.resona.hud.layout.NumberText;
 import gg.resona.hud.layout.Sig;
 import gg.resona.hud.layout.ToastStack;
-import gg.resona.hud.layout.Trail;
+import gg.resona.hud.layout.Drain;
 import gg.resona.hud.render.BossView;
 import gg.resona.hud.render.BottomRenderer;
 import gg.resona.hud.render.BottomState;
@@ -474,7 +474,7 @@ public final class HudRuntime {
         PlayerHud h = players.get(viewer);
         if (h == null) return;
         h.bosses.remove(boss);
-        h.bossTrails.remove(boss);
+        h.bossDrains.remove(boss);
     }
 
     // ------------------------------------------------------------------ frame
@@ -893,10 +893,9 @@ public final class HudRuntime {
         long c1;
         if (boss != null) {
             int interior = topR.bossInterior(boss);
-            Trail trail = h.bossTrails.computeIfAbsent(boss.id(), k -> new Trail(cfg.trailHoldMs, cfg.trailDecayMs));
-            double tf = trail.update(boss.fraction(), now);
+            Drain drain = h.bossDrains.computeIfAbsent(boss.id(), k -> new Drain()).update(boss.fraction(), now);
             sig.reset().add(1).add(boss.id().getMostSignificantBits()).add(boss.id().getLeastSignificantBits())
-                    .add(BottomRenderer.fillPx(boss.fraction(), interior)).add(BottomRenderer.fillPx(tf, interior))
+                    .add(BottomRenderer.fillPx(boss.fraction(), interior)).add(BottomRenderer.fillPx(drain.value(), interior))
                     .add(BottomRenderer.fillPx(boss.shieldFraction(), interior)).add(boss.phase()).add(boss.enraged())
                     .add(boss.invulnerable()).add(boss.percent()).add(boss.level()).addHash(boss.name())
                     .add(boss.phaseMarks().length).add(scale.ordinal());
@@ -906,7 +905,7 @@ public final class HudRuntime {
             if (c1 != h.barSig[1]) {
                 h.barSig[1] = c1;
                 Component label = Messages.get("hud.plate.boss", Text.ph("name", boss.name()), Text.ph("level", boss.level()));
-                title(h, 1, topR.boss(boss, label, tf, scale, flow));
+                title(h, 1, topR.boss(boss, label, drain, scale, flow));
             }
         } else {
             boolean plate = z != null && in.zones != null && (!st.compact || now - h.zoneChangedAt < cfg.compactPlateMs);
