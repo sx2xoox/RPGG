@@ -85,6 +85,7 @@ public final class MobCommands {
                         .executes(ctx -> killAll(ctx, 0))
                         .then(Commands.argument("radius", DoubleArgumentType.doubleArg(1, 1024))
                                 .executes(ctx -> killAll(ctx, DoubleArgumentType.getDouble(ctx, "radius")))))
+                .then(Commands.literal("slay").executes(this::slay))
                 .then(Commands.literal("info").executes(this::info))
                 .then(Commands.literal("boss")
                         .then(Commands.literal("start")
@@ -189,6 +190,30 @@ public final class MobCommands {
                     Text.ph("type", a.type().name().toLowerCase(Locale.ROOT)),
                     Text.ph("ready", Formats.decimal(m.cooldowns.remaining(i, now) / 20.0)));
         }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    /** Kills the nearest beast the executor is fighting as their own blow would: loot, experience and all that follows. */
+    private int slay(CommandContext<CommandSourceStack> ctx) {
+        if (!(ctx.getSource().getExecutor() instanceof Player p)) {
+            Messages.send(ctx.getSource().getSender(), "mob.cmd.players_only");
+            return 0;
+        }
+        ActiveMob near = null;
+        double best = 32 * 32;
+        for (ActiveMob m : rt.registry.all()) {
+            if (m.removed || m.entity.getWorld() != p.getWorld()) continue;
+            double d = m.entity.getLocation().distanceSquared(p.getLocation()) - (m.boss != null ? 1e6 : 0);   // a boss before its brood
+            if (d + (m.boss != null ? 1e6 : 0) > 32 * 32 || near != null && d >= best) continue;
+            best = d;
+            near = m;
+        }
+        if (near == null) {
+            Messages.send(p, "mob.cmd.no_target");
+            return 0;
+        }
+        rt.combat.tracker().record(near.uuid, p.getUniqueId(), near.maxHealth(), System.currentTimeMillis());
+        rt.combat.kill(rt.combat.resolve(near.entity), rt.combat.player(p));
         return Command.SINGLE_SUCCESS;
     }
 
