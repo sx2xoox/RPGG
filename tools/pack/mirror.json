@@ -1,5 +1,10 @@
 [
  {
+  "sha1": "60c686c704b1e83bc3dabc9d32e15986f9833166",
+  "size": 86323423,
+  "count": 10
+ },
+ {
   "sha1": "5f70d61d3f8bbdc70191350e899b1cff147143cc",
   "size": 86600720,
   "count": 10
@@ -12,11 +17,6 @@
  {
   "sha1": "bd579518fcd6af48dda6c1cea8b1070bd86ac75b",
   "size": 70025446,
-  "count": 8
- },
- {
-  "sha1": "532eb34e23dafe778fed55c5a40b685031ab488e",
-  "size": 69962417,
   "count": 8
  }
 ]
