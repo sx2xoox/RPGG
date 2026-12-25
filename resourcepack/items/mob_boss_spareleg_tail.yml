@@ -1,0 +1,22 @@
+# spareleg_tail (tools/pack/art/mob_tail.py). Generated.
+items:
+  mob_body/spareleg_tail_body_rm:
+    type: model
+    model: mob_body/spareleg_tail_body_rm
+    textures: {"0": {png: item/mob_body/spareleg_tail_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/spareleg_tail_body_rm_a:
+    type: model
+    model: mob_body/spareleg_tail_body_rm_a
+    textures: {"0": {png: item/mob_body/spareleg_tail_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/spareleg_tail_body_rm_b:
+    type: model
+    model: mob_body/spareleg_tail_body_rm_b
+    textures: {"0": {png: item/mob_body/spareleg_tail_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/spareleg_tail_body_rm_atk:
+    type: model
+    model: mob_body/spareleg_tail_body_rm_atk
+    textures: {"0": {png: item/mob_body/spareleg_tail_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

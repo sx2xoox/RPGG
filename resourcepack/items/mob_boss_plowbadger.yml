@@ -1,0 +1,282 @@
+# plowbadger (tools/pack/art/mob_plowbadger.py). Generated.
+items:
+  mob_body/plowbadger_trunk_rm:
+    type: model
+    model: mob_body/plowbadger_trunk_rm
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_a:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_a
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_b:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_b
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_atk:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_atk
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_cast:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_cast
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_atk_wind:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_atk_in:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_p2:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_p2
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_p2_a:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_p2_a
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_p2_b:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_p2_b
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_p2_atk:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_p2_atk
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_p2_cast:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_p2_cast
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_p2_atk_wind:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_trunk_rm_p2_atk_in:
+    type: model
+    model: mob_body/plowbadger_trunk_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_trunk_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm:
+    type: model
+    model: mob_body/plowbadger_head_rm
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_a:
+    type: model
+    model: mob_body/plowbadger_head_rm_a
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_b:
+    type: model
+    model: mob_body/plowbadger_head_rm_b
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_atk:
+    type: model
+    model: mob_body/plowbadger_head_rm_atk
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_cast:
+    type: model
+    model: mob_body/plowbadger_head_rm_cast
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_atk_wind:
+    type: model
+    model: mob_body/plowbadger_head_rm_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_atk_in:
+    type: model
+    model: mob_body/plowbadger_head_rm_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_p2:
+    type: model
+    model: mob_body/plowbadger_head_rm_p2
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_p2_a:
+    type: model
+    model: mob_body/plowbadger_head_rm_p2_a
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_p2_b:
+    type: model
+    model: mob_body/plowbadger_head_rm_p2_b
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_p2_atk:
+    type: model
+    model: mob_body/plowbadger_head_rm_p2_atk
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_p2_cast:
+    type: model
+    model: mob_body/plowbadger_head_rm_p2_cast
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_p2_atk_wind:
+    type: model
+    model: mob_body/plowbadger_head_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_head_rm_p2_atk_in:
+    type: model
+    model: mob_body/plowbadger_head_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm:
+    type: model
+    model: mob_body/plowbadger_fore_rm
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_a:
+    type: model
+    model: mob_body/plowbadger_fore_rm_a
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_b:
+    type: model
+    model: mob_body/plowbadger_fore_rm_b
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_atk:
+    type: model
+    model: mob_body/plowbadger_fore_rm_atk
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_cast:
+    type: model
+    model: mob_body/plowbadger_fore_rm_cast
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_atk_wind:
+    type: model
+    model: mob_body/plowbadger_fore_rm_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_atk_in:
+    type: model
+    model: mob_body/plowbadger_fore_rm_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_p2:
+    type: model
+    model: mob_body/plowbadger_fore_rm_p2
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_p2_a:
+    type: model
+    model: mob_body/plowbadger_fore_rm_p2_a
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_p2_b:
+    type: model
+    model: mob_body/plowbadger_fore_rm_p2_b
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_p2_atk:
+    type: model
+    model: mob_body/plowbadger_fore_rm_p2_atk
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_p2_cast:
+    type: model
+    model: mob_body/plowbadger_fore_rm_p2_cast
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_p2_atk_wind:
+    type: model
+    model: mob_body/plowbadger_fore_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_fore_rm_p2_atk_in:
+    type: model
+    model: mob_body/plowbadger_fore_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_fore_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm:
+    type: model
+    model: mob_body/plowbadger_hind_rm
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_a:
+    type: model
+    model: mob_body/plowbadger_hind_rm_a
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_b:
+    type: model
+    model: mob_body/plowbadger_hind_rm_b
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_atk:
+    type: model
+    model: mob_body/plowbadger_hind_rm_atk
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_cast:
+    type: model
+    model: mob_body/plowbadger_hind_rm_cast
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_atk_wind:
+    type: model
+    model: mob_body/plowbadger_hind_rm_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_atk_in:
+    type: model
+    model: mob_body/plowbadger_hind_rm_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_p2:
+    type: model
+    model: mob_body/plowbadger_hind_rm_p2
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_p2_a:
+    type: model
+    model: mob_body/plowbadger_hind_rm_p2_a
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_p2_b:
+    type: model
+    model: mob_body/plowbadger_hind_rm_p2_b
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_p2_atk:
+    type: model
+    model: mob_body/plowbadger_hind_rm_p2_atk
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_p2_cast:
+    type: model
+    model: mob_body/plowbadger_hind_rm_p2_cast
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_p2_atk_wind:
+    type: model
+    model: mob_body/plowbadger_hind_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/plowbadger_hind_rm_p2_atk_in:
+    type: model
+    model: mob_body/plowbadger_hind_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/plowbadger_hind_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

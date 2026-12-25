@@ -31,6 +31,40 @@ def local(paint, r, c):
     return lambda p, n: paint((p - c) @ r, n @ r)
 
 
+def fur(cols, seed=0, top=.18, run=.28, f=.85):
+    """Coat of short hairs: single-texel streaks that run downwards on the flanks and backwards on the back."""
+    cols = [hx(c) for c in cols]
+
+    def paint(p, n):
+        k = V3(f, f * run, f) if abs(n[1]) < .75 else V3(f, f, f * run)
+        return ramp(.04 + .62 * noise(p * k, 1, seed) + .26 * noise(p, .16, seed + 1) + top * n[1], cols)
+    return paint
+
+
+def grain(cols, seed=0, top=.1, f=.9, run=.12, axis=2):
+    """Old wood: streaks along one axis of the frame it is painted in (see ``Part.held``)."""
+    cols = [hx(c) for c in cols]
+    k = V3(f, f, f)
+    k[axis] = f * run
+    return lambda p, n: ramp(.05 + .60 * noise(p * k, 1, seed) + .25 * noise(p, .3, seed + 1) + top * n[1], cols)
+
+
+def nrm(v):
+    v = V3(*v)
+    return v / np.linalg.norm(v)
+
+
+def bend(a, b, l1, l2, to):
+    """Elbow or knee between a and b, turned towards ``to``; b comes back pulled in when out of reach."""
+    a, b = V3(*a), V3(*b)
+    d = b - a
+    L = min(np.linalg.norm(d), l1 + l2 - .2)
+    d = d / np.linalg.norm(d)
+    x = (l1 * l1 - l2 * l2 + L * L) / (2 * L)
+    to = V3(*to) - d * (V3(*to) @ d)
+    return a + d * x + to / np.linalg.norm(to) * max(0, l1 * l1 - x * x) ** .5, a + d * L
+
+
 # ---------------------------------------------------------------------------------------------------- parts
 IRON = mottle(["17171d", "25252e", "353541", "4a4a59"], seed=6, top=.2)
 
@@ -98,9 +132,10 @@ class Part(Boss):
         return [round(float(v) / 16 / self.scale, 4) for v in (C[0], C[1], -C[2])], round(float(1 / k / self.scale), 4)
 
 
-def make(mob, file, scale, parts, frames, pose, phases=(("frames1", ""), ("frames2", "p2")), extra=None, share=None, texel=0):
+def make(mob, file, scale, parts, frames, pose, phases=(("frames1", ""), ("frames2", "p2")), extra=None, share=None, texel=0, plain=False):
     """parts: {name: draw(s, P)}. frames: pose names; "" is rest, a/b the walk, <x>_atk, <x>_cast, *_atk_wind, *_atk_in.
     ``texel``: at least this many texels per world unit (giants, whose parts are shrunk a lot to fit).
+    ``plain``: a body whose frames are shown by name only: no walk, no blow.
     ``share``: parts of another body worn as they are, as returned by its make."""
     at = {}
     for name, draw in parts.items():
@@ -120,7 +155,8 @@ def make(mob, file, scale, parts, frames, pose, phases=(("frames1", ""), ("frame
     f = MOBS / file
     t = f.read_text(encoding="utf-8")
     m = lambda n, x="": f"mob_body/{n}{'_' + x if x else ''}"  # noqa: E731
-    out = {"parts": [f"      - {{model: {m(n)}, at: {p}, scale: {k}, walk: [{m(n, 'a')}, {m(n)}, {m(n, 'b')}, {m(n)}], attack: {m(n, 'atk')}{(extra or {}).get(n, '')}}}"
+    out = {"parts": [f"      - {{model: {m(n)}, at: {p}, scale: {k}{(extra or {}).get(n, '')}}}" if plain else
+                     f"      - {{model: {m(n)}, at: {p}, scale: {k}, walk: [{m(n, 'a')}, {m(n)}, {m(n, 'b')}, {m(n)}], attack: {m(n, 'atk')}{(extra or {}).get(n, '')}}}"
                      for n, (p, k) in {**at, **(share or {})}.items()]}
     for tag, pre in phases:
         q = lambda x, z=pre: "_".join(v for v in (z, x) if v)  # noqa: E731

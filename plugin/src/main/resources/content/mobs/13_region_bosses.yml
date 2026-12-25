@@ -1,0 +1,614 @@
+# 지역 보스 7종 (docs/modules/region_bosses.md). 스토리와 상관없이 그 지역에 살던 짐승이다.
+# 보금자리는 하나씩이고, 잡으면 30분 뒤에 돌아온다(config region-bosses). 싸움 규칙은 mob/rule/*Rule.java.
+# 몸 부품은 tools/pack/art/mob_<이름>.py 가 써 넣는다.
+
+# ---------------------------------------------------------------- 속삭이는 들판
+plowbadger:
+  name: 밭갈이
+  entity: ravager
+  move: barge
+  rank: boss
+  level: [10, 10]
+  weakness: fire
+  hp: 0.8
+  damage: 1.0
+  defense: 1.0
+  scale: 1.0
+  speed: 1.1
+  codex: beast
+  color: legendary
+  loot: region_plowbadger
+  gold: [40, 60]
+  sounds:
+    ambient: {sound: resona:mob.bear.ambient, pitch: 0.8, volume: 1.6}
+    hurt: {sound: resona:mob.bear.hurt, pitch: 0.8}
+    death: {sound: resona:mob.bear.death, pitch: 0.72, volume: 1.6}
+  spawn_particles: {particle: cloud, count: 30, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 420
+    bar: {color: yellow, overlay: notched_6}
+    intro: "*발밑이 불룩하게 솟는다. 밭고랑 하나가 이쪽으로 저절로 갈라진다."
+    phases:
+      - at: 1.0
+        frames:
+          #<plowbadger:frames1>
+          - {cast: mob_body/plowbadger_trunk_rm_cast}
+          - {cast: mob_body/plowbadger_head_rm_cast}
+          - {cast: mob_body/plowbadger_fore_rm_cast}
+          - {cast: mob_body/plowbadger_hind_rm_cast}
+          #</plowbadger:frames1>
+        abilities:
+          - {id: furrow, type: signature, script: furrow, cooldown: 11, initial_cooldown: 2, cast: 0.2, length: 26, width: 1.5, coefficient: 1.0, knockback: 0.8}
+          - {id: dig_in, type: signature, script: paws, cooldown: 7, cast: 0.2, radius: 3.4, coefficient: 0.9, knockback: 0.5, range: [0, 7]}
+          - {id: clods, type: signature, script: clods, cooldown: 12, initial_cooldown: 6, cast: 0.2, radius: 2.2, count: 3, coefficient: 0.7, range: [4, 24]}
+      - at: 0.5
+        say: "*등에 박힌 쟁기 날이 부러진다. 오소리는 조각을 앞발에 끼우고 두어 번 땅을 긁어 본다."
+        transition: 1.5
+        frames:
+          #<plowbadger:frames2>
+          - {model: mob_body/plowbadger_trunk_rm_p2, walk: [mob_body/plowbadger_trunk_rm_p2_a, mob_body/plowbadger_trunk_rm_p2, mob_body/plowbadger_trunk_rm_p2_b, mob_body/plowbadger_trunk_rm_p2], attack: mob_body/plowbadger_trunk_rm_p2_atk, cast: mob_body/plowbadger_trunk_rm_p2_cast}
+          - {model: mob_body/plowbadger_head_rm_p2, walk: [mob_body/plowbadger_head_rm_p2_a, mob_body/plowbadger_head_rm_p2, mob_body/plowbadger_head_rm_p2_b, mob_body/plowbadger_head_rm_p2], attack: mob_body/plowbadger_head_rm_p2_atk, cast: mob_body/plowbadger_head_rm_p2_cast}
+          - {model: mob_body/plowbadger_fore_rm_p2, walk: [mob_body/plowbadger_fore_rm_p2_a, mob_body/plowbadger_fore_rm_p2, mob_body/plowbadger_fore_rm_p2_b, mob_body/plowbadger_fore_rm_p2], attack: mob_body/plowbadger_fore_rm_p2_atk, cast: mob_body/plowbadger_fore_rm_p2_cast}
+          - {model: mob_body/plowbadger_hind_rm_p2, walk: [mob_body/plowbadger_hind_rm_p2_a, mob_body/plowbadger_hind_rm_p2, mob_body/plowbadger_hind_rm_p2_b, mob_body/plowbadger_hind_rm_p2], attack: mob_body/plowbadger_hind_rm_p2_atk, cast: mob_body/plowbadger_hind_rm_p2_cast}
+          #</plowbadger:frames2>
+        abilities:
+          - {id: crossing, type: signature, script: crossing, cooldown: 16, initial_cooldown: 4, cast: 0.2, radius: 3.6, coefficient: 1.1, knockback: 0.8, priority: 2}
+          - {id: two_furrows, type: signature, script: twin, cooldown: 14, initial_cooldown: 8, cast: 0.2, length: 26, width: 1.3, coefficient: 1.0, knockback: 0.8}
+  lore:
+    - "들판 농부들은 이 오소리가 밭을 망친다고 했다. 틀린 말은 아닌데, 그 밭은 버려진 지 삼십 년이 넘었다."
+    - "등에 박힌 쟁기는 밭 주인이 쫓아내려다 꽂은 것이다. 뽑아 주러 간 사람은 아직 없다."
+  body:
+    box: 1.0
+    plate_lift: 0.4
+    hide_base: true
+    shadow: 1.6
+    death: topple
+    parts:
+      #<plowbadger:parts> tools/pack/art/mob_plowbadger.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/plowbadger_trunk_rm, at: [0.0, 2.0024, -0.8482], scale: 1.7035, walk: [mob_body/plowbadger_trunk_rm_a, mob_body/plowbadger_trunk_rm, mob_body/plowbadger_trunk_rm_b, mob_body/plowbadger_trunk_rm], attack: mob_body/plowbadger_trunk_rm_atk}
+      - {model: mob_body/plowbadger_head_rm, at: [0.0001, 2.011, 1.0683], scale: 1.6129, walk: [mob_body/plowbadger_head_rm_a, mob_body/plowbadger_head_rm, mob_body/plowbadger_head_rm_b, mob_body/plowbadger_head_rm], attack: mob_body/plowbadger_head_rm_atk}
+      - {model: mob_body/plowbadger_fore_rm, at: [0.6558, 2.4117, 0.4508], scale: 1.8981, walk: [mob_body/plowbadger_fore_rm_a, mob_body/plowbadger_fore_rm, mob_body/plowbadger_fore_rm_b, mob_body/plowbadger_fore_rm], attack: mob_body/plowbadger_fore_rm_atk}
+      - {model: mob_body/plowbadger_hind_rm, at: [0.0, 0.868, -1.0333], scale: 1.6129, walk: [mob_body/plowbadger_hind_rm_a, mob_body/plowbadger_hind_rm, mob_body/plowbadger_hind_rm_b, mob_body/plowbadger_hind_rm], attack: mob_body/plowbadger_hind_rm_atk}
+      #</plowbadger:parts>
+
+# ---------------------------------------------------------------- 녹슨 숲
+nailback:
+  name: 못등
+  entity: ravager
+  move: barge
+  rank: boss
+  level: [22, 22]
+  weakness: lightning
+  resist: {physical: 0.9}
+  hp: 0.9
+  damage: 1.0
+  defense: 1.1
+  scale: 1.0
+  speed: 1.0
+  codex: beast
+  color: legendary
+  loot: region_nailback
+  gold: [88, 132]
+  sounds:
+    ambient: {sound: resona:mob.rust.ambient, pitch: 0.8, volume: 1.6}
+    hurt: {sound: resona:mob.rust.hurt, pitch: 0.8}
+    death: {sound: resona:mob.rust.death, pitch: 0.72, volume: 1.6}
+  spawn_particles: {particle: crit, count: 30, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 420
+    bar: {color: yellow, overlay: notched_6}
+    intro: "*주머니 속 동전이 한꺼번에 한쪽으로 쏠린다. 고철 더미가 일어나 고개를 돌린다."
+    phases:
+      - at: 1.0
+        frames:
+          #<nailback:frames1>
+          - {cast: mob_body/nailback_trunk_rm_cast}
+          - {cast: mob_body/nailback_head_rm_cast}
+          - {cast: mob_body/nailback_legs_rm_cast}
+          - {cast: mob_body/nailback_board_rm_cast}
+          - {cast: mob_body/nailback_shield_rm_cast}
+          - {cast: mob_body/nailback_nailr_rm_cast}
+          - {cast: mob_body/nailback_naill_rm_cast}
+          #</nailback:frames1>
+        abilities:
+          - {id: board_sweep, type: signature, script: board, cooldown: 9, initial_cooldown: 2, cast: 0.2, length: 8, width: 1.4, coefficient: 1.1, knockback: 0.9, range: [0, 12]}
+          - {id: shield_run, type: signature, script: shield, cooldown: 13, initial_cooldown: 4, cast: 0.2, length: 18, width: 1.9, coefficient: 1.2, knockback: 1.0}
+          - {id: loose_nails, type: signature, script: nails, cooldown: 11, initial_cooldown: 7, cast: 0.2, length: 14, width: 0.6, count: 7, spread: 100, coefficient: 0.8, effect: {id: bleed, seconds: 4, chance: 0.4}}
+          - {id: butt, type: signature, script: butt, cooldown: 5, cast: 0.2, radius: 2.8, coefficient: 0.8, range: [0, 6]}
+      - at: 0.5
+        say: "*어디선가 마차 바퀴 하나가 굴러와 등에 철썩 붙는다. 주둥이를 덮던 쇠가 떨어져 나간다."
+        transition: 1.5
+        frames:
+          #<nailback:frames2>
+          - {model: mob_body/nailback_trunk_rm_p2, walk: [mob_body/nailback_trunk_rm_p2_a, mob_body/nailback_trunk_rm_p2, mob_body/nailback_trunk_rm_p2_b, mob_body/nailback_trunk_rm_p2], attack: mob_body/nailback_trunk_rm_p2_atk, cast: mob_body/nailback_trunk_rm_p2_cast}
+          - {model: mob_body/nailback_head_rm_p2, walk: [mob_body/nailback_head_rm_p2_a, mob_body/nailback_head_rm_p2, mob_body/nailback_head_rm_p2_b, mob_body/nailback_head_rm_p2], attack: mob_body/nailback_head_rm_p2_atk, cast: mob_body/nailback_head_rm_p2_cast}
+          - {model: mob_body/nailback_legs_rm_p2, walk: [mob_body/nailback_legs_rm_p2_a, mob_body/nailback_legs_rm_p2, mob_body/nailback_legs_rm_p2_b, mob_body/nailback_legs_rm_p2], attack: mob_body/nailback_legs_rm_p2_atk, cast: mob_body/nailback_legs_rm_p2_cast}
+          - {model: mob_body/nailback_board_rm_p2, walk: [mob_body/nailback_board_rm_p2_a, mob_body/nailback_board_rm_p2, mob_body/nailback_board_rm_p2_b, mob_body/nailback_board_rm_p2], attack: mob_body/nailback_board_rm_p2_atk, cast: mob_body/nailback_board_rm_p2_cast}
+          - {model: mob_body/nailback_shield_rm_p2, walk: [mob_body/nailback_shield_rm_p2_a, mob_body/nailback_shield_rm_p2, mob_body/nailback_shield_rm_p2_b, mob_body/nailback_shield_rm_p2], attack: mob_body/nailback_shield_rm_p2_atk, cast: mob_body/nailback_shield_rm_p2_cast}
+          - {model: mob_body/nailback_nailr_rm_p2, walk: [mob_body/nailback_nailr_rm_p2_a, mob_body/nailback_nailr_rm_p2, mob_body/nailback_nailr_rm_p2_b, mob_body/nailback_nailr_rm_p2], attack: mob_body/nailback_nailr_rm_p2_atk, cast: mob_body/nailback_nailr_rm_p2_cast}
+          - {model: mob_body/nailback_naill_rm_p2, walk: [mob_body/nailback_naill_rm_p2_a, mob_body/nailback_naill_rm_p2, mob_body/nailback_naill_rm_p2_b, mob_body/nailback_naill_rm_p2], attack: mob_body/nailback_naill_rm_p2_atk, cast: mob_body/nailback_naill_rm_p2_cast}
+          #</nailback:frames2>
+        abilities:
+          - {id: cart_wheel, type: signature, script: wheel, cooldown: 13, initial_cooldown: 3, cast: 0.2, length: 30, width: 1.1, coefficient: 1.1, knockback: 0.7, priority: 2}
+          - {id: curl_up, type: signature, script: ball, cooldown: 22, initial_cooldown: 9, cast: 0.2, length: 22, width: 1.7, count: 3, coefficient: 1.2, knockback: 1.0}
+  lore:
+    - "대장간이 문을 닫기 전날 밤, 모루까지 없어졌다. 도둑 발자국은 발가락이 네 개였다."
+    - "등에 붙은 간판에는 '못 팝니다'라고 적혀 있다. 떼려고 하면 화를 낸다."
+  body:
+    box: 1.35
+    plate_lift: 0.9
+    hide_base: true
+    shadow: 1.9
+    death: topple
+    parts:
+      #<nailback:parts> tools/pack/art/mob_nailback.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/nailback_trunk_rm, at: [0.2143, 1.2763, -0.1884], scale: 1.6129, walk: [mob_body/nailback_trunk_rm_a, mob_body/nailback_trunk_rm, mob_body/nailback_trunk_rm_b, mob_body/nailback_trunk_rm], attack: mob_body/nailback_trunk_rm_atk}
+      - {model: mob_body/nailback_head_rm, at: [-0.1174, 0.9601, 1.6229], scale: 1.6129, walk: [mob_body/nailback_head_rm_a, mob_body/nailback_head_rm, mob_body/nailback_head_rm_b, mob_body/nailback_head_rm], attack: mob_body/nailback_head_rm_atk}
+      - {model: mob_body/nailback_legs_rm, at: [0.1821, 1.0246, -0.2084], scale: 1.6129, walk: [mob_body/nailback_legs_rm_a, mob_body/nailback_legs_rm, mob_body/nailback_legs_rm_b, mob_body/nailback_legs_rm], attack: mob_body/nailback_legs_rm_atk}
+      - {model: mob_body/nailback_board_rm, at: [0.8964, 2.1761, 0.6694], scale: 1.6129, walk: [mob_body/nailback_board_rm_a, mob_body/nailback_board_rm, mob_body/nailback_board_rm_b, mob_body/nailback_board_rm], attack: mob_body/nailback_board_rm_atk}
+      - {model: mob_body/nailback_shield_rm, at: [-0.9759, 1.8664, 0.4915], scale: 1.6129, walk: [mob_body/nailback_shield_rm_a, mob_body/nailback_shield_rm, mob_body/nailback_shield_rm_b, mob_body/nailback_shield_rm], attack: mob_body/nailback_shield_rm_atk}
+      - {model: mob_body/nailback_nailr_rm, at: [0.9486, 2.4057, -0.4174], scale: 1.6174, walk: [mob_body/nailback_nailr_rm_a, mob_body/nailback_nailr_rm, mob_body/nailback_nailr_rm_b, mob_body/nailback_nailr_rm], attack: mob_body/nailback_nailr_rm_atk}
+      - {model: mob_body/nailback_naill_rm, at: [-0.4208, 2.3497, -0.2025], scale: 1.6129, walk: [mob_body/nailback_naill_rm_a, mob_body/nailback_naill_rm, mob_body/nailback_naill_rm_b, mob_body/nailback_naill_rm], attack: mob_body/nailback_naill_rm_atk}
+      #</nailback:parts>
+nailback_bare:
+  name: 못등
+  codex_hidden: true
+  entity: ravager
+  rank: elite
+  level: [1, 100]
+  scale: 1.0
+  hp: 1.0
+  lore: ["붙은 쇠를 다 떨어뜨린 맨몸."]
+  body:
+    box: 1.0
+    plate_lift: 0.4
+    hide_base: true
+    shadow: 1.2
+    parts:
+      #<nailback_bare:parts> tools/pack/art/mob_nailback.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/nailback_bare_body_rm, at: [0.0, 0.6486, -0.3876], scale: 1.6129, walk: [mob_body/nailback_bare_body_rm_a, mob_body/nailback_bare_body_rm, mob_body/nailback_bare_body_rm_b, mob_body/nailback_bare_body_rm], attack: mob_body/nailback_bare_body_rm_atk}
+      - {model: mob_body/nailback_bare_head_rm, at: [0.0, 0.7051, 1.3086], scale: 1.6129, walk: [mob_body/nailback_bare_head_rm_a, mob_body/nailback_bare_head_rm, mob_body/nailback_bare_head_rm_b, mob_body/nailback_bare_head_rm], attack: mob_body/nailback_bare_head_rm_atk}
+      - {model: mob_body/nailback_bare_legs_rm, at: [0.0, 0.4509, -0.1009], scale: 1.6129, walk: [mob_body/nailback_bare_legs_rm_a, mob_body/nailback_bare_legs_rm, mob_body/nailback_bare_legs_rm_b, mob_body/nailback_bare_legs_rm], attack: mob_body/nailback_bare_legs_rm_atk}
+      #</nailback_bare:parts>
+nailback_ball:
+  name: 못등
+  codex_hidden: true
+  entity: ravager
+  rank: elite
+  level: [1, 100]
+  scale: 1.0
+  hp: 1.0
+  lore: ["몸을 말아 구르는 모습."]
+  body:
+    box: 1.35
+    plate_lift: 0.9
+    hide_base: true
+    shadow: 1.8
+    parts:
+      #<nailback_ball:parts> tools/pack/art/mob_nailback.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/nailback_ball_rm, at: [-0.1344, 1.5625, 0.0], scale: 1.6129}
+      #</nailback_ball:parts>
+
+# ---------------------------------------------------------------- 유리 사구
+emptyshadow:
+  name: 빈 그림자
+  entity: ravager
+  move: prowl
+  rank: boss
+  level: [36, 36]
+  weakness: physical
+  resist: {fire: 0.85}
+  hp: 0.9
+  damage: 1.0
+  defense: 0.9
+  scale: 1.0
+  speed: 1.35
+  codex: beast
+  color: legendary
+  loot: region_emptyshadow
+  gold: [144, 216]
+  sounds:
+    ambient: {sound: resona:mob.glass.ambient, pitch: 0.8, volume: 1.6}
+    hurt: {sound: resona:mob.glass.hurt, pitch: 0.8}
+    death: {sound: resona:mob.glass.death, pitch: 0.72, volume: 1.6}
+  spawn_particles: {particle: end_rod, count: 30, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 420
+    bar: {color: yellow, overlay: notched_6}
+    intro: "*모래 위로 살쾡이 그림자가 지나간다. 그림자 위에는 아무것도 없다."
+    phases:
+      - at: 1.0
+        frames:
+          #<emptyshadow:frames1>
+          - {cast: mob_body/emptyshadow_trunk_rm_cast}
+          - {cast: mob_body/emptyshadow_head_rm_cast}
+          - {cast: mob_body/emptyshadow_fore_rm_cast}
+          - {cast: mob_body/emptyshadow_hind_rm_cast}
+          #</emptyshadow:frames1>
+        abilities:
+          - {id: fade, type: signature, script: fade, cooldown: 19, initial_cooldown: 5, cast: 0.2, radius: 3.2, coefficient: 1.2, knockback: 0.6, priority: 2}
+          - {id: wall_leap, type: signature, script: leap, cooldown: 10, initial_cooldown: 3, cast: 0.2, radius: 3.4, coefficient: 1.2, knockback: 0.7}
+          - {id: glass_claws, type: signature, script: claws, cooldown: 7, cast: 0.2, length: 7, width: 0.8, count: 3, coefficient: 0.8, effect: {id: bleed, seconds: 4, chance: 0.4}, range: [0, 8]}
+      - at: 0.5
+        say: "*왼쪽 어깨에 금이 간다. 꼬리가 떨어진 자리로 모래가 새고, 그림자가 둘로 갈라진다."
+        transition: 1.5
+        frames:
+          #<emptyshadow:frames2>
+          - {model: mob_body/emptyshadow_trunk_rm_p2, walk: [mob_body/emptyshadow_trunk_rm_p2_a, mob_body/emptyshadow_trunk_rm_p2, mob_body/emptyshadow_trunk_rm_p2_b, mob_body/emptyshadow_trunk_rm_p2], attack: mob_body/emptyshadow_trunk_rm_p2_atk, cast: mob_body/emptyshadow_trunk_rm_p2_cast}
+          - {model: mob_body/emptyshadow_head_rm_p2, walk: [mob_body/emptyshadow_head_rm_p2_a, mob_body/emptyshadow_head_rm_p2, mob_body/emptyshadow_head_rm_p2_b, mob_body/emptyshadow_head_rm_p2], attack: mob_body/emptyshadow_head_rm_p2_atk, cast: mob_body/emptyshadow_head_rm_p2_cast}
+          - {model: mob_body/emptyshadow_fore_rm_p2, walk: [mob_body/emptyshadow_fore_rm_p2_a, mob_body/emptyshadow_fore_rm_p2, mob_body/emptyshadow_fore_rm_p2_b, mob_body/emptyshadow_fore_rm_p2], attack: mob_body/emptyshadow_fore_rm_p2_atk, cast: mob_body/emptyshadow_fore_rm_p2_cast}
+          - {model: mob_body/emptyshadow_hind_rm_p2, walk: [mob_body/emptyshadow_hind_rm_p2_a, mob_body/emptyshadow_hind_rm_p2, mob_body/emptyshadow_hind_rm_p2_b, mob_body/emptyshadow_hind_rm_p2], attack: mob_body/emptyshadow_hind_rm_p2_atk, cast: mob_body/emptyshadow_hind_rm_p2_cast}
+          #</emptyshadow:frames2>
+        abilities:
+          - {id: two_shadows, type: signature, script: twin, cooldown: 14, initial_cooldown: 3, cast: 0.2, radius: 3.6, coefficient: 1.3, knockback: 0.7, priority: 3}
+          - {id: shatter_run, type: signature, script: run, cooldown: 15, initial_cooldown: 8, cast: 0.2, length: 18, width: 1.2, count: 3, coefficient: 1.0}
+  lore:
+    - "첫 조각이 떨어진 날 밤, 모래언덕에서 자던 살쾡이 한 마리가 있었다. 모래가 유리로 굳을 때 같이 굳었다."
+    - "사냥꾼들은 화살을 몸이 아니라 그림자에 쏜다. 그쪽이 더 잘 맞는다고 한다."
+  body:
+    box: 0.9
+    plate_lift: 0.6
+    hide_base: true
+    shadow: 1.4
+    death: fade
+    parts:
+      #<emptyshadow:parts> tools/pack/art/mob_emptyshadow.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/emptyshadow_trunk_rm, at: [-0.1412, 1.3021, -0.2645], scale: 1.67, walk: [mob_body/emptyshadow_trunk_rm_a, mob_body/emptyshadow_trunk_rm, mob_body/emptyshadow_trunk_rm_b, mob_body/emptyshadow_trunk_rm], attack: mob_body/emptyshadow_trunk_rm_atk}
+      - {model: mob_body/emptyshadow_head_rm, at: [0.0132, 1.719, 1.8871], scale: 1.6129, walk: [mob_body/emptyshadow_head_rm_a, mob_body/emptyshadow_head_rm, mob_body/emptyshadow_head_rm_b, mob_body/emptyshadow_head_rm], attack: mob_body/emptyshadow_head_rm_atk}
+      - {model: mob_body/emptyshadow_fore_rm, at: [0.0683, 1.3559, 1.2114], scale: 1.6129, walk: [mob_body/emptyshadow_fore_rm_a, mob_body/emptyshadow_fore_rm, mob_body/emptyshadow_fore_rm_b, mob_body/emptyshadow_fore_rm], attack: mob_body/emptyshadow_fore_rm_atk}
+      - {model: mob_body/emptyshadow_hind_rm, at: [0.0, 0.9067, -1.1385], scale: 1.6129, walk: [mob_body/emptyshadow_hind_rm_a, mob_body/emptyshadow_hind_rm, mob_body/emptyshadow_hind_rm_b, mob_body/emptyshadow_hind_rm], attack: mob_body/emptyshadow_hind_rm_atk}
+      #</emptyshadow:parts>
+
+# ---------------------------------------------------------------- 침묵의 설원
+soundowl:
+  name: 소리 줍는 부엉이
+  entity: iron_golem
+  move: lumber
+  rank: boss
+  level: [52, 52]
+  weakness: fire
+  resist: {frost: 0.8}
+  hp: 0.95
+  damage: 1.0
+  defense: 0.9
+  scale: 1.0
+  speed: 1.1
+  codex: beast
+  color: legendary
+  loot: region_soundowl
+  gold: [208, 312]
+  sounds:
+    ambient: {sound: resona:mob.raptor.ambient, pitch: 0.55, volume: 2.0}
+    hurt: {sound: resona:mob.raptor.hurt, pitch: 0.55}
+    death: {sound: resona:mob.raptor.death, pitch: 0.5, volume: 2.0}
+  spawn_particles: {particle: snowflake, count: 30, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 420
+    bar: {color: yellow, overlay: notched_6}
+    intro: "*천장의 방울이 하나씩 멈춘다. 커다란 얼굴이 소리 난 쪽으로 천천히 돌아간다."
+    phases:
+      - at: 1.0
+        frames:
+          #<soundowl:frames1>
+          - {cast: mob_body/soundowl_trunk_rm_cast}
+          - {cast: mob_body/soundowl_head_rm_cast}
+          - {cast: mob_body/soundowl_legs_rm_cast}
+          - {cast: mob_body/soundowl_wingr_rm_cast}
+          - {cast: mob_body/soundowl_wingl_rm_cast}
+          #</soundowl:frames1>
+        abilities:
+          - {id: stoop, type: signature, script: stoop, cooldown: 11, initial_cooldown: 3, cast: 0.2, length: 24, width: 1.8, radius: 3.4, coefficient: 1.3, knockback: 0.8, priority: 2}
+          - {id: wing_clap, type: signature, script: clap, cooldown: 9, cast: 0.2, radius: 5.2, coefficient: 1.0, knockback: 1.2, range: [0, 7]}
+          - {id: quills, type: signature, script: quills, cooldown: 13, initial_cooldown: 7, cast: 0.2, length: 16, width: 0.7, count: 5, spread: 80, coefficient: 0.9}
+      - at: 0.5
+        say: "*오른쪽 귀깃이 부러진다. 부엉이가 발목의 방울을 흔들기 시작한다. 이제 제 귀에도 제 방울 소리밖에 없다."
+        transition: 1.5
+        frames:
+          #<soundowl:frames2>
+          - {model: mob_body/soundowl_trunk_rm_p2, walk: [mob_body/soundowl_trunk_rm_p2_a, mob_body/soundowl_trunk_rm_p2, mob_body/soundowl_trunk_rm_p2_b, mob_body/soundowl_trunk_rm_p2], attack: mob_body/soundowl_trunk_rm_p2_atk, cast: mob_body/soundowl_trunk_rm_p2_cast}
+          - {model: mob_body/soundowl_head_rm_p2, walk: [mob_body/soundowl_head_rm_p2_a, mob_body/soundowl_head_rm_p2, mob_body/soundowl_head_rm_p2_b, mob_body/soundowl_head_rm_p2], attack: mob_body/soundowl_head_rm_p2_atk, cast: mob_body/soundowl_head_rm_p2_cast}
+          - {model: mob_body/soundowl_legs_rm_p2, walk: [mob_body/soundowl_legs_rm_p2_a, mob_body/soundowl_legs_rm_p2, mob_body/soundowl_legs_rm_p2_b, mob_body/soundowl_legs_rm_p2], attack: mob_body/soundowl_legs_rm_p2_atk, cast: mob_body/soundowl_legs_rm_p2_cast}
+          - {model: mob_body/soundowl_wingr_rm_p2, walk: [mob_body/soundowl_wingr_rm_p2_a, mob_body/soundowl_wingr_rm_p2, mob_body/soundowl_wingr_rm_p2_b, mob_body/soundowl_wingr_rm_p2], attack: mob_body/soundowl_wingr_rm_p2_atk, cast: mob_body/soundowl_wingr_rm_p2_cast}
+          - {model: mob_body/soundowl_wingl_rm_p2, walk: [mob_body/soundowl_wingl_rm_p2_a, mob_body/soundowl_wingl_rm_p2, mob_body/soundowl_wingl_rm_p2_b, mob_body/soundowl_wingl_rm_p2], attack: mob_body/soundowl_wingl_rm_p2_atk, cast: mob_body/soundowl_wingl_rm_p2_cast}
+          #</soundowl:frames2>
+        abilities:
+          - {id: deafening, type: signature, script: shake, cooldown: 24, initial_cooldown: 3, cast: 0.2, radius: 3.2, count: 5, coefficient: 1.1, knockback: 0.7, priority: 3}
+  lore:
+    - "종지기들이 잃어버린 방울은 전부 여기 있다. 부엉이는 하나도 울리지 않게 솜털로 감싸 두었다."
+    - "눈이 멀어서 사냥을 못 하는 줄 알았다. 눈밭을 걷는 발소리를 듣기 전까지는."
+  body:
+    box: 1.2
+    plate_lift: 1.0
+    hide_base: true
+    shadow: 1.6
+    death: topple
+    parts:
+      #<soundowl:parts> tools/pack/art/mob_soundowl.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/soundowl_trunk_rm, at: [0.0, 1.8598, -0.1346], scale: 1.6129, walk: [mob_body/soundowl_trunk_rm_a, mob_body/soundowl_trunk_rm, mob_body/soundowl_trunk_rm_b, mob_body/soundowl_trunk_rm], attack: mob_body/soundowl_trunk_rm_atk}
+      - {model: mob_body/soundowl_head_rm, at: [-0.0264, 3.2966, 0.3029], scale: 1.6129, walk: [mob_body/soundowl_head_rm_a, mob_body/soundowl_head_rm, mob_body/soundowl_head_rm_b, mob_body/soundowl_head_rm], attack: mob_body/soundowl_head_rm_atk}
+      - {model: mob_body/soundowl_legs_rm, at: [0.005, 1.381, 0.236], scale: 1.6129, walk: [mob_body/soundowl_legs_rm_a, mob_body/soundowl_legs_rm, mob_body/soundowl_legs_rm_b, mob_body/soundowl_legs_rm], attack: mob_body/soundowl_legs_rm_atk}
+      - {model: mob_body/soundowl_wingr_rm, at: [2.4105, 1.8811, -0.4282], scale: 1.6129, walk: [mob_body/soundowl_wingr_rm_a, mob_body/soundowl_wingr_rm, mob_body/soundowl_wingr_rm_b, mob_body/soundowl_wingr_rm], attack: mob_body/soundowl_wingr_rm_atk}
+      - {model: mob_body/soundowl_wingl_rm, at: [-2.4105, 1.8811, -0.4282], scale: 1.6129, walk: [mob_body/soundowl_wingl_rm_a, mob_body/soundowl_wingl_rm, mob_body/soundowl_wingl_rm_b, mob_body/soundowl_wingl_rm], attack: mob_body/soundowl_wingl_rm_atk}
+      #</soundowl:parts>
+
+# ---------------------------------------------------------------- 잿빛 늪
+coldember:
+  name: 식은 숯
+  entity: ravager
+  move: surge
+  rank: boss
+  level: [66, 66]
+  weakness: frost
+  resist: {fire: 0.75}
+  hp: 1.0
+  damage: 1.0
+  defense: 1.05
+  scale: 1.0
+  speed: 1.05
+  codex: beast
+  color: legendary
+  loot: region_coldember
+  gold: [264, 396]
+  sounds:
+    ambient: {sound: resona:mob.tar.ambient, pitch: 0.8, volume: 1.8}
+    hurt: {sound: resona:mob.tar.hurt, pitch: 0.8}
+    death: {sound: resona:mob.tar.death, pitch: 0.72, volume: 1.8}
+  spawn_particles: {particle: campfire_cosy_smoke, count: 30, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 420
+    bar: {color: yellow, overlay: notched_6}
+    intro: "*재가 덮인 바닥이 숨을 쉬듯 오르내린다. 갈라진 틈으로 주황빛이 한 번 스민다."
+    phases:
+      - at: 1.0
+        frames:
+          #<coldember:frames1>
+          - {cast: mob_body/coldember_trunk_rm_cast}
+          - {cast: mob_body/coldember_head_rm_cast}
+          - {cast: mob_body/coldember_legs_rm_cast}
+          #</coldember:frames1>
+        abilities:
+          - {id: wet_bite, type: signature, script: bite, cooldown: 7, initial_cooldown: 1, cast: 0.2, length: 8, width: 1.4, count: 3, coefficient: 0.9, range: [0, 12]}
+          - {id: dry_burst, type: signature, script: blast, element: fire, cooldown: 11, initial_cooldown: 4, cast: 0.2, radius: 8.0, coefficient: 1.5, effect: {id: burn, seconds: 4}}
+          - {id: tail_drag, type: signature, script: tail, cooldown: 12, initial_cooldown: 6, cast: 0.2, length: 9, width: 1.3, coefficient: 1.1, knockback: 0.9, range: [0, 11]}
+      - at: 0.5
+        say: "*등판 세 장이 떨어진다. 벌어진 틈의 불빛에 웅덩이 하나가 끓기 시작한다."
+        transition: 1.5
+        frames:
+          #<coldember:frames2>
+          - {model: mob_body/coldember_trunk_rm_p2, walk: [mob_body/coldember_trunk_rm_p2_a, mob_body/coldember_trunk_rm_p2, mob_body/coldember_trunk_rm_p2_b, mob_body/coldember_trunk_rm_p2], attack: mob_body/coldember_trunk_rm_p2_atk, cast: mob_body/coldember_trunk_rm_p2_cast}
+          - {model: mob_body/coldember_head_rm_p2, walk: [mob_body/coldember_head_rm_p2_a, mob_body/coldember_head_rm_p2, mob_body/coldember_head_rm_p2_b, mob_body/coldember_head_rm_p2], attack: mob_body/coldember_head_rm_p2_atk, cast: mob_body/coldember_head_rm_p2_cast}
+          - {model: mob_body/coldember_legs_rm_p2, walk: [mob_body/coldember_legs_rm_p2_a, mob_body/coldember_legs_rm_p2, mob_body/coldember_legs_rm_p2_b, mob_body/coldember_legs_rm_p2], attack: mob_body/coldember_legs_rm_p2_atk, cast: mob_body/coldember_legs_rm_p2_cast}
+          #</coldember:frames2>
+        abilities:
+          - {id: boil, type: signature, script: boil, element: fire, cooldown: 34, initial_cooldown: 2, cast: 0.2, radius: 5.4, coefficient: 1.4, priority: 3}
+          - {id: embers, type: signature, script: embers, element: fire, cooldown: 18, initial_cooldown: 8, cast: 0.2, radius: 1.8, count: 4, coefficient: 0.35, effect: {id: burn, seconds: 3}}
+  lore:
+    - "수도원이 타던 밤에 도롱뇽 한 마리가 재 밑으로 파고들었다. 불은 사흘 만에 꺼졌고 도롱뇽은 아직 안 꺼졌다."
+    - "나루 사람들은 이 녀석 덕에 겨울에 물고기를 익혀 먹는다. 고맙다고 하러 가는 사람은 없다."
+  body:
+    box: 1.25
+    plate_lift: 0.2
+    hide_base: true
+    shadow: 2.2
+    death: topple
+    parts:
+      #<coldember:parts> tools/pack/art/mob_coldember.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/coldember_trunk_rm, at: [0.0, 1.2648, -1.1739], scale: 2.3216, walk: [mob_body/coldember_trunk_rm_a, mob_body/coldember_trunk_rm, mob_body/coldember_trunk_rm_b, mob_body/coldember_trunk_rm], attack: mob_body/coldember_trunk_rm_atk}
+      - {model: mob_body/coldember_head_rm, at: [0.0272, 1.5623, 1.6657], scale: 1.6129, walk: [mob_body/coldember_head_rm_a, mob_body/coldember_head_rm, mob_body/coldember_head_rm_b, mob_body/coldember_head_rm], attack: mob_body/coldember_head_rm_atk}
+      - {model: mob_body/coldember_legs_rm, at: [0.0, 0.7264, -0.0286], scale: 1.6129, walk: [mob_body/coldember_legs_rm_a, mob_body/coldember_legs_rm, mob_body/coldember_legs_rm_b, mob_body/coldember_legs_rm], attack: mob_body/coldember_legs_rm_atk}
+      #</coldember:parts>
+
+# ---------------------------------------------------------------- 공허 심연
+spareleg:
+  name: 여분의 다리
+  entity: ravager
+  move: skitter
+  rank: boss
+  level: [80, 80]
+  weakness: holy
+  resist: {void: 0.8}
+  hp: 1.05
+  damage: 1.0
+  defense: 1.1
+  scale: 1.0
+  speed: 1.1
+  codex: beast
+  color: legendary
+  loot: region_spareleg
+  gold: [320, 480]
+  sounds:
+    ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
+    hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
+    death: {sound: resona:mob.chitin.death, pitch: 0.54, volume: 2.0}
+  spawn_particles: {particle: ash, count: 30, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 24
+    reset: 12
+    enrage: 420
+    bar: {color: yellow, overlay: notched_6}
+    intro: "*밟고 있던 널판이 숨을 쉰다. 난간인 줄 알았던 것이 차례로 바닥을 짚는다."
+    phases:
+      - at: 1.0
+        frames:
+          #<spareleg:frames1>
+          - {cast: mob_body/spareleg_head_rm_cast}
+          #</spareleg:frames1>
+        abilities:
+          - {id: encircle, type: signature, script: circle, cooldown: 24, initial_cooldown: 6, cast: 0.2, radius: 9.0, coefficient: 1.6, knockback: 0.4, priority: 3}
+          - {id: jaws, type: signature, script: jaws, cooldown: 7, cast: 0.2, length: 9, width: 1.2, coefficient: 1.2, effect: {id: bleed, seconds: 4, chance: 0.5}, range: [0, 11]}
+          - {id: legs, type: signature, script: legs, cooldown: 12, initial_cooldown: 4, cast: 0.2, length: 3.6, width: 1.1, coefficient: 0.9}
+      - at: 0.5
+        say: "*넷째 마디의 널판이 벗겨진다. 사슬이 위로 감기는 소리가 나고, 다리가 통째로 천장으로 올라간다."
+        transition: 1.5
+        abilities:
+          - {id: from_above, type: signature, script: drop, cooldown: 30, initial_cooldown: 3, cast: 0.2, radius: 8.0, count: 3, coefficient: 1.5, knockback: 0.5, priority: 4}
+  lore:
+    - "절벽 사이에 다리가 하나 있다고 지도에는 적혀 있다. 가 본 사람들은 둘이었다고 한다."
+    - "꼬리에 박힌 기둥은 진짜 다리에서 뜯어 온 것이다. 진짜처럼 보이고 싶었던 모양이다."
+  body:
+    box: 1.0
+    plate_lift: 0.3
+    hide_base: true
+    shadow: 1.6
+    death: topple
+    parts:
+      #<spareleg:parts> tools/pack/art/mob_spareleg.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/spareleg_head_rm, at: [0.0, 1.2167, 0.1078], scale: 1.6129, walk: [mob_body/spareleg_head_rm_a, mob_body/spareleg_head_rm, mob_body/spareleg_head_rm_b, mob_body/spareleg_head_rm], attack: mob_body/spareleg_head_rm_atk}
+      #</spareleg:parts>
+spareleg_seg:
+  name: 여분의 다리 몸마디
+  codex_hidden: true
+  entity: ravager
+  rank: elite
+  level: [1, 100]
+  scale: 1.0
+  hp: 1.0
+  lore: ["여분의 다리의 몸 일부."]
+  body:
+    box: 1.0
+    plate_lift: 0.0
+    hide_base: true
+    shadow: 1.3
+    parts:
+      #<spareleg_seg:parts> tools/pack/art/mob_spareleg.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/spareleg_seg_body_rm, at: [0.0, 1.1875, -0.1094], scale: 1.6129, walk: [mob_body/spareleg_seg_body_rm_a, mob_body/spareleg_seg_body_rm, mob_body/spareleg_seg_body_rm_b, mob_body/spareleg_seg_body_rm], attack: mob_body/spareleg_seg_body_rm_atk}
+      #</spareleg_seg:parts>
+spareleg_bare:
+  name: 여분의 다리 벗겨진 마디
+  codex_hidden: true
+  entity: ravager
+  rank: elite
+  level: [1, 100]
+  scale: 1.0
+  hp: 1.0
+  lore: ["여분의 다리의 몸 일부."]
+  body:
+    box: 1.0
+    plate_lift: 0.0
+    hide_base: true
+    shadow: 1.3
+    parts:
+      #<spareleg_bare:parts> tools/pack/art/mob_spareleg.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/spareleg_bare_body_rm, at: [0.0, 1.1875, -0.1094], scale: 1.6129, walk: [mob_body/spareleg_bare_body_rm_a, mob_body/spareleg_bare_body_rm, mob_body/spareleg_bare_body_rm_b, mob_body/spareleg_bare_body_rm], attack: mob_body/spareleg_bare_body_rm_atk}
+      #</spareleg_bare:parts>
+spareleg_torn:
+  name: 여분의 다리 주저앉은 마디
+  codex_hidden: true
+  entity: ravager
+  rank: elite
+  level: [1, 100]
+  scale: 1.0
+  hp: 1.0
+  lore: ["여분의 다리의 몸 일부."]
+  body:
+    box: 1.0
+    plate_lift: 0.0
+    hide_base: true
+    shadow: 1.3
+    parts:
+      #<spareleg_torn:parts> tools/pack/art/mob_spareleg.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/spareleg_torn_body_rm, at: [0.0, 1.205, -0.0344], scale: 1.6129, walk: [mob_body/spareleg_torn_body_rm_a, mob_body/spareleg_torn_body_rm, mob_body/spareleg_torn_body_rm_b, mob_body/spareleg_torn_body_rm], attack: mob_body/spareleg_torn_body_rm_atk}
+      #</spareleg_torn:parts>
+spareleg_tail:
+  name: 여분의 다리 꼬리
+  codex_hidden: true
+  entity: ravager
+  rank: elite
+  level: [1, 100]
+  scale: 1.0
+  hp: 1.0
+  lore: ["여분의 다리의 몸 일부."]
+  body:
+    box: 1.0
+    plate_lift: 0.0
+    hide_base: true
+    shadow: 1.3
+    parts:
+      #<spareleg_tail:parts> tools/pack/art/mob_spareleg.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/spareleg_tail_body_rm, at: [0.0, 1.5001, -0.4625], scale: 1.6129, walk: [mob_body/spareleg_tail_body_rm_a, mob_body/spareleg_tail_body_rm, mob_body/spareleg_tail_body_rm_b, mob_body/spareleg_tail_body_rm], attack: mob_body/spareleg_tail_body_rm_atk}
+      #</spareleg_tail:parts>
+
+# ---------------------------------------------------------------- 무너진 종탑
+undercloud:
+  name: 밑구름
+  entity: ravager
+  move: glide
+  rank: boss
+  level: [95, 95]
+  weakness: lightning
+  resist: {frost: 0.85}
+  hp: 1.1
+  damage: 1.0
+  defense: 1.0
+  scale: 1.0
+  speed: 1.1
+  codex: beast
+  color: legendary
+  loot: region_undercloud
+  gold: [380, 570]
+  sounds:
+    ambient: {sound: resona:mob.gale.ambient, pitch: 0.6, volume: 2.0}
+    hurt: {sound: resona:mob.gale.hurt, pitch: 0.6}
+    death: {sound: resona:mob.gale.death, pitch: 0.54, volume: 2.0}
+  spawn_particles: {particle: cloud, count: 30, spread: 1.6, speed: 0.05}
+  boss:
+    arena: 26
+    reset: 12
+    enrage: 420
+    bar: {color: yellow, overlay: notched_6}
+    intro: "*머리 위 처마에서 물이 떨어진다. 바닥이 젖은 자리가 천천히 이쪽으로 헤엄쳐 온다."
+    phases:
+      - at: 1.0
+        frames:
+          #<undercloud:frames1>
+          - {cast: mob_body/undercloud_trunk_rm_cast}
+          - {cast: mob_body/undercloud_roof_rm_cast}
+          - {cast: mob_body/undercloud_wingr_rm_cast}
+          - {cast: mob_body/undercloud_wingl_rm_cast}
+          - {cast: mob_body/undercloud_tail_rm_cast}
+          #</undercloud:frames1>
+        abilities:
+          - {id: undertow, type: signature, script: under, cooldown: 15, initial_cooldown: 3, cast: 0.2, radius: 4.2, length: 11, width: 2.2, coefficient: 1.3, knockback: 0.9, priority: 2}
+          - {id: wing_sweep, type: signature, script: wing, cooldown: 9, cast: 0.2, length: 12, width: 1.6, coefficient: 1.2, knockback: 0.8, range: [0, 14]}
+          - {id: tail_flame, type: signature, script: tail, element: holy, cooldown: 13, initial_cooldown: 7, cast: 0.2, radius: 2.4, count: 5, coefficient: 1.0}
+      - at: 0.5
+        say: "*날개 끝이 뜯긴다. 등에 박혀 있던 종탑 첨탑이 흔들리기 시작한다."
+        transition: 1.5
+        frames:
+          #<undercloud:frames2>
+          - {model: mob_body/undercloud_trunk_rm_p2, walk: [mob_body/undercloud_trunk_rm_p2_a, mob_body/undercloud_trunk_rm_p2, mob_body/undercloud_trunk_rm_p2_b, mob_body/undercloud_trunk_rm_p2], attack: mob_body/undercloud_trunk_rm_p2_atk, cast: mob_body/undercloud_trunk_rm_p2_cast}
+          - {model: mob_body/undercloud_roof_rm_p2, walk: [mob_body/undercloud_roof_rm_p2_a, mob_body/undercloud_roof_rm_p2, mob_body/undercloud_roof_rm_p2_b, mob_body/undercloud_roof_rm_p2], attack: mob_body/undercloud_roof_rm_p2_atk, cast: mob_body/undercloud_roof_rm_p2_cast}
+          - {model: mob_body/undercloud_wingr_rm_p2, walk: [mob_body/undercloud_wingr_rm_p2_a, mob_body/undercloud_wingr_rm_p2, mob_body/undercloud_wingr_rm_p2_b, mob_body/undercloud_wingr_rm_p2], attack: mob_body/undercloud_wingr_rm_p2_atk, cast: mob_body/undercloud_wingr_rm_p2_cast}
+          - {model: mob_body/undercloud_wingl_rm_p2, walk: [mob_body/undercloud_wingl_rm_p2_a, mob_body/undercloud_wingl_rm_p2, mob_body/undercloud_wingl_rm_p2_b, mob_body/undercloud_wingl_rm_p2], attack: mob_body/undercloud_wingl_rm_p2_atk, cast: mob_body/undercloud_wingl_rm_p2_cast}
+          - {model: mob_body/undercloud_tail_rm_p2, walk: [mob_body/undercloud_tail_rm_p2_a, mob_body/undercloud_tail_rm_p2, mob_body/undercloud_tail_rm_p2_b, mob_body/undercloud_tail_rm_p2], attack: mob_body/undercloud_tail_rm_p2_atk, cast: mob_body/undercloud_tail_rm_p2_cast}
+          #</undercloud:frames2>
+        abilities:
+          - {id: drop_spire, type: signature, script: spire, cooldown: 28, initial_cooldown: 2, cast: 0.2, radius: 4.0, coefficient: 1.4, knockback: 0.6, priority: 4}
+          - {id: storm_pass, type: signature, script: pass, cooldown: 19, initial_cooldown: 8, cast: 0.2, length: 30, width: 4.0, count: 3, coefficient: 1.3, knockback: 1.0, priority: 2}
+  lore:
+    - "아래에서 올려다본 사람들은 구름이라고 생각했다. 바람이 없는 날에도 움직였는데 아무도 이상하게 여기지 않았다."
+    - "등에 붙은 기와는 무너진 지붕마다 하나씩 주워 온 것이다. 집을 짓고 싶었던 것 같다."
+  body:
+    box: 1.4
+    plate_lift: 0.6
+    hide_base: true
+    shadow: 2.6
+    death: fade
+    parts:
+      #<undercloud:parts> tools/pack/art/mob_undercloud.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/undercloud_trunk_rm, at: [-0.0191, 3.1127, 0.0076], scale: 2.5405, walk: [mob_body/undercloud_trunk_rm_a, mob_body/undercloud_trunk_rm, mob_body/undercloud_trunk_rm_b, mob_body/undercloud_trunk_rm], attack: mob_body/undercloud_trunk_rm_atk}
+      - {model: mob_body/undercloud_roof_rm, at: [0.0697, 3.3052, -0.2015], scale: 1.6129, walk: [mob_body/undercloud_roof_rm_a, mob_body/undercloud_roof_rm, mob_body/undercloud_roof_rm_b, mob_body/undercloud_roof_rm], attack: mob_body/undercloud_roof_rm_atk}
+      - {model: mob_body/undercloud_wingr_rm, at: [2.9437, 3.3462, -0.1577], scale: 1.9813, walk: [mob_body/undercloud_wingr_rm_a, mob_body/undercloud_wingr_rm, mob_body/undercloud_wingr_rm_b, mob_body/undercloud_wingr_rm], attack: mob_body/undercloud_wingr_rm_atk}
+      - {model: mob_body/undercloud_wingl_rm, at: [-2.8422, 3.1022, -0.2518], scale: 1.8134, walk: [mob_body/undercloud_wingl_rm_a, mob_body/undercloud_wingl_rm, mob_body/undercloud_wingl_rm_b, mob_body/undercloud_wingl_rm], attack: mob_body/undercloud_wingl_rm_atk}
+      - {model: mob_body/undercloud_tail_rm, at: [0.1095, 2.3938, -5.4695], scale: 2.5042, walk: [mob_body/undercloud_tail_rm_a, mob_body/undercloud_tail_rm, mob_body/undercloud_tail_rm_b, mob_body/undercloud_tail_rm], attack: mob_body/undercloud_tail_rm_atk}
+      #</undercloud:parts>

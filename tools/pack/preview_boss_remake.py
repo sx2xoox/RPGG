@@ -32,6 +32,9 @@ CONCEPT = {mob: _C / f"{f}_turnaround.webp" for mob, f in {
     "rift_crypt_warden": "16_crypt_veteran", "rift_sluice_root": "17_root_keeper",
     "rift_choir_conductor": "18_conductor", "rift_tongueless_bell": "19_clapperless_bell",
     "rift_veil_fold": "20_veil_hem"}.items()}
+CONCEPT |= {mob: ROOT / "docs" / "concepts" / "region" / f"{i:02d}_{mob}_turnaround.webp" for i, mob in enumerate(
+    ("plowbadger", "nailback", "emptyshadow", "soundowl", "coldember", "spareleg", "undercloud", "gudrun", "rinomaren",
+     "isolde", "ottma", "camillo", "ransha"), 1)}
 CONCEPT["velkar"] = ROOT / "docs" / "concepts" / "velkar_concept_king.png"
 NIGHT = (16, 16, 26)
 

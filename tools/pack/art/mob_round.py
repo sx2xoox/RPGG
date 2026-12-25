@@ -169,7 +169,9 @@ class Sculpt:
                     vv, uu = np.meshgrid((np.arange(k) + .5) / k * 2 - 1, (np.arange(w) + .5) / w * 2 - 1, indexing="ij")
                     loc = mf.N[f] * h + uu.reshape(-1, 1) * hu * mf.U[f] + vv.reshape(-1, 1) * hv * mf.V[f]
                     rgb = np.clip(paint(c + loc @ r.T, r @ mf.N[f]), 0, 255)
-                    px = np.concatenate([rgb, np.full((len(rgb), 1), alpha)], 1).round().astype(np.uint8).reshape(k, w, 4)
+                    if rgb.shape[1] == 3:  # a paint may bring its own alpha per texel
+                        rgb = np.concatenate([rgb, np.full((len(rgb), 1), alpha)], 1)
+                    px = rgb.round().astype(np.uint8).reshape(k, w, 4)
                     faces[name][f] = px
         regs = sorted(((px.shape[0], px.shape[1], n, f) for n in order for f, px in faces[n].items()), reverse=True)
         size = 64

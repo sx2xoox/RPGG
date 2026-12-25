@@ -1,0 +1,322 @@
+# rinomaren (tools/pack/art/mob_rinomaren.py). Generated.
+items:
+  mob_body/rinomaren_body_rm:
+    type: model
+    model: mob_body/rinomaren_body_rm
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_a:
+    type: model
+    model: mob_body/rinomaren_body_rm_a
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_b:
+    type: model
+    model: mob_body/rinomaren_body_rm_b
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_atk:
+    type: model
+    model: mob_body/rinomaren_body_rm_atk
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_cast:
+    type: model
+    model: mob_body/rinomaren_body_rm_cast
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_atk_wind:
+    type: model
+    model: mob_body/rinomaren_body_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_atk_in:
+    type: model
+    model: mob_body/rinomaren_body_rm_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_roll:
+    type: model
+    model: mob_body/rinomaren_body_rm_roll
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2_a:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2_a
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2_b:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2_b
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2_atk:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2_cast:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2_atk_in:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_body_rm_p2_roll:
+    type: model
+    model: mob_body/rinomaren_body_rm_p2_roll
+    textures: {"0": {png: item/mob_body/rinomaren_body_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm:
+    type: model
+    model: mob_body/rinomaren_head_rm
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_a:
+    type: model
+    model: mob_body/rinomaren_head_rm_a
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_b:
+    type: model
+    model: mob_body/rinomaren_head_rm_b
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_atk:
+    type: model
+    model: mob_body/rinomaren_head_rm_atk
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_cast:
+    type: model
+    model: mob_body/rinomaren_head_rm_cast
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_atk_wind:
+    type: model
+    model: mob_body/rinomaren_head_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_atk_in:
+    type: model
+    model: mob_body/rinomaren_head_rm_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_roll:
+    type: model
+    model: mob_body/rinomaren_head_rm_roll
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2_a:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2_a
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2_b:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2_b
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2_atk:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2_cast:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2_atk_in:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_head_rm_p2_roll:
+    type: model
+    model: mob_body/rinomaren_head_rm_p2_roll
+    textures: {"0": {png: item/mob_body/rinomaren_head_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm:
+    type: model
+    model: mob_body/rinomaren_limbs_rm
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_a:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_a
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_b:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_b
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_atk:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_atk
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_cast:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_cast
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_atk_wind:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_atk_in:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_roll:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_roll
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2_a:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2_a
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2_b:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2_b
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2_atk:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2_cast:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2_atk_in:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_limbs_rm_p2_roll:
+    type: model
+    model: mob_body/rinomaren_limbs_rm_p2_roll
+    textures: {"0": {png: item/mob_body/rinomaren_limbs_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm:
+    type: model
+    model: mob_body/rinomaren_arms_rm
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_a:
+    type: model
+    model: mob_body/rinomaren_arms_rm_a
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_b:
+    type: model
+    model: mob_body/rinomaren_arms_rm_b
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_atk:
+    type: model
+    model: mob_body/rinomaren_arms_rm_atk
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_cast:
+    type: model
+    model: mob_body/rinomaren_arms_rm_cast
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_atk_wind:
+    type: model
+    model: mob_body/rinomaren_arms_rm_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_atk_in:
+    type: model
+    model: mob_body/rinomaren_arms_rm_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_roll:
+    type: model
+    model: mob_body/rinomaren_arms_rm_roll
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2_a:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2_a
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2_b:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2_b
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2_atk:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2_atk
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2_cast:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2_cast
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2_atk_wind:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2_atk_wind
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2_atk_in:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2_atk_in
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/rinomaren_arms_rm_p2_roll:
+    type: model
+    model: mob_body/rinomaren_arms_rm_p2_roll
+    textures: {"0": {png: item/mob_body/rinomaren_arms_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]

@@ -1,0 +1,371 @@
+# 결투가 6인 (docs/modules/region_bosses.md §결투). 도전자와 레벨이 같고 1대1로만 싸운다. 규칙은 mob/rule/DuelRule.java,
+# 결투장·도전 대화·보상은 duel 모듈. 몸 부품은 tools/pack/art/mob_<이름>.py 가 써 넣는다.
+
+gudrun:
+  name: 구드룬
+  entity: zombie
+  move: stride
+  rank: boss
+  level: [1, 100]
+  weakness: lightning
+  hp: 0.55
+  damage: 0.8
+  scale: 1.0
+  speed: 1.0
+  codex: humanoid
+  color: legendary
+  gold: [0, 0]
+  sounds:
+    hurt: {sound: resona:mob.brigand.hurt, pitch: 0.7, volume: 0.6}
+  boss:
+    arena: 14
+    reset: 6
+    enrage: 480
+    bar: {color: white, overlay: progress}
+    intro: "넘어와 봐. 문은 열려 있으니까."
+    phases:
+      - at: 1.0
+        frames:
+          #<gudrun:frames1>
+          - {cast: mob_body/gudrun_body_rm_cast}
+          - {cast: mob_body/gudrun_head_rm_cast}
+          - {cast: mob_body/gudrun_limbs_rm_cast}
+          - {cast: mob_body/gudrun_sword_rm_cast}
+          #</gudrun:frames1>
+        abilities:
+          - {id: line, type: signature, script: line, cooldown: 9, initial_cooldown: 1, cast: 0.1, length: 6.5, width: 1.3, coefficient: 1.5, knockback: 0.8, priority: 3}
+          - {id: earth_cleave, type: signature, script: cleave, cooldown: 11, initial_cooldown: 5, cast: 0.1, length: 9, width: 1.1, coefficient: 1.2, knockback: 0.5}
+          - {id: hinge, type: signature, script: hinge, cooldown: 7, initial_cooldown: 3, cast: 0.1, radius: 3.4, coefficient: 1.0, knockback: 0.6, range: [0, 5]}
+      - at: 0.5
+        say: "외투가 무거웠나. 벗으니까 좀 낫네."
+        frames:
+          #<gudrun:frames2>
+          - {model: mob_body/gudrun_body_rm_p2, walk: [mob_body/gudrun_body_rm_p2_a, mob_body/gudrun_body_rm_p2, mob_body/gudrun_body_rm_p2_b, mob_body/gudrun_body_rm_p2], attack: mob_body/gudrun_body_rm_p2_atk, cast: mob_body/gudrun_body_rm_p2_cast}
+          - {model: mob_body/gudrun_head_rm_p2, walk: [mob_body/gudrun_head_rm_p2_a, mob_body/gudrun_head_rm_p2, mob_body/gudrun_head_rm_p2_b, mob_body/gudrun_head_rm_p2], attack: mob_body/gudrun_head_rm_p2_atk, cast: mob_body/gudrun_head_rm_p2_cast}
+          - {model: mob_body/gudrun_limbs_rm_p2, walk: [mob_body/gudrun_limbs_rm_p2_a, mob_body/gudrun_limbs_rm_p2, mob_body/gudrun_limbs_rm_p2_b, mob_body/gudrun_limbs_rm_p2], attack: mob_body/gudrun_limbs_rm_p2_atk, cast: mob_body/gudrun_limbs_rm_p2_cast}
+          - {model: mob_body/gudrun_sword_rm_p2, walk: [mob_body/gudrun_sword_rm_p2_a, mob_body/gudrun_sword_rm_p2, mob_body/gudrun_sword_rm_p2_b, mob_body/gudrun_sword_rm_p2], attack: mob_body/gudrun_sword_rm_p2_atk, cast: mob_body/gudrun_sword_rm_p2_cast}
+          #</gudrun:frames2>
+        abilities:
+          - {id: gate_down, type: signature, script: gate, cooldown: 14, initial_cooldown: 3, cast: 0.1, length: 12, width: 1.6, coefficient: 1.5, knockback: 1.0, priority: 2}
+  lore:
+    - "루멘 북문을 서른한 해 지켰다. 문이 부서진 뒤에는 빗장만 챙겨서 나왔다."
+  body:
+    box: 1.0
+    plate_lift: 0.3
+    hide_base: true
+    shadow: 0.5
+    death: none
+    parts:
+      #<gudrun:parts> tools/pack/art/mob_gudrun.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/gudrun_body_rm, at: [-0.0299, 0.8326, 0.1981], scale: 0.8065, walk: [mob_body/gudrun_body_rm_a, mob_body/gudrun_body_rm, mob_body/gudrun_body_rm_b, mob_body/gudrun_body_rm], attack: mob_body/gudrun_body_rm_atk}
+      - {model: mob_body/gudrun_head_rm, at: [0.0147, 1.4087, 0.3107], scale: 0.8065, walk: [mob_body/gudrun_head_rm_a, mob_body/gudrun_head_rm, mob_body/gudrun_head_rm_b, mob_body/gudrun_head_rm], attack: mob_body/gudrun_head_rm_atk}
+      - {model: mob_body/gudrun_limbs_rm, at: [0.0162, 0.8682, 0.1431], scale: 0.8065, walk: [mob_body/gudrun_limbs_rm_a, mob_body/gudrun_limbs_rm, mob_body/gudrun_limbs_rm_b, mob_body/gudrun_limbs_rm], attack: mob_body/gudrun_limbs_rm_atk}
+      - {model: mob_body/gudrun_sword_rm, at: [0.3917, 1.3658, 0.7175], scale: 1.393, walk: [mob_body/gudrun_sword_rm_a, mob_body/gudrun_sword_rm, mob_body/gudrun_sword_rm_b, mob_body/gudrun_sword_rm], attack: mob_body/gudrun_sword_rm_atk}
+      #</gudrun:parts>
+rinomaren:
+  name: 리노 마른
+  entity: zombie
+  move: skitter
+  rank: boss
+  level: [1, 100]
+  weakness: frost
+  hp: 0.5
+  damage: 0.8
+  scale: 1.0
+  speed: 1.2
+  codex: humanoid
+  color: legendary
+  gold: [0, 0]
+  sounds:
+    hurt: {sound: resona:mob.brigand.hurt, pitch: 1.15, volume: 0.6}
+  boss:
+    arena: 14
+    reset: 6
+    enrage: 480
+    bar: {color: white, overlay: progress}
+    intro: "한 발에 얼만 줄 아세요? 안 피하셨으면 좋겠는데."
+    phases:
+      - at: 1.0
+        frames:
+          #<rinomaren:frames1>
+          - {cast: mob_body/rinomaren_body_rm_cast}
+          - {cast: mob_body/rinomaren_head_rm_cast}
+          - {cast: mob_body/rinomaren_limbs_rm_cast}
+          - {cast: mob_body/rinomaren_arms_rm_cast}
+          #</rinomaren:frames1>
+        abilities:
+          - {id: shot, type: signature, script: shot, cooldown: 4, initial_cooldown: 1, cast: 0.1, length: 20, width: 0.5, coefficient: 1.0, range: [5, 24]}
+          - {id: back_shot, type: signature, script: back, cooldown: 9, initial_cooldown: 3, cast: 0.1, length: 16, width: 0.5, count: 3, spread: 36, coefficient: 0.8, range: [0, 7], priority: 2}
+          - {id: snare, type: signature, script: snare, cooldown: 15, initial_cooldown: 6, cast: 0.1, radius: 1.6, count: 2, coefficient: 0.7, effect: {id: slow, seconds: 2}}
+      - at: 0.5
+        say: "됐어요, 화살은. 이쪽이 더 싸거든요."
+        frames:
+          #<rinomaren:frames2>
+          - {model: mob_body/rinomaren_body_rm_p2, walk: [mob_body/rinomaren_body_rm_p2_a, mob_body/rinomaren_body_rm_p2, mob_body/rinomaren_body_rm_p2_b, mob_body/rinomaren_body_rm_p2], attack: mob_body/rinomaren_body_rm_p2_atk, cast: mob_body/rinomaren_body_rm_p2_cast}
+          - {model: mob_body/rinomaren_head_rm_p2, walk: [mob_body/rinomaren_head_rm_p2_a, mob_body/rinomaren_head_rm_p2, mob_body/rinomaren_head_rm_p2_b, mob_body/rinomaren_head_rm_p2], attack: mob_body/rinomaren_head_rm_p2_atk, cast: mob_body/rinomaren_head_rm_p2_cast}
+          - {model: mob_body/rinomaren_limbs_rm_p2, walk: [mob_body/rinomaren_limbs_rm_p2_a, mob_body/rinomaren_limbs_rm_p2, mob_body/rinomaren_limbs_rm_p2_b, mob_body/rinomaren_limbs_rm_p2], attack: mob_body/rinomaren_limbs_rm_p2_atk, cast: mob_body/rinomaren_limbs_rm_p2_cast}
+          - {model: mob_body/rinomaren_arms_rm_p2, walk: [mob_body/rinomaren_arms_rm_p2_a, mob_body/rinomaren_arms_rm_p2, mob_body/rinomaren_arms_rm_p2_b, mob_body/rinomaren_arms_rm_p2], attack: mob_body/rinomaren_arms_rm_p2_atk, cast: mob_body/rinomaren_arms_rm_p2_cast}
+          #</rinomaren:frames2>
+        abilities:
+          - {id: daggers, type: signature, script: daggers, cooldown: 6, initial_cooldown: 1, cast: 0.1, length: 5, width: 0.9, count: 3, coefficient: 0.8, priority: 2}
+  lore:
+    - "밀렵꾼 집안의 막내다. 형들은 다 잡혀갔고, 화살촉 살 돈은 본인이 번다."
+  body:
+    box: 1.0
+    plate_lift: 0.2
+    hide_base: true
+    shadow: 0.5
+    death: none
+    parts:
+      #<rinomaren:parts> tools/pack/art/mob_rinomaren.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/rinomaren_body_rm, at: [-0.1609, 0.9558, 0.0899], scale: 0.8065, walk: [mob_body/rinomaren_body_rm_a, mob_body/rinomaren_body_rm, mob_body/rinomaren_body_rm_b, mob_body/rinomaren_body_rm], attack: mob_body/rinomaren_body_rm_atk}
+      - {model: mob_body/rinomaren_head_rm, at: [-0.0547, 1.2627, 0.1778], scale: 0.8065, walk: [mob_body/rinomaren_head_rm_a, mob_body/rinomaren_head_rm, mob_body/rinomaren_head_rm_b, mob_body/rinomaren_head_rm], attack: mob_body/rinomaren_head_rm_atk}
+      - {model: mob_body/rinomaren_limbs_rm, at: [-0.0127, 0.7937, -0.0225], scale: 0.8065, walk: [mob_body/rinomaren_limbs_rm_a, mob_body/rinomaren_limbs_rm, mob_body/rinomaren_limbs_rm_b, mob_body/rinomaren_limbs_rm], attack: mob_body/rinomaren_limbs_rm_atk}
+      - {model: mob_body/rinomaren_arms_rm, at: [-0.0727, 0.9131, 0.0863], scale: 0.9698, walk: [mob_body/rinomaren_arms_rm_a, mob_body/rinomaren_arms_rm, mob_body/rinomaren_arms_rm_b, mob_body/rinomaren_arms_rm], attack: mob_body/rinomaren_arms_rm_atk}
+      #</rinomaren:parts>
+isolde:
+  name: 이졸데
+  entity: zombie
+  move: stride
+  rank: boss
+  level: [1, 100]
+  weakness: physical
+  hp: 0.5
+  damage: 0.8
+  scale: 1.0
+  speed: 0.9
+  codex: humanoid
+  color: legendary
+  gold: [0, 0]
+  sounds:
+    hurt: {sound: resona:mob.crone.hurt, pitch: 1.25, volume: 0.6}
+  boss:
+    arena: 14
+    reset: 6
+    enrage: 480
+    bar: {color: white, overlay: progress}
+    intro: "첫째 줄부터 읽습니다. 잘 들으세요."
+    phases:
+      - at: 1.0
+        frames:
+          #<isolde:frames1>
+          - {cast: mob_body/isolde_body_rm_cast}
+          - {cast: mob_body/isolde_head_rm_cast}
+          - {cast: mob_body/isolde_limbs_rm_cast}
+          - {cast: mob_body/isolde_staff_rm_cast}
+          - {cast: mob_body/isolde_slates_rm_cast}
+          #</isolde:frames1>
+        abilities:
+          - {id: recite, type: signature, script: recite, cooldown: 5, initial_cooldown: 1, cast: 0.1, length: 16, width: 0.9, radius: 3.0, coefficient: 1.2, priority: 2}
+          - {id: step_back, type: signature, script: blink, cooldown: 12, initial_cooldown: 5, cast: 0.1, radius: 2.8, coefficient: 0.8, range: [0, 4], priority: 3}
+      - at: 0.5
+        say: "안경 없이도 외웁니다. 몇 줄은 건너뛰겠지만요."
+        frames:
+          #<isolde:frames2>
+          - {model: mob_body/isolde_body_rm_p2, walk: [mob_body/isolde_body_rm_p2_a, mob_body/isolde_body_rm_p2, mob_body/isolde_body_rm_p2_b, mob_body/isolde_body_rm_p2], attack: mob_body/isolde_body_rm_p2_atk, cast: mob_body/isolde_body_rm_p2_cast}
+          - {model: mob_body/isolde_head_rm_p2, walk: [mob_body/isolde_head_rm_p2_a, mob_body/isolde_head_rm_p2, mob_body/isolde_head_rm_p2_b, mob_body/isolde_head_rm_p2], attack: mob_body/isolde_head_rm_p2_atk, cast: mob_body/isolde_head_rm_p2_cast}
+          - {model: mob_body/isolde_limbs_rm_p2, walk: [mob_body/isolde_limbs_rm_p2_a, mob_body/isolde_limbs_rm_p2, mob_body/isolde_limbs_rm_p2_b, mob_body/isolde_limbs_rm_p2], attack: mob_body/isolde_limbs_rm_p2_atk, cast: mob_body/isolde_limbs_rm_p2_cast}
+          - {model: mob_body/isolde_staff_rm_p2, walk: [mob_body/isolde_staff_rm_p2_a, mob_body/isolde_staff_rm_p2, mob_body/isolde_staff_rm_p2_b, mob_body/isolde_staff_rm_p2], attack: mob_body/isolde_staff_rm_p2_atk, cast: mob_body/isolde_staff_rm_p2_cast}
+          - {model: mob_body/isolde_slates_rm_p2, walk: [mob_body/isolde_slates_rm_p2_a, mob_body/isolde_slates_rm_p2, mob_body/isolde_slates_rm_p2_b, mob_body/isolde_slates_rm_p2], attack: mob_body/isolde_slates_rm_p2_atk, cast: mob_body/isolde_slates_rm_p2_cast}
+          #</isolde:frames2>
+        abilities:
+          - {id: two_lines, type: signature, script: two, cooldown: 16, initial_cooldown: 4, cast: 0.1, length: 16, width: 0.9, radius: 3.0, coefficient: 1.1, priority: 3}
+  lore:
+    - "학교에서는 수업이 너무 정직하다고 쫓겨났다. 시험 문제를 미리 알려 준 게 잘못이라고 한다."
+  body:
+    box: 1.0
+    plate_lift: 0.35
+    hide_base: true
+    shadow: 0.5
+    death: none
+    parts:
+      #<isolde:parts> tools/pack/art/mob_isolde.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/isolde_body_rm, at: [-0.0168, 0.5844, 0.1001], scale: 0.8065, walk: [mob_body/isolde_body_rm_a, mob_body/isolde_body_rm, mob_body/isolde_body_rm_b, mob_body/isolde_body_rm], attack: mob_body/isolde_body_rm_atk}
+      - {model: mob_body/isolde_head_rm, at: [-0.0137, 1.2691, 0.2329], scale: 0.8065, walk: [mob_body/isolde_head_rm_a, mob_body/isolde_head_rm, mob_body/isolde_head_rm_b, mob_body/isolde_head_rm], attack: mob_body/isolde_head_rm_atk}
+      - {model: mob_body/isolde_limbs_rm, at: [-0.007, 0.6787, 0.1102], scale: 0.8065, walk: [mob_body/isolde_limbs_rm_a, mob_body/isolde_limbs_rm, mob_body/isolde_limbs_rm_b, mob_body/isolde_limbs_rm], attack: mob_body/isolde_limbs_rm_atk}
+      - {model: mob_body/isolde_staff_rm, at: [-0.1045, 0.9514, 0.3192], scale: 1.1033, walk: [mob_body/isolde_staff_rm_a, mob_body/isolde_staff_rm, mob_body/isolde_staff_rm_b, mob_body/isolde_staff_rm], attack: mob_body/isolde_staff_rm_atk}
+      - {model: mob_body/isolde_slates_rm, at: [-0.2446, 1.2645, 0.479], scale: 0.8065, walk: [mob_body/isolde_slates_rm_a, mob_body/isolde_slates_rm, mob_body/isolde_slates_rm_b, mob_body/isolde_slates_rm], attack: mob_body/isolde_slates_rm_atk}
+      #</isolde:parts>
+ottma:
+  name: 수사 오트마
+  entity: zombie
+  move: lumber
+  rank: boss
+  level: [1, 100]
+  weakness: void
+  hp: 0.62
+  damage: 0.8
+  scale: 1.0
+  speed: 0.85
+  codex: humanoid
+  color: legendary
+  gold: [0, 0]
+  sounds:
+    hurt: {sound: resona:mob.toad.hurt, pitch: 0.7, volume: 0.6}
+  boss:
+    arena: 14
+    reset: 6
+    enrage: 480
+    bar: {color: white, overlay: progress}
+    intro: "어? 뭐라고? …싸우자고? 그래, 그래."
+    phases:
+      - at: 1.0
+        frames:
+          #<ottma:frames1>
+          - {cast: mob_body/ottma_body_rm_cast}
+          - {cast: mob_body/ottma_head_rm_cast}
+          - {cast: mob_body/ottma_limbs_rm_cast}
+          - {cast: mob_body/ottma_held_rm_cast}
+          #</ottma:frames1>
+        abilities:
+          - {id: three_tolls, type: signature, script: tolls, cooldown: 20, initial_cooldown: 7, cast: 0.1, radius: 5.0, count: 3, coefficient: 0.9, heal: 0.05, element: holy, priority: 3}
+          - {id: swing_round, type: signature, script: swing, cooldown: 7, cast: 0.1, radius: 4.2, coefficient: 1.2, knockback: 1.0, range: [0, 6]}
+          - {id: handbell, type: signature, script: ring, cooldown: 11, initial_cooldown: 4, cast: 0.1, radius: 9.0, coefficient: 0.9, element: holy}
+      - at: 0.5
+        say: "아이고, 덥다. 잠깐만. …됐다."
+        frames:
+          #<ottma:frames2>
+          - {model: mob_body/ottma_body_rm_p2, walk: [mob_body/ottma_body_rm_p2_a, mob_body/ottma_body_rm_p2, mob_body/ottma_body_rm_p2_b, mob_body/ottma_body_rm_p2], attack: mob_body/ottma_body_rm_p2_atk, cast: mob_body/ottma_body_rm_p2_cast}
+          - {model: mob_body/ottma_head_rm_p2, walk: [mob_body/ottma_head_rm_p2_a, mob_body/ottma_head_rm_p2, mob_body/ottma_head_rm_p2_b, mob_body/ottma_head_rm_p2], attack: mob_body/ottma_head_rm_p2_atk, cast: mob_body/ottma_head_rm_p2_cast}
+          - {model: mob_body/ottma_limbs_rm_p2, walk: [mob_body/ottma_limbs_rm_p2_a, mob_body/ottma_limbs_rm_p2, mob_body/ottma_limbs_rm_p2_b, mob_body/ottma_limbs_rm_p2], attack: mob_body/ottma_limbs_rm_p2_atk, cast: mob_body/ottma_limbs_rm_p2_cast}
+          - {model: mob_body/ottma_held_rm_p2, walk: [mob_body/ottma_held_rm_p2_a, mob_body/ottma_held_rm_p2, mob_body/ottma_held_rm_p2_b, mob_body/ottma_held_rm_p2], attack: mob_body/ottma_held_rm_p2_atk, cast: mob_body/ottma_held_rm_p2_cast}
+          #</ottma:frames2>
+        abilities:
+          - {id: big_bell, type: signature, script: slam, cooldown: 12, initial_cooldown: 3, cast: 0.1, radius: 3.6, count: 3, coefficient: 1.3, knockback: 0.8, priority: 2}
+  lore:
+    - "늪의 예배당에서 사십 년 동안 종을 쳤다. 종이 가라앉은 것도 며칠 지나서야 알았다."
+  body:
+    box: 1.0
+    plate_lift: 0.3
+    hide_base: true
+    shadow: 0.5
+    death: none
+    parts:
+      #<ottma:parts> tools/pack/art/mob_ottma.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/ottma_body_rm, at: [-0.016, 0.77, 0.1263], scale: 0.8065, walk: [mob_body/ottma_body_rm_a, mob_body/ottma_body_rm, mob_body/ottma_body_rm_b, mob_body/ottma_body_rm], attack: mob_body/ottma_body_rm_atk}
+      - {model: mob_body/ottma_head_rm, at: [0.042, 1.4165, 0.3517], scale: 0.8065, walk: [mob_body/ottma_head_rm_a, mob_body/ottma_head_rm, mob_body/ottma_head_rm_b, mob_body/ottma_head_rm], attack: mob_body/ottma_head_rm_atk}
+      - {model: mob_body/ottma_limbs_rm, at: [-0.0036, 0.9919, 0.0184], scale: 0.8065, walk: [mob_body/ottma_limbs_rm_a, mob_body/ottma_limbs_rm, mob_body/ottma_limbs_rm_b, mob_body/ottma_limbs_rm], attack: mob_body/ottma_limbs_rm_atk}
+      - {model: mob_body/ottma_held_rm, at: [0.3664, 0.9401, 0.5089], scale: 0.8864, walk: [mob_body/ottma_held_rm_a, mob_body/ottma_held_rm, mob_body/ottma_held_rm_b, mob_body/ottma_held_rm], attack: mob_body/ottma_held_rm_atk}
+      #</ottma:parts>
+camillo:
+  name: 카밀로
+  entity: zombie
+  move: stride
+  rank: boss
+  level: [1, 100]
+  weakness: holy
+  hp: 0.56
+  damage: 0.8
+  scale: 1.0
+  speed: 1.0
+  codex: humanoid
+  color: legendary
+  gold: [0, 0]
+  sounds:
+    hurt: {sound: resona:mob.brigand.hurt, pitch: 0.85, volume: 0.6}
+  boss:
+    arena: 14
+    reset: 6
+    enrage: 480
+    bar: {color: white, overlay: progress}
+    intro: "가만있어. 금방 끌어다 줄게."
+    phases:
+      - at: 1.0
+        frames:
+          #<camillo:frames1>
+          - {cast: mob_body/camillo_body_rm_cast}
+          - {cast: mob_body/camillo_head_rm_cast}
+          - {cast: mob_body/camillo_limbs_rm_cast}
+          - {cast: mob_body/camillo_chain_rm_cast}
+          #</camillo:frames1>
+        abilities:
+          - {id: haul, type: signature, script: haul, cooldown: 10, initial_cooldown: 2, cast: 0.1, length: 13, width: 0.8, coefficient: 0.7, range: [4, 14], priority: 2}
+          - {id: chain_round, type: signature, script: round, cooldown: 9, initial_cooldown: 4, cast: 0.1, radius: 7.0, coefficient: 1.3, knockback: 0.4}
+          - {id: anchor, type: signature, script: anchor, cooldown: 6, cast: 0.1, radius: 2.8, coefficient: 0.8, knockback: 1.6, range: [0, 4]}
+      - at: 0.5
+        say: "한 손으로는 안 되겠네. 다 풀어야지."
+        frames:
+          #<camillo:frames2>
+          - {model: mob_body/camillo_body_rm_p2, walk: [mob_body/camillo_body_rm_p2_a, mob_body/camillo_body_rm_p2, mob_body/camillo_body_rm_p2_b, mob_body/camillo_body_rm_p2], attack: mob_body/camillo_body_rm_p2_atk, cast: mob_body/camillo_body_rm_p2_cast}
+          - {model: mob_body/camillo_head_rm_p2, walk: [mob_body/camillo_head_rm_p2_a, mob_body/camillo_head_rm_p2, mob_body/camillo_head_rm_p2_b, mob_body/camillo_head_rm_p2], attack: mob_body/camillo_head_rm_p2_atk, cast: mob_body/camillo_head_rm_p2_cast}
+          - {model: mob_body/camillo_limbs_rm_p2, walk: [mob_body/camillo_limbs_rm_p2_a, mob_body/camillo_limbs_rm_p2, mob_body/camillo_limbs_rm_p2_b, mob_body/camillo_limbs_rm_p2], attack: mob_body/camillo_limbs_rm_p2_atk, cast: mob_body/camillo_limbs_rm_p2_cast}
+          - {model: mob_body/camillo_chain_rm_p2, walk: [mob_body/camillo_chain_rm_p2_a, mob_body/camillo_chain_rm_p2, mob_body/camillo_chain_rm_p2_b, mob_body/camillo_chain_rm_p2], attack: mob_body/camillo_chain_rm_p2_atk, cast: mob_body/camillo_chain_rm_p2_cast}
+          #</camillo:frames2>
+        abilities:
+          - {id: both_hands, type: signature, script: both, cooldown: 15, initial_cooldown: 3, cast: 0.1, radius: 8.0, count: 3, coefficient: 1.1, knockback: 0.4, priority: 3}
+  lore:
+    - "배가 다 가라앉은 나루에서 아직도 닻줄을 감는다. 배는 다시 오는 거라고 한다."
+  body:
+    box: 1.0
+    plate_lift: 0.3
+    hide_base: true
+    shadow: 0.5
+    death: none
+    parts:
+      #<camillo:parts> tools/pack/art/mob_camillo.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/camillo_body_rm, at: [0.0066, 0.8223, 0.1508], scale: 0.8065, walk: [mob_body/camillo_body_rm_a, mob_body/camillo_body_rm, mob_body/camillo_body_rm_b, mob_body/camillo_body_rm], attack: mob_body/camillo_body_rm_atk}
+      - {model: mob_body/camillo_head_rm, at: [-0.0618, 1.28, 0.3131], scale: 0.8065, walk: [mob_body/camillo_head_rm_a, mob_body/camillo_head_rm, mob_body/camillo_head_rm_b, mob_body/camillo_head_rm], attack: mob_body/camillo_head_rm_atk}
+      - {model: mob_body/camillo_limbs_rm, at: [-0.0358, 0.9282, 0.1967], scale: 0.8065, walk: [mob_body/camillo_limbs_rm_a, mob_body/camillo_limbs_rm, mob_body/camillo_limbs_rm_b, mob_body/camillo_limbs_rm], attack: mob_body/camillo_limbs_rm_atk}
+      - {model: mob_body/camillo_chain_rm, at: [-0.101, 1.115, 0.9169], scale: 1.2861, walk: [mob_body/camillo_chain_rm_a, mob_body/camillo_chain_rm, mob_body/camillo_chain_rm_b, mob_body/camillo_chain_rm], attack: mob_body/camillo_chain_rm_atk}
+      #</camillo:parts>
+ransha:
+  name: 란샤
+  entity: zombie
+  move: prowl
+  rank: boss
+  level: [1, 100]
+  weakness: fire
+  hp: 0.5
+  damage: 0.8
+  scale: 1.0
+  speed: 1.25
+  codex: humanoid
+  color: legendary
+  gold: [0, 0]
+  sounds:
+    hurt: {sound: resona:mob.whisper.hurt, pitch: 1.2, volume: 0.6}
+  boss:
+    arena: 14
+    reset: 6
+    enrage: 480
+    bar: {color: white, overlay: progress}
+    intro: "방금 그 발, 다시 해 봐. 마음에 들었어."
+    phases:
+      - at: 1.0
+        frames:
+          #<ransha:frames1>
+          - {cast: mob_body/ransha_body_rm_cast}
+          - {cast: mob_body/ransha_head_rm_cast}
+          - {cast: mob_body/ransha_limbs_rm_cast}
+          - {cast: mob_body/ransha_fans_rm_cast}
+          #</ransha:frames1>
+        abilities:
+          - {id: echo_step, type: signature, script: echo, cooldown: 4, initial_cooldown: 2, cast: 0.1, length: 6, width: 1.2, coefficient: 1.0, priority: 3}
+          - {id: fan_turn, type: signature, script: turn, cooldown: 8, initial_cooldown: 4, cast: 0.1, radius: 3.6, coefficient: 1.0, range: [0, 5]}
+          - {id: thrown_fan, type: signature, script: throw, cooldown: 11, initial_cooldown: 6, cast: 0.1, length: 13, width: 0.9, coefficient: 0.9, range: [4, 16]}
+      - at: 0.5
+        say: "가면에 금 갔네. 괜찮아, 이제 잘 보인다."
+        frames:
+          #<ransha:frames2>
+          - {model: mob_body/ransha_body_rm_p2, walk: [mob_body/ransha_body_rm_p2_a, mob_body/ransha_body_rm_p2, mob_body/ransha_body_rm_p2_b, mob_body/ransha_body_rm_p2], attack: mob_body/ransha_body_rm_p2_atk, cast: mob_body/ransha_body_rm_p2_cast}
+          - {model: mob_body/ransha_head_rm_p2, walk: [mob_body/ransha_head_rm_p2_a, mob_body/ransha_head_rm_p2, mob_body/ransha_head_rm_p2_b, mob_body/ransha_head_rm_p2], attack: mob_body/ransha_head_rm_p2_atk, cast: mob_body/ransha_head_rm_p2_cast}
+          - {model: mob_body/ransha_limbs_rm_p2, walk: [mob_body/ransha_limbs_rm_p2_a, mob_body/ransha_limbs_rm_p2, mob_body/ransha_limbs_rm_p2_b, mob_body/ransha_limbs_rm_p2], attack: mob_body/ransha_limbs_rm_p2_atk, cast: mob_body/ransha_limbs_rm_p2_cast}
+          - {model: mob_body/ransha_fans_rm_p2, walk: [mob_body/ransha_fans_rm_p2_a, mob_body/ransha_fans_rm_p2, mob_body/ransha_fans_rm_p2_b, mob_body/ransha_fans_rm_p2], attack: mob_body/ransha_fans_rm_p2_atk, cast: mob_body/ransha_fans_rm_p2_cast}
+          #</ransha:frames2>
+        abilities:
+          - {id: red_steps, type: signature, script: steps, cooldown: 14, initial_cooldown: 3, cast: 0.1, length: 7, width: 1.0, count: 5, coefficient: 0.8, priority: 4}
+  lore:
+    - "가면을 왜 쓰냐고 물으면 매번 다르게 대답한다. 지금까지 들은 것 중에는 잃어버린 내기 때문이라는 말이 제일 그럴듯하다."
+  body:
+    box: 1.0
+    plate_lift: 0.2
+    hide_base: true
+    shadow: 0.5
+    death: none
+    parts:
+      #<ransha:parts> tools/pack/art/mob_ransha.py 가 쓴다. 손으로 고치지 않는다
+      - {model: mob_body/ransha_body_rm, at: [0.0528, 0.648, 0.161], scale: 0.8065, walk: [mob_body/ransha_body_rm_a, mob_body/ransha_body_rm, mob_body/ransha_body_rm_b, mob_body/ransha_body_rm], attack: mob_body/ransha_body_rm_atk}
+      - {model: mob_body/ransha_head_rm, at: [0.0085, 1.1457, 0.2396], scale: 0.8065, walk: [mob_body/ransha_head_rm_a, mob_body/ransha_head_rm, mob_body/ransha_head_rm_b, mob_body/ransha_head_rm], attack: mob_body/ransha_head_rm_atk}
+      - {model: mob_body/ransha_limbs_rm, at: [0.0157, 0.82, 0.0822], scale: 0.8065, walk: [mob_body/ransha_limbs_rm_a, mob_body/ransha_limbs_rm, mob_body/ransha_limbs_rm_b, mob_body/ransha_limbs_rm], attack: mob_body/ransha_limbs_rm_atk}
+      - {model: mob_body/ransha_fans_rm, at: [0.0043, 1.0604, 0.2452], scale: 0.8065, walk: [mob_body/ransha_fans_rm_a, mob_body/ransha_fans_rm, mob_body/ransha_fans_rm_b, mob_body/ransha_fans_rm], attack: mob_body/ransha_fans_rm_atk}
+      #</ransha:parts>

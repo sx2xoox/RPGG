@@ -1,0 +1,32 @@
+# nailback_ball (tools/pack/art/mob_ball.py). Generated.
+items:
+  mob_body/nailback_ball_rm:
+    type: model
+    model: mob_body/nailback_ball_rm
+    textures: {"0": {png: item/mob_body/nailback_ball_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/nailback_ball_rm_r1:
+    type: model
+    model: mob_body/nailback_ball_rm_r1
+    textures: {"0": {png: item/mob_body/nailback_ball_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/nailback_ball_rm_r2:
+    type: model
+    model: mob_body/nailback_ball_rm_r2
+    textures: {"0": {png: item/mob_body/nailback_ball_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/nailback_ball_rm_r3:
+    type: model
+    model: mob_body/nailback_ball_rm_r3
+    textures: {"0": {png: item/mob_body/nailback_ball_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/nailback_ball_rm_r4:
+    type: model
+    model: mob_body/nailback_ball_rm_r4
+    textures: {"0": {png: item/mob_body/nailback_ball_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
+  mob_body/nailback_ball_rm_r5:
+    type: model
+    model: mob_body/nailback_ball_rm_r5
+    textures: {"0": {png: item/mob_body/nailback_ball_rm.png}}
+    tints: [{type: "minecraft:custom_model_data", index: 0, default: 16777215}]
