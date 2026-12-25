@@ -165,6 +165,7 @@ beam light_hanging light_chain light_wall light_block brazier seal boss_seal doo
 선택: `wall_panel panel_light deco_corner deco_floor deco_ceiling rug puzzle(정확히 4색) exit chest`.
 방향 역할(`stairs slab light_wall seal boss_seal chest`)은 상태 없이 적는다(코드가 facing/half/type 부여).
 `seal`/`boss_seal` 이 `_bars`·`_pane` 이면 벽 방향 연결 상태를 붙인다.
+수호자 방은 보이지 않는 `light` 블록(높이 3, 2칸 간격, 반지름 17)으로 싸우는 바닥을 고르게 밝힌다(`RiftBuilderTest.guardianArenaIsLit`: 단상 11, 둘레 10 이상).
 
 ### `content/rift_modifiers/*.yml`
 ```yaml

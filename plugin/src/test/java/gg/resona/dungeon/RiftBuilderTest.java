@@ -72,7 +72,8 @@ class RiftBuilderTest {
                 double d = Math.hypot(dx, dz);
                 if (r.type() != RoomType.BOSS || d < 6 || d > 13.5) continue;
                 for (int y = 1; y <= 6; y++) {                       // the ring the guardian walks is free
-                    assertEquals(null, plan.get(r.cx() + dx, y, r.cz() + dz), c + " guardian ring at " + dx + "," + y + "," + dz);
+                    String b = plan.get(r.cx() + dx, y, r.cz() + dz);  // an invisible light block stops nobody
+                    assertTrue(b == null || b.startsWith("light["), c + " guardian ring at " + dx + "," + y + "," + dz + ": " + b);
                 }
             }
         }
@@ -128,8 +129,8 @@ class RiftBuilderTest {
                 }
             }
             System.out.println("light " + t.id() + " dais " + dais + " ring " + ring);
-            assertTrue(dais >= 7, t.id() + " dais light " + dais);
-            assertTrue(ring >= 5, t.id() + " ring light " + ring);
+            assertTrue(dais >= 11, t.id() + " dais light " + dais);
+            assertTrue(ring >= 10, t.id() + " ring light " + ring);
         }
     }
 
@@ -138,7 +139,7 @@ class RiftBuilderTest {
         if (b.contains("soul_") && !b.contains("sand") && !b.contains("soil") || b.equals("crying_obsidian")) return 10;
         if (b.contains("copper_bulb")) return b.contains("oxidized") ? 4 : b.contains("weathered") ? 8 : b.contains("exposed") ? 12 : 15;
         if (b.endsWith("torch")) return 14;
-        return b.endsWith("froglight") || b.endsWith("lantern") || b.equals("shroomlight") || b.endsWith("campfire") || b.equals("glowstone") ? 15 : 0;
+        return b.endsWith("froglight") || b.endsWith("lantern") || b.equals("shroomlight") || b.endsWith("campfire") || b.equals("glowstone") || b.equals("light") ? 15 : 0;
     }
 
     /** Vanilla block light of one room. Everything built except lamps, chains and slabs counts as solid. */

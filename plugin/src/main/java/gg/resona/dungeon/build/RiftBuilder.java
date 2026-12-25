@@ -31,6 +31,9 @@ import static gg.resona.dungeon.content.StyleRole.*;
  */
 public final class RiftBuilder {
 
+    /** An invisible light source: nothing collides with it. */
+    private static final String FILL_LIGHT = "light[level=15]";
+
     private final RiftLayout layout;
     private final ThemeStyle style;
     private final BlockSink out;
@@ -709,6 +712,12 @@ public final class RiftBuilder {
             if (d >= 5.5 && d < 6.5 || d >= 10.5 && d < 11.5 || d >= 15.5 && d < 16.5 || d >= half - 0.5 && d < half + 0.5) return FLOOR_ACCENT;
             return Math.floorMod((int) Math.floor(d / 2.5), 2) == 0 ? FLOOR : FLOOR_ALT;
         });
+        // unseen fill light over the whole fighting floor, so a dark theme stays readable; what is built later wins
+        for (int dx = -16; dx <= 16; dx += 2) {
+            for (int dz = -16; dz <= 16; dz += 2) {
+                if (Math.hypot(dx, dz) <= 17) put(r.cx() + dx, 3, r.cz() + dz, FILL_LIGHT);
+            }
+        }
         // dais: raised disc and a slab step around it
         for (int dx = -6; dx <= 6; dx++) {
             for (int dz = -6; dz <= 6; dz++) {

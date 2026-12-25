@@ -187,6 +187,7 @@ public final class MobEngine implements CombatantResolver {
         // Rig parts and the nameplate ride as passengers; without RETAIN_PASSENGERS Paper refuses the teleport.
         if (!m.entity.teleport(dest, io.papermc.paper.entity.TeleportFlag.EntityState.RETAIN_PASSENGERS)) return;
         m.entity.setFallDistance(0);
+        bodies.teleported(m);
         rt.registry.reindex(m);
     }
 

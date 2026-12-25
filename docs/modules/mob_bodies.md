@@ -215,6 +215,7 @@ plague_toad:
 승객 높이(`attach`)는 첫 틱에 `display.y − base.y` 로 재서 쓴다(크기·종마다 다르다).
 이름표(`Nameplates`)도 승객이라 순서는 상관없지만 리그 키가 이름표를 덮지 않게 `plate_lift` 를 `ActiveMob.plateLift` 에 더한다.
 탈것·승객 몬스터(`mount`/`passengers`)에도 리그가 붙는다 — 탈것의 승객 높이를 쓰는 리그는 탑승자 승객이 늘어도 영향이 없다(디스플레이 승객은 탑승 순서 밖).
+순간이동은 거리와 상관없이 승객 파트의 회전을 도착 방향으로 바꾼다. 리그가 `teleported`와 매 틱 `straighten`으로 0으로 되돌린다(안 하면 몸 전체가 비스듬히 틀어진다).
 
 ### 4.3 기다리는 배치가 미리 할 수 있는 것
 생성기, 스프라이트·모델·텍스처, `resourcepack/{items,equipment}/mob_bodies_<n>.yml`, 미리보기 시트, `build.py --strict`.

@@ -392,14 +392,13 @@ public final class BodyRigs {
         boolean jumped = r.last != null && (!sameWorld || moved > JUMP_BLOCKS);
         r.last = now;
         boolean attacking = tick < r.attackUntil || r.m.cast != null;
+        straighten(r);
         if (jumped) {
-            // a teleport (ours or a blink ability) hands the riding parts the destination's yaw as their own
-            // rotation; on top of the transform's heading that turns the body twice and skews it
-            for (Slot sl : r.parts) if (sl.d.isValid()) sl.d.setRotation(0, 0);
             moved = 0;
-        } else if (moved > 0.05 && !attacking && !r.in.gait.flies()) {
+            dy = 0;
+        } else if (moved > 0.05 && !attacking && !r.in.gait.flies() && e.isOnGround() && tick >= r.hurtUntil) {
             // kiting and other backward moves keep the base looking at its target: the rig turns to where it walks
-            // instead of moonwalking with a walk cycle
+            // instead of moonwalking with a walk cycle (a backward leap or a knockback keeps its facing)
             float moveYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
             if (Math.abs(BodyMath.wrap(moveYaw - yaw)) > 100f) yaw = moveYaw;
         }
@@ -443,7 +442,7 @@ public final class BodyRigs {
         in.cycle = r.cycle;
         in.speed = r.moving || flying ? r.speed : 0;
         in.rise = dy;
-        in.turn = turn;
+        in.turn = jumped ? 0 : turn; // facing another way after a blink is no banked curve
         in.grounded = !air;
         in.clock = gg.resona.mob.runtime.MobRuntime.now() + (r.m.uuid.hashCode() & 31);
         in.lands = (int) (r.attackLands - r.attackStart);
@@ -490,6 +489,22 @@ public final class BodyRigs {
         r.yaw = heading;
         r.pose = pose;
         return sent + send(r, jumped ? 0 : !changed ? r.spinPeriod : lively ? 3 : 9);
+    }
+
+    /**
+     * Any teleport hands the riding parts the destination's yaw and pitch as their own rotation, however short it was;
+     * on top of the transform's heading that turns the body twice and skews it.
+     */
+    private static void straighten(Rig r) {
+        for (Slot sl : r.parts) {
+            if (sl.d.isValid() && (sl.d.getYaw() != 0 || sl.d.getPitch() != 0)) sl.d.setRotation(0, 0);
+        }
+    }
+
+    /** The mob was just teleported: rights its parts before the client is told about the move. */
+    public void teleported(ActiveMob m) {
+        Rig r = rigs.get(m.uuid);
+        if (r != null) straighten(r);
     }
 
     /** Float amplitude now: a boss phase may start (or stop) hovering ({@code boss.phases[].bob}). */

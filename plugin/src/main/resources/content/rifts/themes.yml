@@ -252,7 +252,7 @@ void_cathedral:
     light_hanging: ["soul_lantern[hanging=true]"]
     light_chain: ["iron_chain"]
     light_wall: ["soul_wall_torch"]
-    light_block: ["pearlescent_froglight"]
+    light_block: ["crying_obsidian"]
     brazier: ["soul_campfire[lit=true,signal_fire=false]"]
     seal: ["iron_bars"]
     boss_seal: ["purple_stained_glass_pane"]
