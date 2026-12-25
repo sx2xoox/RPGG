@@ -35,7 +35,7 @@ final class BellBurrow extends Lair {
                 else if (u > 0.93 && s > 0.6) d.hang(x, z, 2, BlockSpec.of("PACKED_ICE"), BlockSpec.of("ICE"));
             }
         }
-        d.glow(7, 8);
+        d.glow(6, 11);
         // the nest: sticks and stolen cloth against the far wall
         for (int x = cx - 5; x <= cx + 5; x++) {
             for (int z = cz - 17; z <= cz - 11; z++) {

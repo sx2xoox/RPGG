@@ -148,6 +148,7 @@ mira:
   gestures: {swing: [40, 90], glance: true, nod: true}
   scale: 1.0                    # 0.5–1.5 (아이는 0.72~0.85)
   left_handed: false
+  body: gudrun                  # 생략 가능: 스킨 대신 이 몬스터의 몸을 입는다(결투가). 자리 비우기는 NpcService.away
   portrait: mira                # screen.portrait.<id>, 생략 = npc id
   dialogue: mira
   voice:                        # 대화하는 NPC 필수 (WRITING.md §4). register, wants 필수

@@ -131,6 +131,8 @@ public record MobConfig(
 
         List<RegionBossEntry> dens = new ArrayList<>();
         ConfigurationSection rb = y.getConfigurationSection("region-bosses.dens");
+        // a server whose file is older than the dens (edited, so kept) still has them
+        if ((rb == null || rb.getKeys(false).isEmpty()) && y.getDefaults() != null) rb = y.getDefaults().getConfigurationSection("region-bosses.dens");
         if (rb != null) for (String mob : rb.getKeys(false)) dens.add(new RegionBossEntry(mob, rb.getString(mob, "")));
         RegionBossSettings region = new RegionBossSettings(
                 (int) clamp(y.getInt("region-bosses.respawn-minutes", 30), 1, 1440),

@@ -622,3 +622,12 @@ KEEP 8종: `echo_rat`, `echo_rat_white`, `prism_scorpion`, `prism_scorpion_dusk`
 
 ### 10.22 벨카르의 손과 조각 (`mob_velkar.py`, `mob_props.py`)
 - 1단계에 손이 떠나 있는 동안 왕은 손 없는 몸(`velkar_handless`, 같은 부품에서 손만 뺌)을 입는다. 손은 물건 `prop_king_hand_r/l`, 박힌 손을 때리는 자리는 보이지 않는 몸 `velkar_hand` 이다. 2단계의 박힌 종 조각은 `prop_bell_shard`.
+
+## 11. 지역 보스와 결투가의 몸 (2026-12-25)
+순서와 마무리는 §9–10 과 같다. 시안은 `docs/concepts/REGION_BOSS_BRIEFS.md`, 싸움과 자리는 `docs/modules/region_bosses.md`.
+
+- 밭갈이(`mob_plowbadger.py`): 쟁기날을 문 오소리. 못등(`mob_nailback.py`): 고철 네 묶음이 따로 떨어지는 부품이고 다 떨어지면 맨몸
+  `nailback_bare`, 구를 때는 `nailback_ball`. 빈 그림자(`mob_emptyshadow.py`): 유리 짐승, 숨을 때 몸을 감추고 그림자만 남긴다.
+- 소리 줍는 부엉이(`mob_soundowl.py`): 눈 없는 올빼미, 훔친 방울은 물건 `prop_lure_bell`. 식은 숯(`mob_coldember.py`): 젖은 몸과 마른 몸은 같은 조각에 빛만 다르다.
+- 여분의 다리(`mob_spareleg.py`): 머리와 마디. 마디는 저마다 몬스터지만 피는 하나다. 밑구름(`mob_undercloud.py`): 등에 박힌 첨탑이 따로 빠진다.
+- 결투가 여섯(`mob_<이름>.py`): 사람 크기. 손에 든 것은 부품이라 초상(`duelist_portraits.py`)에서는 뺀다.

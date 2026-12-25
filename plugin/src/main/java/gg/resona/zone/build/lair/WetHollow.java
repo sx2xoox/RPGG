@@ -40,7 +40,7 @@ final class WetHollow extends Lair {
                 else if (u < 0.07) d.hang(x, z, 1, BlockSpec.of("SEA_LANTERN"), BlockSpec.of("SEA_LANTERN"));
             }
         }
-        d.glow(7, 9);
+        d.glow(6, 13);
         // windows: slits too narrow to leave by, with sky behind them
         for (int i = 0; i < 9; i++) {
             double a = Math.toRadians(60 + 27 * i);

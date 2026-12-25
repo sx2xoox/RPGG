@@ -23,7 +23,7 @@ abstract class Lair implements SitePlanner {
 
     @Override
     public int version() {
-        return 1;
+        return 2;
     }
 
     /** After every landmark and arena. */

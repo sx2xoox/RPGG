@@ -517,6 +517,7 @@ spareleg_seg:
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  nameplate: false                     # 피가 하나라 이름표도 머리에만
   sounds:
     ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
     hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
@@ -539,6 +540,7 @@ spareleg_bare:
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  nameplate: false                     # 피가 하나라 이름표도 머리에만
   sounds:
     ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
     hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
@@ -561,6 +563,7 @@ spareleg_torn:
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  nameplate: false                     # 피가 하나라 이름표도 머리에만
   sounds:
     ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
     hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}
@@ -583,6 +586,7 @@ spareleg_tail:
   level: [1, 100]
   scale: 1.0
   hp: 1.0
+  nameplate: false                     # 피가 하나라 이름표도 머리에만
   sounds:
     ambient: {sound: resona:mob.chitin.ambient, pitch: 0.6, volume: 2.0}
     hurt: {sound: resona:mob.chitin.hurt, pitch: 0.6}

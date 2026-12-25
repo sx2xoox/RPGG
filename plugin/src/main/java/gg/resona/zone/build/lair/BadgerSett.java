@@ -47,7 +47,7 @@ final class BadgerSett extends Lair {
             String m = junk[i % junk.length];
             plan.set(x, d.floor + 1, z, m.equals("BARREL") ? BlockSpec.of(m, "facing=east,open=true") : m.equals("OAK_FENCE") ? BlockSpec.of(m) : BlockSpec.of(m, i % 2 == 0 ? "axis=x" : "axis=z"));
         }
-        d.glow(7, 9);
+        d.glow(6, 13);
         field(plan, g, d, cx, cz, salt, end);
         d.anchors(end[0], end[2], Math.hypot(end[0] - cx, end[2] - cz) + 3);
         return plan;

@@ -38,7 +38,7 @@ final class CinderDen extends Lair {
                 if (x < cx && s > 0.88 && u > 0.85) plan.set(x, d.floor + 1, z, BlockSpec.of(u > 0.93 ? "MUD" : "BROWN_MUSHROOM"));
             }
         }
-        d.glow(7, 8);
+        d.glow(6, 13);
         // a pool before the door that never cools
         int px = end[0] + 7, pz = end[2] - 5;
         for (int x = px - 4; x <= px + 4; x++) {
