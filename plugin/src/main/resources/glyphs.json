@@ -16541,6 +16541,13 @@
       "height": 15,
       "ascent": 10
     },
+    "hud.compass.world_boss": {
+      "font": "resona:hud",
+      "char": "\ue040",
+      "width": 12,
+      "height": 15,
+      "ascent": 10
+    },
     "hud.dialogue.box.l": {
       "font": "resona:hud_dialogue",
       "char": "\ue000",
@@ -16858,2912 +16865,2912 @@
     },
     "hud.font.0": {
       "font": "resona:hud",
-      "char": "\ue040",
+      "char": "\ue041",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.0@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue040",
+      "char": "\ue041",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.0@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue040",
+      "char": "\ue041",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.0@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue040",
+      "char": "\ue041",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.0@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue040",
+      "char": "\ue041",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.1": {
       "font": "resona:hud",
-      "char": "\ue041",
+      "char": "\ue042",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.1@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue041",
+      "char": "\ue042",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.1@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue041",
+      "char": "\ue042",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.1@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue041",
+      "char": "\ue042",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.1@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue041",
+      "char": "\ue042",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.2": {
       "font": "resona:hud",
-      "char": "\ue042",
+      "char": "\ue043",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.2@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue042",
+      "char": "\ue043",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.2@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue042",
+      "char": "\ue043",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.2@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue042",
+      "char": "\ue043",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.2@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue042",
+      "char": "\ue043",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.3": {
       "font": "resona:hud",
-      "char": "\ue043",
+      "char": "\ue044",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.3@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue043",
+      "char": "\ue044",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.3@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue043",
+      "char": "\ue044",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.3@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue043",
+      "char": "\ue044",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.3@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue043",
+      "char": "\ue044",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.4": {
       "font": "resona:hud",
-      "char": "\ue044",
+      "char": "\ue045",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.4@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue044",
+      "char": "\ue045",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.4@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue044",
+      "char": "\ue045",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.4@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue044",
+      "char": "\ue045",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.4@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue044",
+      "char": "\ue045",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.5": {
       "font": "resona:hud",
-      "char": "\ue045",
+      "char": "\ue046",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.5@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue045",
+      "char": "\ue046",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.5@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue045",
+      "char": "\ue046",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.5@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue045",
+      "char": "\ue046",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.5@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue045",
+      "char": "\ue046",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.6": {
       "font": "resona:hud",
-      "char": "\ue046",
+      "char": "\ue047",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.6@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue046",
+      "char": "\ue047",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.6@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue046",
+      "char": "\ue047",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.6@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue046",
+      "char": "\ue047",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.6@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue046",
+      "char": "\ue047",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.7": {
       "font": "resona:hud",
-      "char": "\ue047",
+      "char": "\ue048",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.7@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue047",
+      "char": "\ue048",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.7@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue047",
+      "char": "\ue048",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.7@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue047",
+      "char": "\ue048",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.7@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue047",
+      "char": "\ue048",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.8": {
       "font": "resona:hud",
-      "char": "\ue048",
+      "char": "\ue049",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.8@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue048",
+      "char": "\ue049",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.8@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue048",
+      "char": "\ue049",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.8@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue048",
+      "char": "\ue049",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.8@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue048",
+      "char": "\ue049",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.9": {
       "font": "resona:hud",
-      "char": "\ue049",
+      "char": "\ue04a",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.9@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue049",
+      "char": "\ue04a",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.9@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue049",
+      "char": "\ue04a",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.9@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue049",
+      "char": "\ue04a",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.9@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue049",
+      "char": "\ue04a",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.b": {
       "font": "resona:hud",
-      "char": "\ue04a",
+      "char": "\ue04b",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.b@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue04a",
+      "char": "\ue04b",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.b@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue04a",
+      "char": "\ue04b",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.b@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue04a",
+      "char": "\ue04b",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.b@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue04a",
+      "char": "\ue04b",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.colon": {
       "font": "resona:hud",
-      "char": "\ue04b",
+      "char": "\ue04c",
       "width": 4,
       "height": 7,
       "ascent": 6
     },
     "hud.font.colon@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue04b",
+      "char": "\ue04c",
       "width": 4,
       "height": 7,
       "ascent": -25
     },
     "hud.font.colon@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue04b",
+      "char": "\ue04c",
       "width": 4,
       "height": 7,
       "ascent": -9
     },
     "hud.font.colon@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue04b",
+      "char": "\ue04c",
       "width": 4,
       "height": 7,
       "ascent": -5
     },
     "hud.font.colon@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue04b",
+      "char": "\ue04c",
       "width": 4,
       "height": 7,
       "ascent": 8
     },
     "hud.font.comma": {
       "font": "resona:hud",
-      "char": "\ue04c",
+      "char": "\ue04d",
       "width": 5,
       "height": 7,
       "ascent": 6
     },
     "hud.font.comma@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue04c",
+      "char": "\ue04d",
       "width": 5,
       "height": 7,
       "ascent": -25
     },
     "hud.font.comma@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue04c",
+      "char": "\ue04d",
       "width": 5,
       "height": 7,
       "ascent": -9
     },
     "hud.font.comma@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue04c",
+      "char": "\ue04d",
       "width": 5,
       "height": 7,
       "ascent": -5
     },
     "hud.font.comma@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue04c",
+      "char": "\ue04d",
       "width": 5,
       "height": 7,
       "ascent": 8
     },
     "hud.font.dot": {
       "font": "resona:hud",
-      "char": "\ue04d",
+      "char": "\ue04e",
       "width": 4,
       "height": 7,
       "ascent": 6
     },
     "hud.font.dot@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue04d",
+      "char": "\ue04e",
       "width": 4,
       "height": 7,
       "ascent": -25
     },
     "hud.font.dot@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue04d",
+      "char": "\ue04e",
       "width": 4,
       "height": 7,
       "ascent": -9
     },
     "hud.font.dot@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue04d",
+      "char": "\ue04e",
       "width": 4,
       "height": 7,
       "ascent": -5
     },
     "hud.font.dot@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue04d",
+      "char": "\ue04e",
       "width": 4,
       "height": 7,
       "ascent": 8
     },
     "hud.font.k": {
       "font": "resona:hud",
-      "char": "\ue04e",
+      "char": "\ue04f",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.k@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue04e",
+      "char": "\ue04f",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.k@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue04e",
+      "char": "\ue04f",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.k@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue04e",
+      "char": "\ue04f",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.k@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue04e",
+      "char": "\ue04f",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.m": {
       "font": "resona:hud",
-      "char": "\ue04f",
+      "char": "\ue050",
       "width": 8,
       "height": 7,
       "ascent": 6
     },
     "hud.font.m@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue04f",
+      "char": "\ue050",
       "width": 8,
       "height": 7,
       "ascent": -25
     },
     "hud.font.m@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue04f",
+      "char": "\ue050",
       "width": 8,
       "height": 7,
       "ascent": -9
     },
     "hud.font.m@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue04f",
+      "char": "\ue050",
       "width": 8,
       "height": 7,
       "ascent": -5
     },
     "hud.font.m@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue04f",
+      "char": "\ue050",
       "width": 8,
       "height": 7,
       "ascent": 8
     },
     "hud.font.minus": {
       "font": "resona:hud",
-      "char": "\ue050",
+      "char": "\ue051",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.font.minus@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue050",
+      "char": "\ue051",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.font.minus@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue050",
+      "char": "\ue051",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.font.minus@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue050",
+      "char": "\ue051",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.font.minus@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue050",
+      "char": "\ue051",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.font.percent": {
       "font": "resona:hud",
-      "char": "\ue051",
+      "char": "\ue052",
       "width": 8,
       "height": 7,
       "ascent": 6
     },
     "hud.font.percent@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue051",
+      "char": "\ue052",
       "width": 8,
       "height": 7,
       "ascent": -25
     },
     "hud.font.percent@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue051",
+      "char": "\ue052",
       "width": 8,
       "height": 7,
       "ascent": -9
     },
     "hud.font.percent@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue051",
+      "char": "\ue052",
       "width": 8,
       "height": 7,
       "ascent": -5
     },
     "hud.font.percent@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue051",
+      "char": "\ue052",
       "width": 8,
       "height": 7,
       "ascent": 8
     },
     "hud.font.plus": {
       "font": "resona:hud",
-      "char": "\ue052",
+      "char": "\ue053",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.font.plus@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue052",
+      "char": "\ue053",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.font.plus@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue052",
+      "char": "\ue053",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.font.plus@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue052",
+      "char": "\ue053",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.font.plus@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue052",
+      "char": "\ue053",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.font.s": {
       "font": "resona:hud",
-      "char": "\ue053",
+      "char": "\ue054",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.font.s@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue053",
+      "char": "\ue054",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.font.s@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue053",
+      "char": "\ue054",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.font.s@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue053",
+      "char": "\ue054",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.font.s@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue053",
+      "char": "\ue054",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.font.slash": {
       "font": "resona:hud",
-      "char": "\ue054",
+      "char": "\ue055",
       "width": 7,
       "height": 7,
       "ascent": 6
     },
     "hud.font.slash@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue054",
+      "char": "\ue055",
       "width": 7,
       "height": 7,
       "ascent": -25
     },
     "hud.font.slash@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue054",
+      "char": "\ue055",
       "width": 7,
       "height": 7,
       "ascent": -9
     },
     "hud.font.slash@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue054",
+      "char": "\ue055",
       "width": 7,
       "height": 7,
       "ascent": -5
     },
     "hud.font.slash@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue054",
+      "char": "\ue055",
       "width": 7,
       "height": 7,
       "ascent": 8
     },
     "hud.font.x": {
       "font": "resona:hud",
-      "char": "\ue055",
+      "char": "\ue056",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.font.x@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue055",
+      "char": "\ue056",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.font.x@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue055",
+      "char": "\ue056",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.font.x@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue055",
+      "char": "\ue056",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.font.x@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue055",
+      "char": "\ue056",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.hp.edge": {
       "font": "resona:hud",
-      "char": "\ue056",
+      "char": "\ue057",
       "width": 2,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.fill_1": {
       "font": "resona:hud",
-      "char": "\ue057",
+      "char": "\ue058",
       "width": 2,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.fill_16": {
       "font": "resona:hud",
-      "char": "\ue058",
+      "char": "\ue059",
       "width": 17,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.fill_2": {
       "font": "resona:hud",
-      "char": "\ue059",
+      "char": "\ue05a",
       "width": 3,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.fill_32": {
       "font": "resona:hud",
-      "char": "\ue05a",
+      "char": "\ue05b",
       "width": 33,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.fill_4": {
       "font": "resona:hud",
-      "char": "\ue05b",
+      "char": "\ue05c",
       "width": 5,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.fill_64": {
       "font": "resona:hud",
-      "char": "\ue05c",
+      "char": "\ue05d",
       "width": 65,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.fill_8": {
       "font": "resona:hud",
-      "char": "\ue05d",
+      "char": "\ue05e",
       "width": 9,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.frame": {
       "font": "resona:hud",
-      "char": "\ue05e",
+      "char": "\ue05f",
       "width": 82,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.frame_low": {
       "font": "resona:hud",
-      "char": "\ue05f",
+      "char": "\ue060",
       "width": 82,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.low_1": {
       "font": "resona:hud",
-      "char": "\ue060",
+      "char": "\ue061",
       "width": 2,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.low_16": {
       "font": "resona:hud",
-      "char": "\ue061",
+      "char": "\ue062",
       "width": 17,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.low_2": {
       "font": "resona:hud",
-      "char": "\ue062",
+      "char": "\ue063",
       "width": 3,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.low_32": {
       "font": "resona:hud",
-      "char": "\ue063",
+      "char": "\ue064",
       "width": 33,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.low_4": {
       "font": "resona:hud",
-      "char": "\ue064",
+      "char": "\ue065",
       "width": 5,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.low_64": {
       "font": "resona:hud",
-      "char": "\ue065",
+      "char": "\ue066",
       "width": 65,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.low_8": {
       "font": "resona:hud",
-      "char": "\ue066",
+      "char": "\ue067",
       "width": 9,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_1": {
       "font": "resona:hud",
-      "char": "\ue067",
+      "char": "\ue068",
       "width": 2,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_16": {
       "font": "resona:hud",
-      "char": "\ue068",
+      "char": "\ue069",
       "width": 17,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_2": {
       "font": "resona:hud",
-      "char": "\ue069",
+      "char": "\ue06a",
       "width": 3,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_32": {
       "font": "resona:hud",
-      "char": "\ue06a",
+      "char": "\ue06b",
       "width": 33,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_4": {
       "font": "resona:hud",
-      "char": "\ue06b",
+      "char": "\ue06c",
       "width": 5,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_64": {
       "font": "resona:hud",
-      "char": "\ue06c",
+      "char": "\ue06d",
       "width": 65,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_8": {
       "font": "resona:hud",
-      "char": "\ue06d",
+      "char": "\ue06e",
       "width": 9,
       "height": 13,
       "ascent": -22
     },
     "hud.hp.shield_edge": {
       "font": "resona:hud",
-      "char": "\ue06e",
+      "char": "\ue06f",
       "width": 2,
       "height": 13,
       "ascent": -22
     },
     "hud.mob.ally_1": {
       "font": "resona:hud",
-      "char": "\ue06f",
+      "char": "\ue070",
       "width": 2,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.ally_16": {
       "font": "resona:hud",
-      "char": "\ue070",
+      "char": "\ue071",
       "width": 17,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.ally_2": {
       "font": "resona:hud",
-      "char": "\ue071",
+      "char": "\ue072",
       "width": 3,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.ally_32": {
       "font": "resona:hud",
-      "char": "\ue072",
+      "char": "\ue073",
       "width": 33,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.ally_4": {
       "font": "resona:hud",
-      "char": "\ue073",
+      "char": "\ue074",
       "width": 5,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.ally_8": {
       "font": "resona:hud",
-      "char": "\ue074",
+      "char": "\ue075",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.frame": {
       "font": "resona:hud",
-      "char": "\ue075",
+      "char": "\ue076",
       "width": 47,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.frame_elite": {
       "font": "resona:hud",
-      "char": "\ue076",
+      "char": "\ue077",
       "width": 47,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.frame_rare": {
       "font": "resona:hud",
-      "char": "\ue077",
+      "char": "\ue078",
       "width": 47,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.hostile_1": {
       "font": "resona:hud",
-      "char": "\ue078",
+      "char": "\ue079",
       "width": 2,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.hostile_16": {
       "font": "resona:hud",
-      "char": "\ue079",
+      "char": "\ue07a",
       "width": 17,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.hostile_2": {
       "font": "resona:hud",
-      "char": "\ue07a",
+      "char": "\ue07b",
       "width": 3,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.hostile_32": {
       "font": "resona:hud",
-      "char": "\ue07b",
+      "char": "\ue07c",
       "width": 33,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.hostile_4": {
       "font": "resona:hud",
-      "char": "\ue07c",
+      "char": "\ue07d",
       "width": 5,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.hostile_8": {
       "font": "resona:hud",
-      "char": "\ue07d",
+      "char": "\ue07e",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.shield_1": {
       "font": "resona:hud",
-      "char": "\ue07e",
+      "char": "\ue07f",
       "width": 2,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.shield_16": {
       "font": "resona:hud",
-      "char": "\ue07f",
+      "char": "\ue080",
       "width": 17,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.shield_2": {
       "font": "resona:hud",
-      "char": "\ue080",
+      "char": "\ue081",
       "width": 3,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.shield_32": {
       "font": "resona:hud",
-      "char": "\ue081",
+      "char": "\ue082",
       "width": 33,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.shield_4": {
       "font": "resona:hud",
-      "char": "\ue082",
+      "char": "\ue083",
       "width": 5,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.shield_8": {
       "font": "resona:hud",
-      "char": "\ue083",
+      "char": "\ue084",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.trail_1": {
       "font": "resona:hud",
-      "char": "\ue084",
+      "char": "\ue085",
       "width": 2,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.trail_16": {
       "font": "resona:hud",
-      "char": "\ue085",
+      "char": "\ue086",
       "width": 17,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.trail_2": {
       "font": "resona:hud",
-      "char": "\ue086",
+      "char": "\ue087",
       "width": 3,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.trail_32": {
       "font": "resona:hud",
-      "char": "\ue087",
+      "char": "\ue088",
       "width": 33,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.trail_4": {
       "font": "resona:hud",
-      "char": "\ue088",
+      "char": "\ue089",
       "width": 5,
       "height": 8,
       "ascent": 7
     },
     "hud.mob.trail_8": {
       "font": "resona:hud",
-      "char": "\ue089",
+      "char": "\ue08a",
       "width": 9,
       "height": 8,
       "ascent": 7
     },
     "hud.mp.edge": {
       "font": "resona:hud",
-      "char": "\ue08a",
+      "char": "\ue08b",
       "width": 2,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.fill_1": {
       "font": "resona:hud",
-      "char": "\ue08b",
+      "char": "\ue08c",
       "width": 2,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.fill_16": {
       "font": "resona:hud",
-      "char": "\ue08c",
+      "char": "\ue08d",
       "width": 17,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.fill_2": {
       "font": "resona:hud",
-      "char": "\ue08d",
+      "char": "\ue08e",
       "width": 3,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.fill_32": {
       "font": "resona:hud",
-      "char": "\ue08e",
+      "char": "\ue08f",
       "width": 33,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.fill_4": {
       "font": "resona:hud",
-      "char": "\ue08f",
+      "char": "\ue090",
       "width": 5,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.fill_64": {
       "font": "resona:hud",
-      "char": "\ue090",
+      "char": "\ue091",
       "width": 65,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.fill_8": {
       "font": "resona:hud",
-      "char": "\ue091",
+      "char": "\ue092",
       "width": 9,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.frame": {
       "font": "resona:hud",
-      "char": "\ue092",
+      "char": "\ue093",
       "width": 82,
       "height": 13,
       "ascent": -22
     },
     "hud.mp.frame_low": {
       "font": "resona:hud",
-      "char": "\ue093",
+      "char": "\ue094",
       "width": 82,
       "height": 13,
       "ascent": -22
     },
     "hud.plate.left": {
       "font": "resona:hud",
-      "char": "\ue094",
+      "char": "\ue095",
       "width": 14,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_1": {
       "font": "resona:hud",
-      "char": "\ue095",
+      "char": "\ue096",
       "width": 2,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_128": {
       "font": "resona:hud",
-      "char": "\ue096",
+      "char": "\ue097",
       "width": 129,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_16": {
       "font": "resona:hud",
-      "char": "\ue097",
+      "char": "\ue098",
       "width": 17,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_2": {
       "font": "resona:hud",
-      "char": "\ue098",
+      "char": "\ue099",
       "width": 3,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_32": {
       "font": "resona:hud",
-      "char": "\ue099",
+      "char": "\ue09a",
       "width": 33,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_4": {
       "font": "resona:hud",
-      "char": "\ue09a",
+      "char": "\ue09b",
       "width": 5,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_64": {
       "font": "resona:hud",
-      "char": "\ue09b",
+      "char": "\ue09c",
       "width": 65,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.mid_8": {
       "font": "resona:hud",
-      "char": "\ue09c",
+      "char": "\ue09d",
       "width": 9,
       "height": 14,
       "ascent": 10
     },
     "hud.plate.right": {
       "font": "resona:hud",
-      "char": "\ue09d",
+      "char": "\ue09e",
       "width": 14,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.left": {
       "font": "resona:hud",
-      "char": "\ue09e",
+      "char": "\ue09f",
       "width": 14,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_1": {
       "font": "resona:hud",
-      "char": "\ue09f",
+      "char": "\ue0a0",
       "width": 2,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_128": {
       "font": "resona:hud",
-      "char": "\ue0a0",
+      "char": "\ue0a1",
       "width": 129,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_16": {
       "font": "resona:hud",
-      "char": "\ue0a1",
+      "char": "\ue0a2",
       "width": 17,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_2": {
       "font": "resona:hud",
-      "char": "\ue0a2",
+      "char": "\ue0a3",
       "width": 3,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_32": {
       "font": "resona:hud",
-      "char": "\ue0a3",
+      "char": "\ue0a4",
       "width": 33,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_4": {
       "font": "resona:hud",
-      "char": "\ue0a4",
+      "char": "\ue0a5",
       "width": 5,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_64": {
       "font": "resona:hud",
-      "char": "\ue0a5",
+      "char": "\ue0a6",
       "width": 65,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.mid_8": {
       "font": "resona:hud",
-      "char": "\ue0a6",
+      "char": "\ue0a7",
       "width": 9,
       "height": 14,
       "ascent": 10
     },
     "hud.plate_hostile.right": {
       "font": "resona:hud",
-      "char": "\ue0a7",
+      "char": "\ue0a8",
       "width": 14,
       "height": 14,
       "ascent": 10
     },
     "hud.skill.cooldown_1": {
       "font": "resona:hud",
-      "char": "\ue0a8",
+      "char": "\ue0a9",
       "width": 12,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.cooldown_2": {
       "font": "resona:hud",
-      "char": "\ue0a9",
+      "char": "\ue0aa",
       "width": 12,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.cooldown_3": {
       "font": "resona:hud",
-      "char": "\ue0aa",
+      "char": "\ue0ab",
       "width": 12,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.cooldown_4": {
       "font": "resona:hud",
-      "char": "\ue0ab",
+      "char": "\ue0ac",
       "width": 12,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.cooldown_5": {
       "font": "resona:hud",
-      "char": "\ue0ac",
+      "char": "\ue0ad",
       "width": 19,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.cooldown_6": {
       "font": "resona:hud",
-      "char": "\ue0ad",
+      "char": "\ue0ae",
       "width": 19,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.cooldown_7": {
       "font": "resona:hud",
-      "char": "\ue0ae",
+      "char": "\ue0af",
       "width": 19,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.cooldown_8": {
       "font": "resona:hud",
-      "char": "\ue0af",
+      "char": "\ue0b0",
       "width": 19,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.glow_ready": {
       "font": "resona:hud",
-      "char": "\ue0b0",
+      "char": "\ue0b1",
       "width": 19,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.key_0": {
       "font": "resona:hud",
-      "char": "\ue0b1",
+      "char": "\ue0b2",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_1": {
       "font": "resona:hud",
-      "char": "\ue0b2",
+      "char": "\ue0b3",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_2": {
       "font": "resona:hud",
-      "char": "\ue0b3",
+      "char": "\ue0b4",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_3": {
       "font": "resona:hud",
-      "char": "\ue0b4",
+      "char": "\ue0b5",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_4": {
       "font": "resona:hud",
-      "char": "\ue0b5",
+      "char": "\ue0b6",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_5": {
       "font": "resona:hud",
-      "char": "\ue0b6",
+      "char": "\ue0b7",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_6": {
       "font": "resona:hud",
-      "char": "\ue0b7",
+      "char": "\ue0b8",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_7": {
       "font": "resona:hud",
-      "char": "\ue0b8",
+      "char": "\ue0b9",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_8": {
       "font": "resona:hud",
-      "char": "\ue0b9",
+      "char": "\ue0ba",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_9": {
       "font": "resona:hud",
-      "char": "\ue0ba",
+      "char": "\ue0bb",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_a": {
       "font": "resona:hud",
-      "char": "\ue0bb",
+      "char": "\ue0bc",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_b": {
       "font": "resona:hud",
-      "char": "\ue0bc",
+      "char": "\ue0bd",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_c": {
       "font": "resona:hud",
-      "char": "\ue0bd",
+      "char": "\ue0be",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_d": {
       "font": "resona:hud",
-      "char": "\ue0be",
+      "char": "\ue0bf",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_e": {
       "font": "resona:hud",
-      "char": "\ue0bf",
+      "char": "\ue0c0",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_f": {
       "font": "resona:hud",
-      "char": "\ue0c0",
+      "char": "\ue0c1",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_g": {
       "font": "resona:hud",
-      "char": "\ue0c1",
+      "char": "\ue0c2",
       "width": 15,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_h": {
       "font": "resona:hud",
-      "char": "\ue0c2",
+      "char": "\ue0c3",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_i": {
       "font": "resona:hud",
-      "char": "\ue0c3",
+      "char": "\ue0c4",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_j": {
       "font": "resona:hud",
-      "char": "\ue0c4",
+      "char": "\ue0c5",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_k": {
       "font": "resona:hud",
-      "char": "\ue0c5",
+      "char": "\ue0c6",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_l": {
       "font": "resona:hud",
-      "char": "\ue0c6",
+      "char": "\ue0c7",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_m": {
       "font": "resona:hud",
-      "char": "\ue0c7",
+      "char": "\ue0c8",
       "width": 15,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_m3": {
       "font": "resona:hud",
-      "char": "\ue0c8",
+      "char": "\ue0c9",
       "width": 17,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_m4": {
       "font": "resona:hud",
-      "char": "\ue0c9",
+      "char": "\ue0ca",
       "width": 17,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_m5": {
       "font": "resona:hud",
-      "char": "\ue0ca",
+      "char": "\ue0cb",
       "width": 17,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_n": {
       "font": "resona:hud",
-      "char": "\ue0cb",
+      "char": "\ue0cc",
       "width": 15,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_o": {
       "font": "resona:hud",
-      "char": "\ue0cc",
+      "char": "\ue0cd",
       "width": 15,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_other": {
       "font": "resona:hud",
-      "char": "\ue0cd",
+      "char": "\ue0ce",
       "width": 15,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_p": {
       "font": "resona:hud",
-      "char": "\ue0ce",
+      "char": "\ue0cf",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_q": {
       "font": "resona:hud",
-      "char": "\ue0cf",
+      "char": "\ue0d0",
       "width": 15,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_r": {
       "font": "resona:hud",
-      "char": "\ue0d0",
+      "char": "\ue0d1",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_s": {
       "font": "resona:hud",
-      "char": "\ue0d1",
+      "char": "\ue0d2",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_t": {
       "font": "resona:hud",
-      "char": "\ue0d2",
+      "char": "\ue0d3",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_u": {
       "font": "resona:hud",
-      "char": "\ue0d3",
+      "char": "\ue0d4",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_v": {
       "font": "resona:hud",
-      "char": "\ue0d4",
+      "char": "\ue0d5",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_w": {
       "font": "resona:hud",
-      "char": "\ue0d5",
+      "char": "\ue0d6",
       "width": 15,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_x": {
       "font": "resona:hud",
-      "char": "\ue0d6",
+      "char": "\ue0d7",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_y": {
       "font": "resona:hud",
-      "char": "\ue0d7",
+      "char": "\ue0d8",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.key_z": {
       "font": "resona:hud",
-      "char": "\ue0d8",
+      "char": "\ue0d9",
       "width": 14,
       "height": 23,
       "ascent": 1
     },
     "hud.skill.no_mana": {
       "font": "resona:hud",
-      "char": "\ue0d9",
+      "char": "\ue0da",
       "width": 19,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.silenced": {
       "font": "resona:hud",
-      "char": "\ue0da",
+      "char": "\ue0db",
       "width": 19,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.slot": {
       "font": "resona:hud",
-      "char": "\ue0db",
+      "char": "\ue0dc",
       "width": 21,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.slot_active": {
       "font": "resona:hud",
-      "char": "\ue0dc",
+      "char": "\ue0dd",
       "width": 21,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.slot_empty": {
       "font": "resona:hud",
-      "char": "\ue0dd",
+      "char": "\ue0de",
       "width": 21,
       "height": 20,
       "ascent": 1
     },
     "hud.skill.slot_ready": {
       "font": "resona:hud",
-      "char": "\ue0de",
+      "char": "\ue0df",
       "width": 21,
       "height": 20,
       "ascent": 1
     },
     "hud.small.0": {
       "font": "resona:hud",
-      "char": "\ue0df",
+      "char": "\ue0e0",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.0@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0df",
+      "char": "\ue0e0",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.0@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0df",
+      "char": "\ue0e0",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.0@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0df",
+      "char": "\ue0e0",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.0@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0df",
+      "char": "\ue0e0",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.1": {
       "font": "resona:hud",
-      "char": "\ue0e0",
+      "char": "\ue0e1",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.1@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e0",
+      "char": "\ue0e1",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.1@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e0",
+      "char": "\ue0e1",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.1@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e0",
+      "char": "\ue0e1",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.1@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e0",
+      "char": "\ue0e1",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.2": {
       "font": "resona:hud",
-      "char": "\ue0e1",
+      "char": "\ue0e2",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.2@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e1",
+      "char": "\ue0e2",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.2@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e1",
+      "char": "\ue0e2",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.2@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e1",
+      "char": "\ue0e2",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.2@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e1",
+      "char": "\ue0e2",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.3": {
       "font": "resona:hud",
-      "char": "\ue0e2",
+      "char": "\ue0e3",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.3@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e2",
+      "char": "\ue0e3",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.3@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e2",
+      "char": "\ue0e3",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.3@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e2",
+      "char": "\ue0e3",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.3@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e2",
+      "char": "\ue0e3",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.4": {
       "font": "resona:hud",
-      "char": "\ue0e3",
+      "char": "\ue0e4",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.4@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e3",
+      "char": "\ue0e4",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.4@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e3",
+      "char": "\ue0e4",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.4@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e3",
+      "char": "\ue0e4",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.4@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e3",
+      "char": "\ue0e4",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.5": {
       "font": "resona:hud",
-      "char": "\ue0e4",
+      "char": "\ue0e5",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.5@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e4",
+      "char": "\ue0e5",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.5@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e4",
+      "char": "\ue0e5",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.5@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e4",
+      "char": "\ue0e5",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.5@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e4",
+      "char": "\ue0e5",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.6": {
       "font": "resona:hud",
-      "char": "\ue0e5",
+      "char": "\ue0e6",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.6@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e5",
+      "char": "\ue0e6",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.6@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e5",
+      "char": "\ue0e6",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.6@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e5",
+      "char": "\ue0e6",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.6@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e5",
+      "char": "\ue0e6",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.7": {
       "font": "resona:hud",
-      "char": "\ue0e6",
+      "char": "\ue0e7",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.7@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e6",
+      "char": "\ue0e7",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.7@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e6",
+      "char": "\ue0e7",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.7@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e6",
+      "char": "\ue0e7",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.7@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e6",
+      "char": "\ue0e7",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.8": {
       "font": "resona:hud",
-      "char": "\ue0e7",
+      "char": "\ue0e8",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.8@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e7",
+      "char": "\ue0e8",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.8@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e7",
+      "char": "\ue0e8",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.8@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e7",
+      "char": "\ue0e8",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.8@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e7",
+      "char": "\ue0e8",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.9": {
       "font": "resona:hud",
-      "char": "\ue0e8",
+      "char": "\ue0e9",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.9@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e8",
+      "char": "\ue0e9",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.9@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e8",
+      "char": "\ue0e9",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.9@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e8",
+      "char": "\ue0e9",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.9@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e8",
+      "char": "\ue0e9",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.b": {
       "font": "resona:hud",
-      "char": "\ue0e9",
+      "char": "\ue0ea",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.b@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0e9",
+      "char": "\ue0ea",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.b@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0e9",
+      "char": "\ue0ea",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.b@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0e9",
+      "char": "\ue0ea",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.b@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0e9",
+      "char": "\ue0ea",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.colon": {
       "font": "resona:hud",
-      "char": "\ue0ea",
+      "char": "\ue0eb",
       "width": 4,
       "height": 7,
       "ascent": 6
     },
     "hud.small.colon@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0ea",
+      "char": "\ue0eb",
       "width": 4,
       "height": 7,
       "ascent": -25
     },
     "hud.small.colon@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0ea",
+      "char": "\ue0eb",
       "width": 4,
       "height": 7,
       "ascent": -9
     },
     "hud.small.colon@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0ea",
+      "char": "\ue0eb",
       "width": 4,
       "height": 7,
       "ascent": -5
     },
     "hud.small.colon@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0ea",
+      "char": "\ue0eb",
       "width": 4,
       "height": 7,
       "ascent": 8
     },
     "hud.small.comma": {
       "font": "resona:hud",
-      "char": "\ue0eb",
+      "char": "\ue0ec",
       "width": 4,
       "height": 7,
       "ascent": 6
     },
     "hud.small.comma@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0eb",
+      "char": "\ue0ec",
       "width": 4,
       "height": 7,
       "ascent": -25
     },
     "hud.small.comma@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0eb",
+      "char": "\ue0ec",
       "width": 4,
       "height": 7,
       "ascent": -9
     },
     "hud.small.comma@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0eb",
+      "char": "\ue0ec",
       "width": 4,
       "height": 7,
       "ascent": -5
     },
     "hud.small.comma@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0eb",
+      "char": "\ue0ec",
       "width": 4,
       "height": 7,
       "ascent": 8
     },
     "hud.small.dot": {
       "font": "resona:hud",
-      "char": "\ue0ec",
+      "char": "\ue0ed",
       "width": 4,
       "height": 7,
       "ascent": 6
     },
     "hud.small.dot@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0ec",
+      "char": "\ue0ed",
       "width": 4,
       "height": 7,
       "ascent": -25
     },
     "hud.small.dot@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0ec",
+      "char": "\ue0ed",
       "width": 4,
       "height": 7,
       "ascent": -9
     },
     "hud.small.dot@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0ec",
+      "char": "\ue0ed",
       "width": 4,
       "height": 7,
       "ascent": -5
     },
     "hud.small.dot@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0ec",
+      "char": "\ue0ed",
       "width": 4,
       "height": 7,
       "ascent": 8
     },
     "hud.small.k": {
       "font": "resona:hud",
-      "char": "\ue0ed",
+      "char": "\ue0ee",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.k@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0ed",
+      "char": "\ue0ee",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.k@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0ed",
+      "char": "\ue0ee",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.k@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0ed",
+      "char": "\ue0ee",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.k@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0ed",
+      "char": "\ue0ee",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.m": {
       "font": "resona:hud",
-      "char": "\ue0ee",
+      "char": "\ue0ef",
       "width": 8,
       "height": 7,
       "ascent": 6
     },
     "hud.small.m@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0ee",
+      "char": "\ue0ef",
       "width": 8,
       "height": 7,
       "ascent": -25
     },
     "hud.small.m@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0ee",
+      "char": "\ue0ef",
       "width": 8,
       "height": 7,
       "ascent": -9
     },
     "hud.small.m@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0ee",
+      "char": "\ue0ef",
       "width": 8,
       "height": 7,
       "ascent": -5
     },
     "hud.small.m@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0ee",
+      "char": "\ue0ef",
       "width": 8,
       "height": 7,
       "ascent": 8
     },
     "hud.small.minus": {
       "font": "resona:hud",
-      "char": "\ue0ef",
+      "char": "\ue0f0",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.minus@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0ef",
+      "char": "\ue0f0",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.minus@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0ef",
+      "char": "\ue0f0",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.minus@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0ef",
+      "char": "\ue0f0",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.minus@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0ef",
+      "char": "\ue0f0",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.percent": {
       "font": "resona:hud",
-      "char": "\ue0f0",
+      "char": "\ue0f1",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.percent@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0f0",
+      "char": "\ue0f1",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.percent@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0f0",
+      "char": "\ue0f1",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.percent@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0f0",
+      "char": "\ue0f1",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.percent@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0f0",
+      "char": "\ue0f1",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.plus": {
       "font": "resona:hud",
-      "char": "\ue0f1",
+      "char": "\ue0f2",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.plus@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0f1",
+      "char": "\ue0f2",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.plus@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0f1",
+      "char": "\ue0f2",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.plus@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0f1",
+      "char": "\ue0f2",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.plus@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0f1",
+      "char": "\ue0f2",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.slash": {
       "font": "resona:hud",
-      "char": "\ue0f2",
+      "char": "\ue0f3",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.slash@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0f2",
+      "char": "\ue0f3",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.slash@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0f2",
+      "char": "\ue0f3",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.slash@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0f2",
+      "char": "\ue0f3",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.slash@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0f2",
+      "char": "\ue0f3",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.small.x": {
       "font": "resona:hud",
-      "char": "\ue0f3",
+      "char": "\ue0f4",
       "width": 6,
       "height": 7,
       "ascent": 6
     },
     "hud.small.x@bar": {
       "font": "resona:hud_bar",
-      "char": "\ue0f3",
+      "char": "\ue0f4",
       "width": 6,
       "height": 7,
       "ascent": -25
     },
     "hud.small.x@boss": {
       "font": "resona:hud_boss",
-      "char": "\ue0f3",
+      "char": "\ue0f4",
       "width": 6,
       "height": 7,
       "ascent": -9
     },
     "hud.small.x@skill": {
       "font": "resona:hud_skill",
-      "char": "\ue0f3",
+      "char": "\ue0f4",
       "width": 6,
       "height": 7,
       "ascent": -5
     },
     "hud.small.x@stack": {
       "font": "resona:hud_stack",
-      "char": "\ue0f3",
+      "char": "\ue0f4",
       "width": 6,
       "height": 7,
       "ascent": 8
     },
     "hud.status.frame_buff": {
       "font": "resona:hud",
-      "char": "\ue0f4",
+      "char": "\ue0f5",
       "width": 11,
       "height": 10,
       "ascent": 13
     },
     "hud.status.frame_buff_flash": {
       "font": "resona:hud",
-      "char": "\ue0f5",
+      "char": "\ue0f6",
       "width": 11,
       "height": 10,
       "ascent": 13
     },
     "hud.status.frame_debuff": {
       "font": "resona:hud",
-      "char": "\ue0f6",
+      "char": "\ue0f7",
       "width": 11,
       "height": 10,
       "ascent": 13
     },
     "hud.status.frame_debuff_flash": {
       "font": "resona:hud",
-      "char": "\ue0f7",
+      "char": "\ue0f8",
       "width": 11,
       "height": 10,
       "ascent": 13
     },
     "hud.toast.left_achieve": {
       "font": "resona:hud",
-      "char": "\ue0f8",
+      "char": "\ue0f9",
       "width": 15,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.left_achieve@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0f8",
+      "char": "\ue0f9",
       "width": 15,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.left_achieve@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0f8",
+      "char": "\ue0f9",
       "width": 15,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.left_achieve@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0f8",
+      "char": "\ue0f9",
       "width": 15,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.left_info": {
       "font": "resona:hud",
-      "char": "\ue0f9",
+      "char": "\ue0fa",
       "width": 15,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.left_info@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0f9",
+      "char": "\ue0fa",
       "width": 15,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.left_info@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0f9",
+      "char": "\ue0fa",
       "width": 15,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.left_info@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0f9",
+      "char": "\ue0fa",
       "width": 15,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.left_level": {
       "font": "resona:hud",
-      "char": "\ue0fa",
+      "char": "\ue0fb",
       "width": 15,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.left_level@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0fa",
+      "char": "\ue0fb",
       "width": 15,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.left_level@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0fa",
+      "char": "\ue0fb",
       "width": 15,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.left_level@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0fa",
+      "char": "\ue0fb",
       "width": 15,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.left_loot": {
       "font": "resona:hud",
-      "char": "\ue0fb",
+      "char": "\ue0fc",
       "width": 15,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.left_loot@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0fb",
+      "char": "\ue0fc",
       "width": 15,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.left_loot@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0fb",
+      "char": "\ue0fc",
       "width": 15,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.left_loot@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0fb",
+      "char": "\ue0fc",
       "width": 15,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.left_quest": {
       "font": "resona:hud",
-      "char": "\ue0fc",
+      "char": "\ue0fd",
       "width": 15,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.left_quest@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0fc",
+      "char": "\ue0fd",
       "width": 15,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.left_quest@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0fc",
+      "char": "\ue0fd",
       "width": 15,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.left_quest@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0fc",
+      "char": "\ue0fd",
       "width": 15,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.left_warn": {
       "font": "resona:hud",
-      "char": "\ue0fd",
+      "char": "\ue0fe",
       "width": 15,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.left_warn@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0fd",
+      "char": "\ue0fe",
       "width": 15,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.left_warn@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0fd",
+      "char": "\ue0fe",
       "width": 15,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.left_warn@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0fd",
+      "char": "\ue0fe",
       "width": 15,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_1": {
       "font": "resona:hud",
-      "char": "\ue0fe",
+      "char": "\ue0ff",
       "width": 2,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_128": {
       "font": "resona:hud",
-      "char": "\ue0ff",
+      "char": "\ue100",
       "width": 129,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_128@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0ff",
+      "char": "\ue100",
       "width": 129,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_128@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0ff",
+      "char": "\ue100",
       "width": 129,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_128@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0ff",
+      "char": "\ue100",
       "width": 129,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_16": {
       "font": "resona:hud",
-      "char": "\ue100",
+      "char": "\ue101",
       "width": 17,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_16@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue100",
+      "char": "\ue101",
       "width": 17,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_16@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue100",
+      "char": "\ue101",
       "width": 17,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_16@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue100",
+      "char": "\ue101",
       "width": 17,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_1@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue0fe",
+      "char": "\ue0ff",
       "width": 2,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_1@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue0fe",
+      "char": "\ue0ff",
       "width": 2,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_1@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue0fe",
+      "char": "\ue0ff",
       "width": 2,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_2": {
       "font": "resona:hud",
-      "char": "\ue101",
+      "char": "\ue102",
       "width": 3,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_2@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue101",
+      "char": "\ue102",
       "width": 3,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_2@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue101",
+      "char": "\ue102",
       "width": 3,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_2@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue101",
+      "char": "\ue102",
       "width": 3,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_32": {
       "font": "resona:hud",
-      "char": "\ue102",
+      "char": "\ue103",
       "width": 33,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_32@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue102",
+      "char": "\ue103",
       "width": 33,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_32@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue102",
+      "char": "\ue103",
       "width": 33,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_32@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue102",
+      "char": "\ue103",
       "width": 33,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_4": {
       "font": "resona:hud",
-      "char": "\ue103",
+      "char": "\ue104",
       "width": 5,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_4@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue103",
+      "char": "\ue104",
       "width": 5,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_4@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue103",
+      "char": "\ue104",
       "width": 5,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_4@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue103",
+      "char": "\ue104",
       "width": 5,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_64": {
       "font": "resona:hud",
-      "char": "\ue104",
+      "char": "\ue105",
       "width": 65,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_64@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue104",
+      "char": "\ue105",
       "width": 65,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_64@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue104",
+      "char": "\ue105",
       "width": 65,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_64@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue104",
+      "char": "\ue105",
       "width": 65,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.mid_8": {
       "font": "resona:hud",
-      "char": "\ue105",
+      "char": "\ue106",
       "width": 9,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.mid_8@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue105",
+      "char": "\ue106",
       "width": 9,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.mid_8@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue105",
+      "char": "\ue106",
       "width": 9,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.mid_8@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue105",
+      "char": "\ue106",
       "width": 9,
       "height": 15,
       "ascent": 65
     },
     "hud.toast.right": {
       "font": "resona:hud",
-      "char": "\ue106",
+      "char": "\ue107",
       "width": 7,
       "height": 15,
       "ascent": 10
     },
     "hud.toast.right@toast0": {
       "font": "resona:hud_toast0",
-      "char": "\ue106",
+      "char": "\ue107",
       "width": 7,
       "height": 15,
       "ascent": 31
     },
     "hud.toast.right@toast1": {
       "font": "resona:hud_toast1",
-      "char": "\ue106",
+      "char": "\ue107",
       "width": 7,
       "height": 15,
       "ascent": 48
     },
     "hud.toast.right@toast2": {
       "font": "resona:hud_toast2",
-      "char": "\ue106",
+      "char": "\ue107",
       "width": 7,
       "height": 15,
       "ascent": 65
@@ -22092,6 +22099,13 @@
       "height": 15,
       "ascent": 39
     },
+    "map.marker.world_boss": {
+      "font": "resona:map_y0",
+      "char": "\ue007",
+      "width": 12,
+      "height": 15,
+      "ascent": 39
+    },
     "map.name.ashen_mire_0": {
       "font": "resona:map",
       "char": "\ue040",
@@ -22276,119 +22290,119 @@
     },
     "map.pin.lair": {
       "font": "resona:map_y0",
-      "char": "\ue007",
+      "char": "\ue008",
       "width": 10,
       "height": 9,
       "ascent": 39
     },
     "map.pin.lair_off": {
       "font": "resona:map_y0",
-      "char": "\ue008",
+      "char": "\ue009",
       "width": 10,
       "height": 9,
       "ascent": 39
     },
     "map.pin.landmark": {
       "font": "resona:map_y0",
-      "char": "\ue009",
+      "char": "\ue00a",
       "width": 8,
       "height": 8,
       "ascent": 39
     },
     "map.pin.rift": {
       "font": "resona:map_y0",
-      "char": "\ue00a",
+      "char": "\ue00b",
       "width": 8,
       "height": 8,
       "ascent": 39
     },
     "map.pin.secret": {
       "font": "resona:map_y0",
-      "char": "\ue00b",
+      "char": "\ue00c",
       "width": 10,
       "height": 8,
       "ascent": 39
     },
     "map.pin.town": {
       "font": "resona:map_y0",
-      "char": "\ue00c",
+      "char": "\ue00d",
       "width": 12,
       "height": 9,
       "ascent": 39
     },
     "map.pin.unknown": {
       "font": "resona:map_y0",
-      "char": "\ue00d",
+      "char": "\ue00e",
       "width": 8,
       "height": 8,
       "ascent": 39
     },
     "map.pin.waystone": {
       "font": "resona:map_y0",
-      "char": "\ue00e",
+      "char": "\ue00f",
       "width": 8,
       "height": 9,
       "ascent": 39
     },
     "map.pin.waystone_off": {
       "font": "resona:map_y0",
-      "char": "\ue00f",
+      "char": "\ue010",
       "width": 8,
       "height": 9,
       "ascent": 39
     },
     "map.self.0": {
       "font": "resona:map_y0",
-      "char": "\ue010",
+      "char": "\ue011",
       "width": 14,
       "height": 15,
       "ascent": 39
     },
     "map.self.1": {
       "font": "resona:map_y0",
-      "char": "\ue011",
+      "char": "\ue012",
       "width": 14,
       "height": 15,
       "ascent": 39
     },
     "map.self.2": {
       "font": "resona:map_y0",
-      "char": "\ue012",
+      "char": "\ue013",
       "width": 15,
       "height": 15,
       "ascent": 39
     },
     "map.self.3": {
       "font": "resona:map_y0",
-      "char": "\ue013",
+      "char": "\ue014",
       "width": 14,
       "height": 15,
       "ascent": 39
     },
     "map.self.4": {
       "font": "resona:map_y0",
-      "char": "\ue014",
+      "char": "\ue015",
       "width": 14,
       "height": 15,
       "ascent": 39
     },
     "map.self.5": {
       "font": "resona:map_y0",
-      "char": "\ue015",
+      "char": "\ue016",
       "width": 16,
       "height": 15,
       "ascent": 39
     },
     "map.self.6": {
       "font": "resona:map_y0",
-      "char": "\ue016",
+      "char": "\ue017",
       "width": 15,
       "height": 15,
       "ascent": 39
     },
     "map.self.7": {
       "font": "resona:map_y0",
-      "char": "\ue017",
+      "char": "\ue018",
       "width": 16,
       "height": 15,
       "ascent": 39
