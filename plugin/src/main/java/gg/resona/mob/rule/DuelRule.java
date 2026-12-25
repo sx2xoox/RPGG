@@ -386,7 +386,7 @@ final class DuelRule extends Rule {
         Vector f = facing(null), side = turn(f, 90);
         for (int i = 0; i < slates.size(); i++) {
             Props.Prop p = slates.get(i);
-            p.move(step(step(at(), side, 1.1 - 1.1 * i), f, -0.7).add(0, i == 0 ? 2.75 : 2.45, 0), 3);
+            p.move(step(step(at(), side, 1.2 - 1.2 * i), f, -0.7).add(0, i == 0 ? 3.55 : 3.25, 0), 3);
             p.pose(yaw(f), 0, 0, 3);
         }
     }

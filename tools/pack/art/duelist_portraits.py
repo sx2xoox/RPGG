@@ -24,8 +24,20 @@ S, K = 48, 6
 # region, px per block, height of the frame's middle, sideways shift in px
 WHO = {"gudrun": ("hushed_tundra", 56, 1.70, 0), "rinomaren": ("whispering_fields", 62, 1.42, 0), "isolde": ("glass_dunes", 58, 1.56, 0),
        "ottma": ("ashen_mire", 50, 1.76, 0), "camillo": ("ashen_mire", 56, 1.56, 0), "ransha": ("glass_dunes", 62, 1.36, 0)}
+# seen from the other side: his fringe hangs over the left eye
+TURN = {"rinomaren": -14}
 # arms and what they hold cross in front of the face from here
 SKIP = {"gudrun": ("sword",), "rinomaren": ("arms",), "isolde": ("slates", "staff"), "ottma": ("held",), "camillo": ("chain",), "ransha": ("fans",)}
+
+
+def snap(pal, px):
+    """Every pixel in the nearest colour of the master palette (the eye minds brightness more than hue)."""
+    cols = np.array(sorted(pal.rgb_set), float)
+    w = np.array([2, 4, 3.])
+    d = ((px[:, None, :3].astype(float) - cols[None]) ** 2 * w).sum(-1)
+    res = px.copy()
+    res[:, :3] = cols[d.argmin(1)]
+    return res
 
 
 def portrait(pal, d, name):
@@ -37,7 +49,7 @@ def portrait(pal, d, name):
     img = np.zeros((n, n, 4), np.uint8)
     z = np.concatenate([f[0] for f in faces])
     front = z[(z[:, 1] > mid - .15)]
-    view = (24, 8)
+    view = (TURN.get(name, 24), 8)
     r, u, _ = PM.camera(*view)
     c = np.array([(front[:, 0].min() + front[:, 0].max()) / 2, mid, np.median(front[:, 2])])
     img, zb = PM.raster(faces, view, ppb * K, (n, n), (n / 2 - c @ r * ppb * K + dx * K, n / 2 + c @ u * ppb * K), img=img)
@@ -61,7 +73,7 @@ def portrait(pal, d, name):
     res[..., :3] = np.where(np.arange(S)[:, None, None] < 26, top, low)
     res[..., 3] = 255
     res[grow & ~a, :3] = pal.rgb("ink.1")
-    res[a] = out[a]
+    res[a] = snap(pal, out[a])
     return Image.fromarray(res)
 
 

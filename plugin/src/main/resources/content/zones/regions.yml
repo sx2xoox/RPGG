@@ -575,7 +575,7 @@ nailess_smithy:
   priority: 15
   shape:
     type: cylinder
-    center: [-592, -1156]
+    center: [-580, -1124]
     radius: 28
   title:
     style: subtle
@@ -720,7 +720,7 @@ duel_ottma:
   priority: 15
   shape:
     type: cylinder
-    center: [-1350, -554]
+    center: [-1350, -590]
     radius: 22
   title:
     style: subtle
@@ -736,7 +736,7 @@ duel_camillo:
   priority: 15
   shape:
     type: cylinder
-    center: [-995, -71]
+    center: [-1007, -47]
     radius: 22
   title:
     style: subtle

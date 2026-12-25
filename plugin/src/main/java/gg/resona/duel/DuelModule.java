@@ -13,6 +13,8 @@ import gg.resona.npc.NpcService;
 import gg.resona.npc.hook.ActionHook;
 import gg.resona.npc.hook.NpcContext;
 import gg.resona.zone.ZoneService;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -67,6 +69,16 @@ public final class DuelModule implements RpgModule, Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         task = Bukkit.getScheduler().runTaskTimer(plugin, duels::tick, 40L, 20L);
         sv.register(DuelService.class, duels);
+        plugin.commands().register(Commands.literal("rpgduel")
+                .requires(s -> s.getSender().hasPermission("resona.admin"))
+                .then(Commands.argument("duelist", StringArgumentType.word())
+                        .suggests((c, b) -> {
+                            DuelRules.SIX.forEach(b::suggest);
+                            return b.buildFuture();
+                        })
+                        .executes(c -> c.getSource().getExecutor() instanceof Player p
+                                && duels.challenge(p, StringArgumentType.getString(c, "duelist")) ? 1 : 0))
+                .build(), "RESONA 결투 관리: 대화 없이 결투 시작");
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)

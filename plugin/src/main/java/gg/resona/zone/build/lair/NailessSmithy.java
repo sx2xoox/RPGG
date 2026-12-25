@@ -11,7 +11,7 @@ import gg.resona.zone.worldgen.Dir;
 /** 쇠 없는 대장간 터: a smithy that lost every nail and hinge. The walls stand, what was held by iron lies where it fell. */
 final class NailessSmithy extends Lair {
     NailessSmithy() {
-        super("nailess_smithy", "rustwood", -592, -1156);
+        super("nailess_smithy", "rustwood", -580, -1124);
     }
 
     @Override

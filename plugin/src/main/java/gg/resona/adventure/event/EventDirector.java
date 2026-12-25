@@ -135,6 +135,8 @@ public final class EventDirector {
             if (adv.session(p) == null || p.isDead() || !adv.zones().isRpgWorld(p.getWorld())) continue;
             if (adv.zones().isSafe(p.getLocation())) continue;
             String z = adv.zoneId(p.getLocation());
+            var den = z == null ? null : gg.resona.zone.build.Planners.get(z);
+            if (den != null && den.own() != null) continue;      // a boss's den or a duel ring: nothing else happens there
             if (z != null) byZone.computeIfAbsent(z, k -> new ArrayList<>()).add(p);
         }
         List<String> zones = new ArrayList<>(byZone.keySet());
