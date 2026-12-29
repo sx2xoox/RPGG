@@ -224,7 +224,7 @@ public final class QuestDialogue implements DialogueExtension, QuestActionHook {
     }
 
     private DialogueExtension.Choice changeChoice(QuestDef d) {
-        Component label = Messages.get("quest.choice.change", Text.ph("title", text.name(d)));
+        Component label = Messages.get("quest.choice.change", Text.ph("title", text.plainTitle(d)));
         List<Component> tip = List.of(Messages.get("quest.choice.change_tip"));
         return new DialogueExtension.Choice(label, tip, QuestUi.icon(QuestUi.PROGRESS, Material.BOOK, label, tip),
                 p -> scenes.change(p, d));
