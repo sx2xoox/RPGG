@@ -208,16 +208,21 @@ public final class QuestScenes {
 
     /** The scene of an open talk objective. Finishing it (or picking a stance) completes the objective. */
     public void talk(Player p, QuestDef d, Objective o) {
+        talk(p, d, o, false);
+    }
+
+    /** {@code again}: the player went back to the choices; only the question itself is repeated. */
+    private void talk(Player p, QuestDef d, Objective o, boolean again) {
         PlayerSession s = session(p);
         Scene scene = o.scene();
         if (s == null || scene == null) return;
         String npcId = o.npc();
-        gg.resona.hud.dialogue.Scene.Builder b = screen(p, scene.npc(), npcId).text(body(p, s, scene.lines(), List.of()));
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, scene.npc(), npcId).text(body(p, s, again && !scene.lines().isEmpty() ? List.of(scene.lines().getLast()) : scene.lines(), List.of()));
         if (scene.choices().isEmpty()) {
             b.choice(response(Messages.get("quest.scene.done"), List.of(), pl -> finishTalk(pl, d, o, null)));
         } else {
             for (SceneChoice c : scene.choices()) {
-                b.choice(stance(s, d, c, pl -> pick(pl, d, npcId, c, q -> finishTalk(q, d, o, c), q -> talk(q, d, o))));
+                b.choice(stance(s, d, c, pl -> pick(pl, d, npcId, c, q -> finishTalk(q, d, o, c), q -> talk(q, d, o, true))));
             }
         }
         show(p, b);
