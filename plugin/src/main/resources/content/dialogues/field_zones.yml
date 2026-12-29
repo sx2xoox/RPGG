@@ -650,8 +650,8 @@ bori:
     - {if: {flag: {key: quest.ch5.ledger, value: 1}}, node: after_ledger_pilgrims}
     - {if: {flag: {key: quest.ch5.ledger, value: 2}}, node: after_ledger_burned}
     - {if: {flag: {key: quest.ch5.ledger, value: 3}}, node: after_ledger_sold}
-    - {if: {flag: {key: quest.ch5.salve, value: 1}}, node: after_salve_brewed}
-    - {if: {flag: {key: quest.ch5.salve, value: 2}}, node: after_salve_hunted}
+    - {if: {flag: {key: quest.ch5.salve, value: 1}, quest: {id: ch5_03_ear_salve, state: completed}}, node: after_salve_brewed}
+    - {if: {flag: {key: quest.ch5.salve, value: 2}, quest: {id: ch5_03_ear_salve, state: completed}}, node: after_salve_hunted}
     - {if: {flag: {key: quest.side.witch_book, value: 1}}, node: after_book_mine}
     - {if: {flag: {key: quest.side.witch_book, value: 2}}, node: after_book_pio}
     - {if: {flag: {key: quest.side.witch_book, value: 3}}, node: after_book_burned}

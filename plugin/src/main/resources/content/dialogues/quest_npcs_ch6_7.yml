@@ -58,8 +58,8 @@ niko:
     - {if: {flag: {key: quest.ch6.names, value: 1}, quest: {id: ch6_07_amur, state: completed}}, node: after_called}
     - {if: {flag: {key: quest.ch6.names, value: 2}, quest: {id: ch6_07_amur, state: completed}}, node: after_sealed}
     - {if: {flag: {key: quest.ch6.names, value: 3}, quest: {id: ch6_07_amur, state: completed}}, node: after_kit}
-    - {if: {flag: {key: quest.ch6.lamps, value: 1}}, node: after_mushrooms}
-    - {if: {flag: {key: quest.ch6.lamps, value: 2}}, node: after_tendrils}
+    - {if: {flag: {key: quest.ch6.lamps, value: 1}, quest: {id: ch6_02_lamps, state: completed}}, node: after_mushrooms}
+    - {if: {flag: {key: quest.ch6.lamps, value: 2}, quest: {id: ch6_02_lamps, state: completed}}, node: after_tendrils}
     - greet
   nodes:
     first:
@@ -114,8 +114,8 @@ hagen:
     - {if: {flag: {key: quest.ch7.toll, value: 1}}, node: after_toll_seel}
     - {if: {flag: {key: quest.ch7.toll, value: 2}}, node: after_toll_self}
     - {if: {flag: {key: quest.ch7.toll, value: 3}}, node: after_toll_wind}
-    - {if: {flag: {key: quest.ch7.metal, value: 1}}, node: after_ingots}
-    - {if: {flag: {key: quest.ch7.metal, value: 2}}, node: after_shards}
+    - {if: {flag: {key: quest.ch7.metal, value: 1}, quest: {id: ch7_02_rations, state: completed}}, node: after_ingots}
+    - {if: {flag: {key: quest.ch7.metal, value: 2}, quest: {id: ch7_02_rations, state: completed}}, node: after_shards}
     - greet
   nodes:
     first:

@@ -362,6 +362,9 @@ public final class DialogueRunner {
         return null;
     }
 
+    /** Extra choices shown above the NPC's own ones: three rows are visible before "다른 용건". */
+    private static final int EXTENSIONS_FIRST = 2;
+
     /**
      * Extra choices of other modules (quests). All of them are listed: the HUD box pages past four rows ("다른 용건"),
      * the chest screen moves the rest to a choice screen.
@@ -377,8 +380,10 @@ public final class DialogueRunner {
                 plugin.getLogger().log(Level.SEVERE, "[npc] dialogue extension failed", ex);
             }
         }
+        // quests come first (hand-ins, scenes ...), but at most two before the NPC's own topics (shop, talk)
+        int at = 0;
         for (DialogueExtension.Choice c : extra) {
-            choices.add(Scene.Choice.of(c.label(), c.tooltip(), pl -> runExtra(pl, ses, node, c)).withIcon(c.icon()));
+            choices.add(at < EXTENSIONS_FIRST ? at++ : choices.size(), Scene.Choice.of(c.label(), c.tooltip(), pl -> runExtra(pl, ses, node, c)).withIcon(c.icon()));
         }
     }
 
