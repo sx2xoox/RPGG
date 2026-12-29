@@ -9,6 +9,7 @@ import gg.resona.item.ItemService;
 import gg.resona.mob.MobService;
 import gg.resona.npc.DialogueService;
 import gg.resona.npc.NpcService;
+import gg.resona.profession.ProfessionService;
 import gg.resona.zone.WaystoneService;
 import gg.resona.zone.ZoneService;
 import org.jetbrains.annotations.Nullable;
@@ -67,6 +68,10 @@ public final class Deps {
 
     public @Nullable SkillService skills() {
         return find(SkillService.class);
+    }
+
+    public @Nullable ProfessionService professions() {
+        return find(ProfessionService.class);
     }
 
     public @Nullable MobService mobs() {

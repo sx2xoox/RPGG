@@ -184,7 +184,7 @@ ch6_02_lamps:
               - "기름은 다 떨어졌어. 방법은 둘이야. 바닥 근처 등불버섯을 캐 오든가, 공허 촉수 토막을 구해 오든가. 촉수는 태우면 파랗게 오래 가. 냄새가 좀 나지만."
             choices:
               - label: 버섯을 캐 올게.
-                tooltip: "<c:muted>등불버섯 채집 · 약초 채집 기술 60</c:muted>"
+                tooltip: "<c:muted>등불버섯 채집</c:muted>"
                 reply:
                   - "캐 본 적 있어? 밑동째 뽑으면 안 돼. 갓만 따. 밑동은 다음 사람 몫이야. 형이 늘 그랬어."
                 flags: {quest.ch6.lamps: 1}
@@ -196,7 +196,7 @@ ch6_02_lamps:
     # 갈림길: 니코에게 고른 연료에 따라 채집 또는 수집
     - id: mushrooms
       when: {flags: {quest.ch6.lamps: 1}}
-      journal: 심연 바닥의 등불버섯을 캔다. 갓만 따고 밑동은 남긴다.
+      journal: 심연 바닥의 등불버섯을 캔다. 갓만 따고 밑동은 남긴다. 니코에게 말하면 다른 방법으로 바꿀 수 있다.
       objectives:
         - type: gather
           node: herb_lantern_mushroom

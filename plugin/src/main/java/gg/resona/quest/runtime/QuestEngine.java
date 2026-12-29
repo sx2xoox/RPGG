@@ -24,6 +24,7 @@ import gg.resona.quest.data.ActiveQuest;
 import gg.resona.quest.data.BountyBoard;
 import gg.resona.quest.data.CompletedQuest;
 import gg.resona.quest.data.QuestData;
+import gg.resona.quest.logic.Branches;
 import gg.resona.quest.logic.ObjectiveMatcher;
 import gg.resona.quest.logic.Progression;
 import gg.resona.quest.logic.QuestRules;
@@ -973,8 +974,76 @@ public final class QuestEngine {
 
     // ------------------------------------------------------------------ scenes
 
-    /** A scene stance: its flags and reputation. */
-    public void applyStance(PlayerSession s, QuestDef d, gg.resona.quest.model.SceneChoice c) {
+    /** What a node or recipe needs; nothing when the profession module is off. */
+    private Branches.@Nullable Need need(ObjectiveType type, String key) {
+        gg.resona.profession.ProfessionService ps = deps.professions();
+        if (ps == null) return null;
+        return type == ObjectiveType.GATHER
+                ? ps.node(key).map(n -> new Branches.Need(n.profession(), n.level())).orElse(null)
+                : ps.recipe(key).map(r -> new Branches.Need(r.profession(), r.level())).orElse(null);
+    }
+
+    /** One profession level a choice asks for, next to the character's own. */
+    public record SkillNeed(gg.resona.profession.model.Profession profession, int have, int need) {
+        public boolean met() {
+            return have >= need;
+        }
+    }
+
+    /** Profession levels the branch behind a choice asks for (empty for most choices). */
+    public List<SkillNeed> skillNeeds(PlayerSession s, QuestDef d, gg.resona.quest.model.SceneChoice c) {
+        gg.resona.profession.ProfessionService ps = deps.professions();
+        if (ps == null) return List.of();
+        List<SkillNeed> out = new ArrayList<>();
+        Branches.needs(d, c, this::need).forEach((p, lv) -> out.add(new SkillNeed(p, ps.level(s, p), lv)));
+        return out;
+    }
+
+    /** The talk scene whose choice can still be changed for this running quest, or null. */
+    public Branches.@Nullable Origin changeable(PlayerSession s, QuestDef d) {
+        ActiveQuest a = active(s, d.id());
+        return a == null ? null : Branches.changeable(d, a, this::need);
+    }
+
+    /**
+     * Changes the choice of a running branch without dropping the quest: the other choice takes effect and the quest
+     * restarts from the first stage of its branch. False when the branch is over or the choice is already in effect.
+     */
+    public boolean changeChoice(PlayerSession s, QuestDef d, gg.resona.quest.model.SceneChoice c) {
+        ActiveQuest a = active(s, d.id());
+        Branches.Origin from = changeable(s, d);
+        if (a == null || from == null) return false;
+        List<gg.resona.quest.model.SceneChoice> all = from.talk().scene().choices();
+        if (!all.contains(c) || c.equals(Branches.chosen(all, k -> flag(s, k)))) return false;
+        applyStance(s, d, from.talk().scene(), c);
+        edit(s);
+        a.stage = from.stage();
+        a.resetProgress(d.stage(a.stage).objectives().size());
+        fill(d.stage(a.stage), a);
+        settle(s, d, a, false);
+        changed(s);
+        return true;
+    }
+
+    /**
+     * A talk scene stance: its flags and reputation. When another stance of the same scene is already in effect
+     * (the choice is changed, or the quest was dropped and taken again) that one's reputation is taken back first
+     * and nothing is paid a second time.
+     */
+    public void applyStance(PlayerSession s, QuestDef d, gg.resona.quest.model.Scene scene, gg.resona.quest.model.SceneChoice c) {
+        gg.resona.quest.model.SceneChoice before = Branches.chosen(scene.choices(), k -> flag(s, k));
+        if (before != null) {
+            if (before.equals(c)) return;
+            for (String k : before.flags().keySet()) if (!c.flags().containsKey(k)) setFlag(s, k, 0);
+            Map<String, Integer> back = new HashMap<>();
+            before.reputation().forEach((f, n) -> back.put(f, -n));
+            c.reputation().forEach((f, n) -> back.merge(f, n, Integer::sum));
+            back.values().removeIf(n -> n == 0);
+            for (Map.Entry<String, Integer> e : c.flags().entrySet()) setFlag(s, e.getKey(), e.getValue());
+            sceneReputation(s, back, "quest:" + d.id());
+            changed(s);
+            return;
+        }
         for (Map.Entry<String, Integer> e : c.flags().entrySet()) setFlag(s, e.getKey(), e.getValue());
         sceneReputation(s, c.reputation(), "quest:" + d.id());
         List<ItemStack> given = stanceRewards(s, d, c, payoutLevel(d, peek(s).active.get(d.id())));

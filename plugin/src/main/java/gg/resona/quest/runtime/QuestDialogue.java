@@ -12,6 +12,7 @@ import gg.resona.npc.hook.QuestState;
 import gg.resona.profile.PlayerSession;
 import gg.resona.quest.data.ActiveQuest;
 import gg.resona.quest.data.QuestData;
+import gg.resona.quest.logic.Branches;
 import gg.resona.quest.logic.Progression;
 import gg.resona.quest.logic.QuestRules;
 import gg.resona.quest.menu.BountyBoardScreen;
@@ -187,6 +188,8 @@ public final class QuestDialogue implements DialogueExtension, QuestActionHook {
                     out.add(new Entry(1, order(d), talkChoice(d, o)));
                 }
             }
+            Branches.Origin from = engine.changeable(s, d);
+            if (from != null && npc.equals(from.talk().npc())) out.add(new Entry(2, order(d), changeChoice(d)));
             if (npc.equals(d.turnIn()) && !d.progress().isEmpty()) out.add(new Entry(3, order(d), progressChoice(d, npc)));
         }
         for (QuestDef d : engine.quests()) {
@@ -218,6 +221,13 @@ public final class QuestDialogue implements DialogueExtension, QuestActionHook {
         return new DialogueExtension.Choice(text.name(d), tip,
                 QuestUi.icon(QuestUi.PROGRESS, Material.WRITABLE_BOOK, text.name(d), tip),
                 p -> scenes.talk(p, d, o));
+    }
+
+    private DialogueExtension.Choice changeChoice(QuestDef d) {
+        Component label = Messages.get("quest.choice.change", Text.ph("title", text.name(d)));
+        List<Component> tip = List.of(Messages.get("quest.choice.change_tip"));
+        return new DialogueExtension.Choice(label, tip, QuestUi.icon(QuestUi.PROGRESS, Material.BOOK, label, tip),
+                p -> scenes.change(p, d));
     }
 
     private DialogueExtension.Choice offerChoice(PlayerSession s, QuestDef d, String npc) {

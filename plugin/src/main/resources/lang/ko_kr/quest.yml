@@ -135,9 +135,25 @@ quest:
     offer_tip: "<c:muted><kind> · 권장 레벨 <level></c:muted>"
     summary: "<c:text><text></c:text>"
     progress_tip: "<c:muted>진행 상황 확인</c:muted>"
+    change: "<title> <c:muted>방법 바꾸기</c:muted>"
+    change_tip: "<c:muted>퀘스트를 포기하지 않고 다른 방법 선택</c:muted>"
     title: "보상 선택 · <title>"
     intro: "<c:text><title></c:text> <c:muted>보상 중 하나를 고릅니다.</c:muted>"
     pick_hint: "<c:primary>클릭</c:primary> <c:muted>이 보상 받기</c:muted>"
+
+  # ------------------------------------------------------------------ choices that need a profession level
+  skill:
+    met: "<skill> <c:success><have>/<need></c:success>"
+    short: "<skill> <c:error><have>/<need></c:error>"
+    sep: "<c:dim> · </c:dim>"
+    lack: "<skill> <c:text><need> 필요</c:text> <c:error>현재 <have></c:error>"
+    warn: "<c:warning>지금 기술 레벨로는 이 방법을 끝낼 수 없습니다.</c:warning>"
+    other: "다시 고른다"
+    anyway: "그래도 이 방법으로 한다"
+    anyway_tip: "<c:muted>기술 레벨을 올려서 진행 · 나중에 바꾸기 가능</c:muted>"
+    change_text: "<c:text>다른 방법으로 바꿉니다.</c:text>"
+    change_lose: "<c:muted>지금 방법으로 쌓은 진행은 사라지고, 모은 물건은 남습니다.</c:muted>"
+    keep: "그대로 둔다"
 
   # ------------------------------------------------------------------ quest scenes (dialogue screen)
   scene:

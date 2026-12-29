@@ -199,7 +199,7 @@ ch5_03_ear_salve:
               - "니가 난초 캐서 회복약을 달여 오든가, 두꺼비 잡아서 분비샘을 가져오든가. 어느 쪽이여?"
             choices:
               - label: 직접 달여 올게.
-                tooltip: "<c:muted>들꽃 순례단 평판 · 약초 채집 48, 연금술 48 필요</c:muted>"
+                tooltip: "<c:muted>들꽃 순례단 평판</c:muted>"
                 reply:
                   - "워메, 손재주 있는 사람이네? 난초는 꽃잎 뒤가 푸른 놈으로 캐. 흰 놈은 늪쑥이랑 헷갈리는 거여. 그거 넣으면 귀가 아니라 입이 막혀."
                 flags: {quest.ch5.salve: 1}
@@ -212,7 +212,7 @@ ch5_03_ear_salve:
     - id: brew
       when: {flags: {quest.ch5.salve: 1}}
       ordered: true
-      journal: 늪 난초를 캐서 늪 회복약을 직접 달인다. 보리는 그 약을 연고 밑으로 쓴다.
+      journal: 늪 난초를 캐서 늪 회복약을 직접 달인다. 보리는 그 약을 연고 밑으로 쓴다. 보리에게 말하면 다른 방법으로 바꿀 수 있다.
       objectives:
         - type: gather
           node: herb_marsh_orchid

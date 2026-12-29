@@ -13,6 +13,7 @@ import gg.resona.npc.NpcService;
 import gg.resona.npc.model.NpcDef;
 import gg.resona.profile.PlayerSession;
 import gg.resona.quest.data.ActiveQuest;
+import gg.resona.quest.logic.Branches;
 import gg.resona.quest.logic.ObjectiveMatcher;
 import gg.resona.quest.logic.Progression;
 import gg.resona.quest.model.Objective;
@@ -45,6 +46,9 @@ import java.util.function.Consumer;
  * left open from before a change can never accept twice or pay twice.
  */
 public final class QuestScenes {
+
+    /** No NPC has this id: the scene is told by the narrator, not put in the NPC's mouth. */
+    private static final String NARRATOR = "";
 
     private final QuestEngine engine;
     private final QuestText text;
@@ -213,11 +217,73 @@ public final class QuestScenes {
             b.choice(response(Messages.get("quest.scene.done"), List.of(), pl -> finishTalk(pl, d, o, null)));
         } else {
             for (SceneChoice c : scene.choices()) {
-                List<Component> tip = c.tooltip().isBlank() ? List.of() : List.of(Text.mm(c.tooltip()));
-                b.choice(response(Text.mm(c.label()), tip, pl -> finishTalk(pl, d, o, c)));
+                b.choice(stance(s, d, c, pl -> pick(pl, d, npcId, c, q -> finishTalk(q, d, o, c), q -> talk(q, d, o))));
             }
         }
         show(p, b);
+    }
+
+    /** A stance option; one that leads to gathering or crafting shows the character's level next to the needed one. */
+    private gg.resona.hud.dialogue.Scene.Choice stance(PlayerSession s, QuestDef d, SceneChoice c, Consumer<Player> onPick) {
+        List<QuestEngine.SkillNeed> needs = engine.skillNeeds(s, d, c);
+        Component line = c.tooltip().isBlank() ? null : Text.mm(c.tooltip());
+        for (QuestEngine.SkillNeed n : needs) {
+            Component one = Messages.get(n.met() ? "quest.skill.met" : "quest.skill.short", skill(n));
+            line = line == null ? one : line.append(Messages.get("quest.skill.sep")).append(one);
+        }
+        return response(Text.mm(c.label()), line == null ? List.of() : List.of(line), onPick);
+    }
+
+    private static TagResolver[] skill(QuestEngine.SkillNeed n) {
+        return new TagResolver[]{Text.ph("skill", Messages.get("profession.name." + n.profession().id())),
+                Text.ph("have", n.have()), Text.ph("need", n.need())};
+    }
+
+    /** Runs the pick; when the character's profession levels are too low it first says so and asks again. */
+    private void pick(Player p, QuestDef d, String npcId, SceneChoice c, Consumer<Player> go, Consumer<Player> back) {
+        PlayerSession s = session(p);
+        if (s == null) return;
+        List<Component> lines = new ArrayList<>();
+        for (QuestEngine.SkillNeed n : engine.skillNeeds(s, d, c)) {
+            if (!n.met()) lines.add(Messages.get("quest.skill.lack", skill(n)));
+        }
+        if (lines.isEmpty()) {
+            go.accept(p);
+            return;
+        }
+        lines.addFirst(Messages.get("quest.skill.warn"));
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, NARRATOR, npcId).text(body(p, s, List.of(), lines));
+        b.choice(response(Messages.get("quest.skill.other"), List.of(), back));
+        b.choice(response(Messages.get("quest.skill.anyway"), List.of(Messages.get("quest.skill.anyway_tip")), go));
+        show(p, b);
+    }
+
+    // ------------------------------------------------------------------ changing a choice
+
+    /** Offers the other ways of a running branch (gathering / crafting or something else) at the NPC who asked. */
+    public void change(Player p, QuestDef d) {
+        PlayerSession s = session(p);
+        Branches.Origin from = s == null ? null : engine.changeable(s, d);
+        if (from == null || from.talk().scene() == null) return;
+        Scene scene = from.talk().scene();
+        String npcId = from.talk().npc();
+        SceneChoice now = Branches.chosen(scene.choices(), k -> engine.flag(s, k));
+        gg.resona.hud.dialogue.Scene.Builder b = screen(p, NARRATOR, npcId).text(body(p, s, List.of(),
+                List.of(Messages.get("quest.skill.change_text"), Messages.get("quest.skill.change_lose"))));
+        for (SceneChoice c : scene.choices()) {
+            if (c.equals(now)) continue;
+            b.choice(stance(s, d, c, pl -> pick(pl, d, npcId, c, q -> finishChange(q, d, from.talk(), c), q -> change(q, d))));
+        }
+        b.choice(response(Messages.get("quest.skill.keep"), List.of(), pl -> backToNpc(pl, npcId)));
+        show(p, b);
+    }
+
+    private void finishChange(Player p, QuestDef d, Objective o, SceneChoice c) {
+        PlayerSession s = session(p);
+        if (s == null || !engine.changeChoice(s, d, c)) return;
+        if (!c.reply().isEmpty()) {
+            show(p, screen(p, o.scene() == null ? null : o.scene().npc(), o.npc()).text(body(p, s, c.reply(), List.of())));
+        }
     }
 
     private boolean talkOpen(PlayerSession s, QuestDef d, Objective o) {
@@ -231,7 +297,7 @@ public final class QuestScenes {
     private void finishTalk(Player p, QuestDef d, Objective o, @Nullable SceneChoice c) {
         PlayerSession s = session(p);
         if (s == null || !talkOpen(s, d, o)) return;
-        if (c != null) engine.applyStance(s, d, c);
+        if (c != null) engine.applyStance(s, d, o.scene(), c);
         RpgActivityEvent.fire(p, Activity.TALK, o.npc(), 1, Map.of(ObjectiveMatcher.SCENE_CONTEXT, d.id() + "/" + o.id(), "dialogue", "quest"));
         if (c != null && !c.reply().isEmpty()) {
             show(p, screen(p, o.scene() == null ? null : o.scene().npc(), o.npc()).text(body(p, s, c.reply(), List.of())));

@@ -64,6 +64,10 @@ public final class ProfessionService {
         return Optional.ofNullable(view.get().recipe(id));
     }
 
+    public Optional<NodeDef> node(String id) {
+        return Optional.ofNullable(view.get().node(id));
+    }
+
     /** The gathering node at a block (promoted nodes once their chunk is indexed), if any. */
     public Optional<NodeDef> nodeAt(Block block) {
         return Optional.ofNullable(gather.identify(block));
