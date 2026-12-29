@@ -226,12 +226,17 @@ public final class QuestScenes {
     /** A stance option; one that leads to gathering or crafting shows the character's level next to the needed one. */
     private gg.resona.hud.dialogue.Scene.Choice stance(PlayerSession s, QuestDef d, SceneChoice c, Consumer<Player> onPick) {
         List<QuestEngine.SkillNeed> needs = engine.skillNeeds(s, d, c);
-        Component line = c.tooltip().isBlank() ? null : Text.mm(c.tooltip());
+        List<Component> tip = new ArrayList<>();
+        if (!c.tooltip().isBlank()) tip.add(Text.mm(c.tooltip()));
+        Component line = null;
         for (QuestEngine.SkillNeed n : needs) {
             Component one = Messages.get(n.met() ? "quest.skill.met" : "quest.skill.short", skill(n));
             line = line == null ? one : line.append(Messages.get("quest.skill.sep")).append(one);
         }
-        return response(Text.mm(c.label()), line == null ? List.of() : List.of(line), onPick);
+        if (line == null) return response(Text.mm(c.label()), tip, onPick);
+        tip.add(line);
+        // the box has one line for the highlighted choice: the levels matter more there than the summary
+        return response(Text.mm(c.label()), tip, onPick).withDescription(line);
     }
 
     private static TagResolver[] skill(QuestEngine.SkillNeed n) {
