@@ -55,6 +55,7 @@ public final class DpsSimulator {
 
     public static final double TICK = 0.05;
     public static final double GCD = 0.4;
+    public static final double OPENING_SECONDS = 10;
     public static final double BOLT_MIN = 0.3;
     public static final double CDR_CAP = 0.40;
     public static final double BOW_DRAW = 1.0;
@@ -74,14 +75,31 @@ public final class DpsSimulator {
     public record Scenario(String id, int targets, double seconds) {
         public static final Scenario SINGLE = new Scenario("single", 1, 180);
         public static final Scenario AREA = new Scenario("area", 5, 180);
+        /** Like {@link #AREA}, but basic attacks catch neighbours too, as in play. The class bands were set without that. */
+        public static final Scenario GROUP = new Scenario("group", 5, 180);
+
+        boolean sweeps() {
+            return id.equals(GROUP.id);
+        }
 
         public Scenario withSeconds(double s) {
             return new Scenario(id, targets, s);
         }
     }
 
-    /** Equipment of the character: average weapon damage before the family factor and main stat from gear. */
-    public record Gear(double weaponAverage, double mainStat) {
+    /**
+     * Equipment of the character: average weapon damage before the family factor, main stat from gear and what else the
+     * pieces give (implicit affixes; empty in the class bands, filled in by the full report).
+     */
+    public record Gear(double weaponAverage, double mainStat, Map<Stat, Double> extra) {
+
+        public Gear(double weaponAverage, double mainStat) {
+            this(weaponAverage, mainStat, Map.of());
+        }
+
+        public Gear with(Map<Stat, Double> extra) {
+            return new Gear(weaponAverage, mainStat, extra);
+        }
 
         /** Gear pieces assumed to carry the class's main-stat prefix (weapon, 4 armor, 2 jewels, relic). */
         public static final int MAIN_STAT_PIECES = 8;
@@ -118,9 +136,14 @@ public final class DpsSimulator {
         }
     }
 
-    /** Simulation output. */
+    /**
+     * Simulation output.
+     *
+     * @param opening damage per second over the first ten seconds
+     * @param party   what a party member standing by gains on average: shared damage buffs and marks on the target
+     */
     public record Result(double dps, double seconds, Map<String, Double> bySource, Map<String, Integer> bar,
-                         Map<String, Integer> casts) {
+                         Map<String, Integer> casts, double opening, double party) {
     }
 
     private final Map<String, SkillDef> skills;
@@ -215,6 +238,7 @@ public final class DpsSimulator {
         double avg = b.gear().weaponAverage() * b.weapon().type().damageFactor();
         acc.add(Stat.WEAPON_DAMAGE_MIN, avg * (1 - Balance.WEAPON_SPREAD));
         acc.add(Stat.WEAPON_DAMAGE_MAX, avg * (1 + Balance.WEAPON_SPREAD));
+        for (Map.Entry<Stat, Double> e : b.gear().extra().entrySet()) acc.add(e.getKey(), e.getValue());
         for (Map.Entry<Stat, Double> e : mods.stats().entrySet()) acc.add(e.getKey(), e.getValue());
         return StatService.finish(L, acc);
     }
@@ -360,6 +384,7 @@ public final class DpsSimulator {
         final Map<String, Effect> target = new HashMap<>();
         final Map<String, Double> self = new HashMap<>();
         final Map<String, Integer> selfCount = new HashMap<>();
+        final Set<String> shared = new java.util.HashSet<>();
         int drLevel;
         double drResetAt;
         String prevSkill;
@@ -404,8 +429,11 @@ public final class DpsSimulator {
             int steps = (int) Math.round(sc.seconds() / TICK);
             double regen = sheet.get(Stat.MANA_REGEN);
             double maxMana = sheet.get(Stat.MAX_MANA);
+            double opening = 0, party = 0;
             for (int i = 0; i < steps; i++) {
                 t = i * TICK;
+                if (t <= OPENING_SECONDS) opening = total;
+                party += (1 + sharedEmpower()) * (1 + taken()) - 1;
                 while (!events.isEmpty() && events.peek().at() <= t + 1e-9) events.poll().run().run();
                 tickStatuses();
                 mana = Math.min(maxMana, mana + regen * TICK);
@@ -415,7 +443,7 @@ public final class DpsSimulator {
                 }
             }
             double dps = total / sc.seconds();
-            return new Result(dps, sc.seconds(), bySource, bar, casts);
+            return new Result(dps, sc.seconds(), bySource, bar, casts, opening / OPENING_SECONDS, party / steps);
         }
 
         void castBest() {
@@ -524,6 +552,7 @@ public final class DpsSimulator {
                             applyTarget(def, dur, stacks, n, d.id());
                             mark(d.id());
                         } else if (selfReceives(st.selector())) {
+                            if (st.selector().isArea()) shared.add(def.id());
                             addSelf(def, dur, stacks);
                         }
                     }
@@ -610,7 +639,7 @@ public final class DpsSimulator {
                     WeaponFamily.Bolt bolt = w.bolt();
                     basicReady = t + Math.max(BOLT_MIN, bolt.cooldown() / (1 + as));
                     damage(null, Set.of(), HitFilter.Kind.BASIC, b.attribute() == null ? bolt.element() : own, grown * bolt.coefficient() * (bolt.returns() ? 2 : 1),
-                            true, false, 1, false);
+                            true, false, !sc.sweeps() ? 1 : bolt.pierce() < 0 ? Math.min(sc.targets(), 3) : Math.min(sc.targets(), 1 + bolt.pierce()), false);
                 }
                 case SWING -> {
                     // single target at the best distance (whip tip); combo bonus averaged over the chain
@@ -624,6 +653,10 @@ public final class DpsSimulator {
                         coef = (coef * (sw.combo().every() - 1) + comboCoef + bolt) / sw.combo().every();
                     }
                     damage(null, Set.of(), HitFilter.Kind.BASIC, own, grown * coef, true, false, 1, false);
+                    // a sweeping weapon also catches the neighbours, for a share
+                    int others = !sc.sweeps() ? 0 : Math.min(sc.targets(), Math.min(sw.maxTargets(), sw.angle() >= 90 ? 4 : 3)) - 1;
+                    if (others > 0 && sw.secondaryFactor() > 0) damage(null, Set.of(), HitFilter.Kind.BASIC, own,
+                            grown * coef * sw.secondaryFactor(), true, false, others, false);
                 }
             }
             if (tier.step() > 0 && ++basics % BasicGrowth.FINISHER_EVERY == 0) {
@@ -663,7 +696,7 @@ public final class DpsSimulator {
                 critMult = 1 + cc * (cd + bonus - 1);
             }
             double dealt = 1 + selfEmpower();
-            double taken = 1 + statusMagnitude("shock") * stacks("shock") + statusMagnitude("brand") * stacks("brand");
+            double taken = 1 + taken();
             double amount = weapon * coef * main * ampMult * critMult * (1 - mitigation) * dealt * taken * talent;
             double sum = amount * n;
             total += sum;
@@ -834,6 +867,21 @@ public final class DpsSimulator {
             selfCount.put(def.id(), Math.min(Math.max(1, def.maxStacks()), now + Math.max(1, stacks)));
             double cap = def.maxDurationTicks() > 0 ? def.maxDurationTicks() / 20.0 : Double.MAX_VALUE;
             self.merge(def.id(), t + Math.min(cap, dur), Math::max);
+        }
+
+        /** Extra damage the target takes from anyone. */
+        double taken() {
+            return statusMagnitude("shock") * stacks("shock") + statusMagnitude("brand") * stacks("brand");
+        }
+
+        /** The part of the damage buffs that allies around the character get too. */
+        double sharedEmpower() {
+            double sum = 0;
+            for (String id : shared) {
+                StatusEffectDef d = statuses.get(id);
+                if (d != null && d.mechanic() == StatusMechanic.EMPOWER) sum += d.magnitude() * selfStacks(id);
+            }
+            return sum;
         }
 
         double selfEmpower() {
