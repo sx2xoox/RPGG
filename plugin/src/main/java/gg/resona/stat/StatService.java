@@ -101,7 +101,7 @@ public final class StatService {
         out.set(Stat.ATTACK_SPEED_PERCENT, out.get(Stat.ATTACK_SPEED_PERCENT) + 0.001 * dex);
         out.set(Stat.ARMOR, out.get(Stat.ARMOR) + 0.5 * vit);
         out.set(Stat.COOLDOWN_REDUCTION, Balance.cooldownReduction(spi, out.get(Stat.COOLDOWN_REDUCTION)));
-        out.set(Stat.HEALING_PERCENT, out.get(Stat.HEALING_PERCENT) + 0.003 * spi);
+        out.set(Stat.HEALING_PERCENT, out.get(Stat.HEALING_PERCENT) + Balance.HEALING_PER_SPIRIT * spi);
         out.set(Stat.DODGE_CHANCE, Math.min(0.5, out.get(Stat.DODGE_CHANCE)));
         out.set(Stat.DAMAGE_REDUCTION, Math.min(0.6, out.get(Stat.DAMAGE_REDUCTION)));
         out.set(Stat.MOVE_SPEED_PERCENT, Math.clamp(out.get(Stat.MOVE_SPEED_PERCENT), -0.8, 1.0));

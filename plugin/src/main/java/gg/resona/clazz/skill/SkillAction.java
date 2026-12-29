@@ -19,12 +19,15 @@ public sealed interface SkillAction {
                   boolean ignoreArmor, boolean basic, Fx.Hit hit) implements SkillAction {
     }
 
-    /** Heal = avg weapon damage × coefficient × main-stat multiplier + target max health × percent. */
-    record Heal(Selector selector, Scaled coefficient, Scaled percent, Fx.Hit hit) implements SkillAction {
+    /**
+     * Heal = the caster's max health × percent. Health is the one number that grows as slowly as what has to be filled:
+     * weapon damage and the main stat grow with monster health and would outrun it many times over.
+     */
+    record Heal(Selector selector, Scaled percent, Fx.Hit hit) implements SkillAction {
     }
 
     /** Absorb shield (combat {@code shield} effect) sized like {@link Heal}. Duration in seconds. */
-    record Shield(Selector selector, Scaled coefficient, Scaled percent, Scaled duration, Fx.Hit hit) implements SkillAction {
+    record Shield(Selector selector, Scaled percent, Scaled duration, Fx.Hit hit) implements SkillAction {
     }
 
     /**

@@ -108,7 +108,7 @@ public final class EngravingApplier {
             case SkillAction.Rubble r when el != null && r.color() != null -> new SkillAction.Rubble(r.art(), s.paint().turn(r.color(), el), r.radius(),
                     r.angle(), r.count(), r.lanes(), r.size(), r.ticks(), r.step(), r.delay(), r.at());
             case SkillAction.Drawn d -> new SkillAction.Drawn(ElementFx.book(d.book(), el, s.paint()), d.arm());
-            case SkillAction.Heal h -> new SkillAction.Heal(h.selector(), h.coefficient(), h.percent(), ElementFx.hit(h.hit(), el, s.paint()));
+            case SkillAction.Heal h -> new SkillAction.Heal(h.selector(), h.percent(), ElementFx.hit(h.hit(), el, s.paint()));
             case SkillAction.Zone z -> new SkillAction.Zone(z.radius(), z.duration(), z.interval(), z.follow(), z.trigger(), z.armTicks(),
                     z.maxTriggers(), z.at(), z.limit(), z.actions(), ElementFx.particle(z.ring(), el, s.paint()), z.display(), z.answer());
             case SkillAction.Chain c -> new SkillAction.Chain(c.jumps(), c.range(), c.falloff(), c.jumpDelay(), c.actions(),
@@ -198,8 +198,8 @@ public final class EngravingApplier {
         return a -> switch (a) {
             case SkillAction.Damage d -> new SkillAction.Damage(d.selector(), times(d.coefficient(), f), d.element(), d.dot(),
                     d.canCrit(), d.ignoreArmor(), d.basic(), d.hit());
-            case SkillAction.Heal h -> new SkillAction.Heal(h.selector(), times(h.coefficient(), f), times(h.percent(), f), h.hit());
-            case SkillAction.Shield sh -> new SkillAction.Shield(sh.selector(), times(sh.coefficient(), f), times(sh.percent(), f),
+            case SkillAction.Heal h -> new SkillAction.Heal(h.selector(), times(h.percent(), f), h.hit());
+            case SkillAction.Shield sh -> new SkillAction.Shield(sh.selector(), times(sh.percent(), f),
                     sh.duration(), sh.hit());
             default -> a;
         };
@@ -333,8 +333,8 @@ public final class EngravingApplier {
                     d.dot(), d.canCrit(), d.ignoreArmor(), d.basic(), d.hit());
             case SkillAction.Status s -> s.selector() == null ? a : new SkillAction.Status(f.apply(s.selector()), s.effect(), s.duration(),
                     s.stacks(), s.chance(), s.hit(), s.stacksFrom());
-            case SkillAction.Heal h -> h.selector() == null ? a : new SkillAction.Heal(f.apply(h.selector()), h.coefficient(), h.percent(), h.hit());
-            case SkillAction.Shield sh -> sh.selector() == null ? a : new SkillAction.Shield(f.apply(sh.selector()), sh.coefficient(),
+            case SkillAction.Heal h -> h.selector() == null ? a : new SkillAction.Heal(f.apply(h.selector()), h.percent(), h.hit());
+            case SkillAction.Shield sh -> sh.selector() == null ? a : new SkillAction.Shield(f.apply(sh.selector()),
                     sh.percent(), sh.duration(), sh.hit());
             case SkillAction.RemoveStatus r -> r.selector() == null ? a : new SkillAction.RemoveStatus(f.apply(r.selector()), r.effect(), r.stacks());
             case SkillAction.Cleanse c -> c.selector() == null ? a : new SkillAction.Cleanse(f.apply(c.selector()), c.hit(), c.max());

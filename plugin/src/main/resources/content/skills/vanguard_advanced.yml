@@ -198,9 +198,8 @@ aegis_wall:
   tags: [shield]
   actions:
     - type: shield
+      percent: {base: 0.18, per_rank: 0.02}
       area: {radius: 7, at: caster}
-      coefficient: {base: 1.6, per_rank: 0.15}
-      percent: {base: 0.10, per_rank: 0.015}
       duration: 8
       hit: {particle: end_rod, count: 8}
     - type: taunt

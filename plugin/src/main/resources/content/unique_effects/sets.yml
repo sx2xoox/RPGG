@@ -52,7 +52,7 @@ set_prism_sage_4:
 set_ashen_choir_4:
   set: {id: ashen_choir, pieces: 4}
   name: 늪 위의 찬가
-  description: [신성 피해를 주면 반경 6칸의 아군이 최대 생명력의 2.5%만큼 회복하고 3초 동안 재생을 얻는다. (4초에 한 번)]
+  description: [신성 피해를 주면 반경 6칸의 아군이 내 최대 생명력의 2.5%만큼 회복하고 3초 동안 재생을 얻는다. (4초에 한 번)]
   axis: [support, element]
   procs:
     - trigger: hit
@@ -89,7 +89,7 @@ set_edge_tempo_4:
 set_pilgrim_chord_4:
   set: {id: pilgrim_chord, pieces: 4}
   name: 저절로 맞는 화음
-  description: [스킬을 쓰면 반경 6칸의 아군이 최대 생명력의 3%만큼 회복하고 2초 동안 신속을 얻는다. (5초에 한 번)]
+  description: [스킬을 쓰면 반경 6칸의 아군이 내 최대 생명력의 3%만큼 회복하고 2초 동안 신속을 얻는다. (5초에 한 번)]
   axis: [support]
   procs:
     - trigger: cast
@@ -120,7 +120,7 @@ set_mire_boatman_4:
 set_tightrope_troupe_4:
   set: {id: tightrope_troupe, pieces: 4}
   name: 줄 위에선 안 떨어진다
-  description: [박자가 쌓인 동안 받는 피해가 10% 줄어든다. 박자가 쌓인 동안 치명타가 터지면 3초 동안 최대 생명력 4%의 보호막을 얻고, 반경 5칸의 아군이 1.5초 동안 신속을 얻는다. (3초에 한 번)]
+  description: [박자가 쌓인 동안 받는 피해가 10% 줄어든다. 박자가 쌓인 동안 치명타가 터지면 3초 동안 내 최대 생명력 4%의 보호막을 얻고, 반경 5칸의 아군이 1.5초 동안 신속을 얻는다. (3초에 한 번)]
   axis: [support, tank]
   modifiers:
     - {type: taking, multiplier: 0.9, when: {self_status: tempo}}

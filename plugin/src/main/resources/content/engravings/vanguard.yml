@@ -431,7 +431,7 @@ titans_fall_holy:
   kind: element
   tier: 4
   name: 빛의 거인
-  description: [신성 피해를 주고, 떨어진 자리의 아군을 최대 생명력의 8%만큼 회복한다.]
+  description: [신성 피해를 주고, 떨어진 자리의 아군을 내 최대 생명력의 8%만큼 회복한다.]
   changes:
     element: holy
     add:

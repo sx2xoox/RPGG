@@ -433,6 +433,8 @@ rhy_embrace:
     - type: skill_power
       skills: [onrush, grand_finale]
       per_rank: 0.06
+    - type: damage
+      per_rank: 0.03
 
 rhy_sure_feet:
   class: dancer

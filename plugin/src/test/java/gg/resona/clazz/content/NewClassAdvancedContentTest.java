@@ -150,7 +150,7 @@ class NewClassAdvancedContentTest {
         assertNotNull(shared);
         assertEquals(StatusMechanic.EMPOWER, shared.mechanic());
         assertFalse(shared.harmful());
-        assertEquals(tempo.magnitude(), shared.magnitude(), 1e-9, "received tempo is worth the same per stack");
+        assertEquals(tempo.magnitude() * 2, shared.magnitude(), 1e-9, "received tempo is worth twice the dancer's own: her share of the fight is what she gives away");
         assertEquals(tempo.maxStacks(), shared.maxStacks());
         assertEquals(0.02, tempo.magnitude(), 1e-9, "tempo +2% per stack (advanced design B2)");
     }

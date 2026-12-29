@@ -119,9 +119,8 @@ resonant_guard:
   aim: self
   actions:
     - type: shield
+      percent: {base: 0.13, per_rank: 0.0175}
       area: {radius: 5}
-      coefficient: {base: 1.0, per_rank: 0.1}
-      percent: {base: 0.08, per_rank: 0.015}
       duration: 6
       hit: {particle: end_rod, count: 6}
     - type: status
@@ -154,9 +153,8 @@ resonant_guard:
         - 맞은 적은 약해지고 시전자는 강해진다.
       actions:
         - type: shield
+          percent: {base: 0.09, per_rank: 0.0125}
           area: {radius: 5}
-          coefficient: {base: 0.7, per_rank: 0.07}
-          percent: {base: 0.05, per_rank: 0.01}
           duration: 6
           hit: {particle: end_rod, count: 4}
         - type: guard
@@ -315,9 +313,8 @@ leap_slam:
           area: {radius: 5}
           duration: 2
         - type: shield
+          percent: {base: 0.07, per_rank: 0.0075}
           area: {radius: 5}
-          coefficient: {base: 0.5, per_rank: 0.05}
-          percent: {base: 0.04, per_rank: 0.005}
           duration: 5
           hit: {particle: end_rod, count: 4}
         - {type: sound, sound: item.mace.smash_ground, volume: 1.0, pitch: 1.0}

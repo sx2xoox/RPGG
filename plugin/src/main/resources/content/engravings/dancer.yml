@@ -74,7 +74,7 @@ deflect_share:
   kind: extra
   tier: 2
   name: 감싸는 가림
-  description: [가림새를 펼칠 때 근처 아군에게 최대 생명력 4%의 보호막을 씌운다.]
+  description: [가림새를 펼칠 때 근처 아군에게 내 최대 생명력 4%의 보호막을 씌운다.]
   changes:
     add_on_cast:
       - {type: shield, area: {radius: 5, at: caster, include_self: false, max: 3}, who: allies, percent: 0.04, duration: 3}
@@ -113,7 +113,7 @@ whirling_petals_heal:
   kind: extra
   tier: 3
   name: 향기
-  description: [회오리를 일으킬 때 근처 아군을 최대 생명력의 4%만큼 회복한다.]
+  description: [회오리를 일으킬 때 근처 아군을 내 최대 생명력의 4%만큼 회복한다.]
   changes:
     add_on_cast:
       - {type: heal, area: {radius: 5, at: caster}, who: allies, percent: 0.04}
@@ -123,7 +123,7 @@ gale_verse_ward:
   kind: extra
   tier: 1
   name: 막아 주는 노래
-  description: [노래를 받은 아군에게 최대 생명력 6%의 보호막도 씌운다.]
+  description: [노래를 받은 아군에게 내 최대 생명력 6%의 보호막도 씌운다.]
   changes:
     add:
       - {type: shield, target: primary, percent: 0.06, duration: 5}
@@ -189,7 +189,7 @@ rhythm_circle_holy:
   kind: element
   tier: 2
   name: 맑은 마당
-  description: [신성 피해를 준다. 마당을 열 때 안의 아군을 최대 생명력의 5%만큼 회복한다.]
+  description: [신성 피해를 준다. 마당을 열 때 안의 아군을 내 최대 생명력의 5%만큼 회복한다.]
   changes:
     element: holy
     add:
@@ -229,7 +229,7 @@ grand_finale_share:
   kind: extra
   tier: 3
   name: 나누는 대무
-  description: [근처 아군에게도 최대 생명력 6%의 보호막을 씌운다.]
+  description: [근처 아군에게도 내 최대 생명력 6%의 보호막을 씌운다.]
   changes:
     add:
       - {type: shield, area: {radius: 6, at: caster, include_self: false, max: 4}, who: allies, percent: 0.06, duration: 5}
@@ -329,7 +329,7 @@ keep_time_ward:
   kind: extra
   tier: 1
   name: 장단 속 쉼
-  description: [장단을 맞춘 아군에게 최대 생명력 5%의 보호막을 씌운다.]
+  description: [장단을 맞춘 아군에게 내 최대 생명력 5%의 보호막을 씌운다.]
   changes:
     add:
       - {type: shield, area: {radius: 8, at: caster}, who: allies, percent: 0.05, duration: 5}
@@ -452,7 +452,7 @@ twelve_fans_ward:
   kind: extra
   tier: 4
   name: 부채 병풍
-  description: [펼칠 때 근처 아군에게 최대 생명력 10%의 보호막을 씌운다. 위력은 15% 낮아진다.]
+  description: [펼칠 때 근처 아군에게 내 최대 생명력 10%의 보호막을 씌운다. 위력은 15% 낮아진다.]
   changes:
     power: 0.85
     add_on_cast:

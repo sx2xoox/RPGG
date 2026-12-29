@@ -39,6 +39,7 @@ public final class DamageEngine {
     private final DamageIndicators indicators;
     private final DeathManager deaths;
     private final SplittableRandom random = new SplittableRandom();
+    private final LifeStealBudget lifeSteal = new LifeStealBudget();
     private int depth;
 
     public DamageEngine(CombatService service, SessionRegistry sessions, StatusEffectEngine status,
@@ -176,6 +177,7 @@ public final class DamageEngine {
         if (live == null || !live.isAlive()) return;
         double amount = effective * ls * (r.isAoE() ? cfg.lifeStealAoeFactor() : 1);
         amount = Math.min(amount, live.maxHealth() * cfg.lifeStealCapPerHit());
+        amount = lifeSteal.take(live.entity(), amount, LifeStealBudget.perSecond(ls, live.maxHealth()), System.currentTimeMillis());
         if (amount > 0) heal(null, live, amount, false, false);
     }
 

@@ -108,6 +108,12 @@ public final class Balance {
         return Math.max(sheet, Math.min(CRIT_CHANCE_CAP, sheet + bonus));
     }
 
+    /** Healing and shield bonus of one point of spirit: a spirit class reaches about +32% at level 100. */
+    public static final double HEALING_PER_SPIRIT = 0.0003;
+
+    /** Life steal gives back at most its own percentage of max health a second, and never more than this however much is stacked. */
+    public static final double LIFE_STEAL_PER_SECOND = 0.08;
+
     public static double critDamage(double flat) {
         return 1.5 + flat;
     }

@@ -18,7 +18,7 @@ pot_lid:
 barracks_door:
   items: [barracks_door]
   name: 문 걸어 잠그기
-  description: [생명력이 40% 아래로 떨어지면 나와 반경 6칸의 아군이 6초 동안 최대 생명력 12%의 보호막과 견고를 얻는다. (40초에 한 번) 보호막이 있는 동안 받는 피해가 6% 줄어든다.]
+  description: [생명력이 40% 아래로 떨어지면 나와 반경 6칸의 아군이 6초 동안 내 최대 생명력 12%의 보호막과 견고를 얻는다. (40초에 한 번) 보호막이 있는 동안 받는 피해가 6% 줄어든다.]
   axis: [tank, support]
   modifiers:
     - {type: taking, multiplier: 0.94, when: {self_status: shield}}
@@ -87,7 +87,7 @@ confiscated_hymnal:
 lighthouse_pole:
   items: [lighthouse_pole]
   name: 안개 속 불빛
-  description: [10칸 넘게 떨어진 적을 스킬로 맞히면 그 적 둘레 3칸에 무기 피해 60% 신성 피해를 주고, 나와 반경 6칸의 아군이 최대 생명력의 2%만큼 회복한다. (3초에 한 번)]
+  description: [10칸 넘게 떨어진 적을 스킬로 맞히면 그 적 둘레 3칸에 무기 피해 60% 신성 피해를 주고, 나와 반경 6칸의 아군이 내 최대 생명력의 2%만큼 회복한다. (3초에 한 번)]
   axis: [ranged, support]
   procs:
     - trigger: hit

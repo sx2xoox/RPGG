@@ -23,6 +23,7 @@ public final class SnapshotCombatant implements Combatant {
     private final int level;
     private final StatSheet stats;
     private final double mainStat;
+    private final double maxHealth;
     private final double dealtMultiplier;
     private final MobRank rank;
     private final Component name;
@@ -34,6 +35,7 @@ public final class SnapshotCombatant implements Combatant {
         this.level = source.level();
         this.stats = source.stats().copy();
         this.mainStat = source.mainStatValue();
+        this.maxHealth = source.maxHealth();
         this.dealtMultiplier = dealtMultiplier;
         this.rank = source.rank();
         this.name = source.displayName();
@@ -68,12 +70,12 @@ public final class SnapshotCombatant implements Combatant {
 
     @Override
     public double health() {
-        return 1;
+        return maxHealth; // reads as unhurt
     }
 
     @Override
     public double maxHealth() {
-        return 1;
+        return maxHealth;
     }
 
     @Override

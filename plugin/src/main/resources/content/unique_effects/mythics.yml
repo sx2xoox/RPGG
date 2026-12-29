@@ -45,7 +45,7 @@ mythic_unfading_star:
 mythic_cracked_clapper:
   items: [mythic_cracked_clapper]
   name: 사방으로 우는 추
-  description: [신성 강타가 앞쪽 대신 내 둘레 5칸을 내리치고, 둘레의 아군을 최대 생명력의 3%만큼 회복한다. 신성 피해를 주면 반경 6칸 아군의 공명력이 2% 찬다(5초에 한 번).]
+  description: [신성 강타가 앞쪽 대신 내 둘레 5칸을 내리치고, 둘레의 아군을 내 최대 생명력의 3%만큼 회복한다. 신성 피해를 주면 반경 6칸 아군의 공명력이 2% 찬다(5초에 한 번).]
   axis: [support, element]
   skill_patch: [mythic_cantor_smite]
   procs:

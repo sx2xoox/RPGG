@@ -410,7 +410,7 @@ public final class UniqueEngine implements Listener, StatProvider {
             case HEAL -> {
                 for (LivingEntity e : recipients(act, c, me)) {
                     Combatant t = combat.resolve(e);
-                    if (t != null) combat.heal(me, t, t.maxHealth() * act.percent() * scale, false);
+                    if (t != null) combat.heal(me, t, me.maxHealth() * act.percent() * scale, false);
                     Fx.heal(e.getLocation());
                 }
             }
@@ -418,7 +418,7 @@ public final class UniqueEngine implements Listener, StatProvider {
                 int ticks = (int) Math.round(Math.max(1, act.duration()) * 20);
                 for (LivingEntity e : recipients(act, c, me)) {
                     Combatant t = combat.resolve(e);
-                    if (t != null) combat.applyEffect(e, "shield", me, ticks, 1, t.maxHealth() * act.percent() * scale, source);
+                    if (t != null) combat.applyEffect(e, "shield", me, ticks, 1, me.maxHealth() * act.percent() * scale, source);
                 }
             }
             case MANA -> {

@@ -150,7 +150,7 @@ ui:
       crit_damage: "<c:dim>  └ 치명타 시 피해 배율 (기본 <base>)</c:dim>"
       attack_speed: "<c:dim>  └ 기본 공격 속도 증가 · 민첩 <dex> 포함</c:dim>"
       penetration: "<c:dim>  └ 대상의 방어 · 원소 저항 <pct> 무시 · 물리 피해 +<physical></c:dim>"
-      life_steal: "<c:dim>  └ 준 피해의 <pct>만큼 생명력 회복</c:dim>"
+      life_steal: "<c:dim>  └ 준 피해의 <pct>만큼 생명력 회복 · 1초에 최대 생명력의 <cap>까지</c:dim>"
       armor_same: "<c:dim>  └ 같은 레벨 적의 물리 피해 <c:text><pct></c:text> 감소</c:dim>"
       armor_hard: "<c:dim>  └ <gap>레벨 높은 적의 물리 피해 <c:text><pct></c:text> 감소</c:dim>"
       armor_cap: "<c:dim>  └ 방어 <armor>에서 최대 감소율 <cap></c:dim>"

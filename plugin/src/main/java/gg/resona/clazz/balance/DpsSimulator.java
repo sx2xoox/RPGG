@@ -385,6 +385,9 @@ public final class DpsSimulator {
         final Map<String, Double> self = new HashMap<>();
         final Map<String, Integer> selfCount = new HashMap<>();
         final Set<String> shared = new java.util.HashSet<>();
+        /** Buffs handed to the allies alone: when each runs out and how many stacks it holds. */
+        final Map<String, double[]> given = new HashMap<>();
+        boolean songToAllies;
         int drLevel;
         double drResetAt;
         String prevSkill;
@@ -552,8 +555,13 @@ public final class DpsSimulator {
                             applyTarget(def, dur, stacks, n, d.id());
                             mark(d.id());
                         } else if (selfReceives(st.selector())) {
-                            if (st.selector().isArea()) shared.add(def.id());
+                            if (st.selector().isArea() || songToAllies) shared.add(def.id());
                             addSelf(def, dur, stacks);
+                        } else if (st.selector().isArea()) {
+                            double[] g = given.computeIfAbsent(def.id(), k -> new double[2]);
+                            g[1] = Math.min(Math.max(1, def.maxStacks()), (g[0] > t ? g[1] : 0) + Math.max(1, stacks));
+                            double cap = def.maxDurationTicks() > 0 ? def.maxDurationTicks() / 20.0 : Double.MAX_VALUE;
+                            g[0] = Math.max(g[0], t + Math.min(cap, dur));
                         }
                     }
                     case SkillAction.RestoreMana m -> mana = Math.min(sheet.get(Stat.MAX_MANA),
@@ -590,7 +598,11 @@ public final class DpsSimulator {
                             at(t + 0.4 * (k + 1), () -> run(g.counter(), d, r, power * share, 1));
                         }
                     }
-                    case SkillAction.Chain ch when ch.allies() -> run(ch.actions(), d, r, power, 1);
+                    case SkillAction.Chain ch when ch.allies() -> {
+                        songToAllies = true;
+                        run(ch.actions(), d, r, power, 1);
+                        songToAllies = false;
+                    }
                     case SkillAction.Chain ch -> {
                         int hops = sc.targets() <= 1 ? 1 : Math.min(sc.targets(), (int) Math.round(ch.jumps().at(r)));
                         for (int k = 0; k < hops; k++) {
@@ -880,6 +892,10 @@ public final class DpsSimulator {
             for (String id : shared) {
                 StatusEffectDef d = statuses.get(id);
                 if (d != null && d.mechanic() == StatusMechanic.EMPOWER) sum += d.magnitude() * selfStacks(id);
+            }
+            for (Map.Entry<String, double[]> e : given.entrySet()) {
+                StatusEffectDef d = statuses.get(e.getKey());
+                if (d != null && d.mechanic() == StatusMechanic.EMPOWER && e.getValue()[0] > t) sum += d.magnitude() * e.getValue()[1];
             }
             return sum;
         }

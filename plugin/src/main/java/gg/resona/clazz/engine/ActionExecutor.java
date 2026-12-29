@@ -413,26 +413,21 @@ public final class ActionExecutor {
         }
     }
 
-    /** Healing/shield power: average weapon damage × coefficient × main-stat multiplier + target max health × percent. */
-    double supportAmount(SkillContext ctx, double coefficient, double percent, Combatant target) {
-        Combatant src = ctx.combatant();
-        double weapon = (src.stats().get(Stat.WEAPON_DAMAGE_MIN) + src.stats().get(Stat.WEAPON_DAMAGE_MAX)) / 2.0;
-        double base = weapon * coefficient * Balance.mainStatMultiplier(src.mainStatValue());
-        return (base + target.maxHealth() * percent) * ctx.power() * talentPower(ctx, false);
+    /** Healing/shield power: a share of the caster's max health, the same for everyone it reaches. */
+    private double supportAmount(SkillContext ctx, double percent) {
+        return ctx.combatant().maxHealth() * percent * ctx.power() * talentPower(ctx, false);
     }
 
     private void heal(SkillAction.Heal h, SkillContext ctx) {
         telegraph(withDefault(h.selector(), Selector.Who.ALLIES), ctx, "success");
-        double coef = h.coefficient().at(ctx.rank());
-        double pct = h.percent().at(ctx.rank());
+        double amount = supportAmount(ctx, h.percent().at(ctx.rank()));
+        if (amount <= 0) return;
         double most = 0;
         for (LivingEntity e : select(withDefault(h.selector(), Selector.Who.ALLIES), ctx)) {
             if (!targets.isAlly(ctx.caster(), e)) continue;
             Combatant t = combat.resolve(e);
             if (t == null) continue;
-            double amount = supportAmount(ctx, coef, pct, t);
-            if (amount <= 0) continue;
-            most = Math.max(most, amount);
+            most = amount;
             combat.heal(ctx.combatant(), t, amount, false);
             fx.hit(h.hit(), e);
         }
@@ -461,16 +456,14 @@ public final class ActionExecutor {
 
     private void shield(SkillAction.Shield s, SkillContext ctx) {
         telegraph(withDefault(s.selector(), Selector.Who.ALLIES), ctx, "secondary");
-        double coef = s.coefficient().at(ctx.rank());
-        double pct = s.percent().at(ctx.rank());
         int ticks = (int) Math.round(s.duration().at(ctx.rank()) * 20);
         double healing = 1 + Math.max(-0.9, ctx.combatant().stats().get(Stat.HEALING_PERCENT));
+        double amount = supportAmount(ctx, s.percent().at(ctx.rank())) * healing;
+        if (amount < 1) return;
         for (LivingEntity e : select(withDefault(s.selector(), Selector.Who.ALLIES), ctx)) {
             if (!targets.isAlly(ctx.caster(), e)) continue;
             Combatant t = combat.resolve(e);
             if (t == null) continue;
-            double amount = supportAmount(ctx, coef, pct, t) * healing;
-            if (amount < 1) continue;
             StatusEffectEngine.ApplyResult r = combat.applyEffect(e, "shield", ctx.combatant(), ticks, 1, amount, ctx.skill().id());
             if (r == StatusEffectEngine.ApplyResult.APPLIED || r == StatusEffectEngine.ApplyResult.REFRESHED) fx.hit(s.hit(), e);
         }

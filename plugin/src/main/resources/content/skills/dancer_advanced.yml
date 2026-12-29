@@ -25,7 +25,7 @@ gust_cut:
   actions:
     - type: damage
       area: {shape: line, length: 6.5, width: 1.8, max: 3}
-      coefficient: {base: 1.8, per_rank: 0.275}
+      coefficient: {base: 1.72, per_rank: 0.28}
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
       hit: {particle: sweep_attack, count: 1}
     - {type: sound, sound: entity.player.attack.sweep, volume: 0.9, pitch: 1.4}
@@ -265,11 +265,11 @@ keep_time:
   name: 장단 맞추기
   description:
     - 쌓아 둔 박자를 둘레 10칸의 아군에게 넘겨준다. 넘겨준 박자는 내게서 사라진다.
-    - 아군은 6초 동안 받은 박자 수만큼 주는 피해가 늘고 잠깐 빨라진다.
+    - 아군은 8초 동안 받은 박자 수만큼 주는 피해가 늘고 잠깐 빨라진다.
   # 아군이 받는 것은 박자(tempo)가 아니라 따로 둔 상태 "받은 박자"(shared_tempo, §3.1)다. 같은 tempo 를 주면
   # 하모니스트 둘이 서로에게 5중첩을 넘겨 쌓지 않고도 매번 다시 넘겨줄 수 있고(무한 순환), 받은 윈드댄서가 휘모리·대무에
   # 공짜로 쓸 수 있다. 받은 박자는 다시 넘겨줄 수 없고 휘모리·대무 계수에 들어가지 않는다. 피해 증가는 같은 강화(empower)다.
-  # 아군 중첩 = 시전자 박자(stacks_from, 박자가 없으면 걸지 않는다). 출정가(강화 +15%)와 효과 id 가 달라 함께 받으면 합산된다.
+  # 아군 중첩 = 시전자 박자(stacks_from, 박자가 없으면 걸지 않는다). 출정가(출정 +16%)와 효과 id 가 달라 함께 받으면 합산된다.
   material: jukebox
   level: 30
   cost: [18, 17, 16, 15, 14]
@@ -279,7 +279,7 @@ keep_time:
   on_cast:
     - {type: sound, sound: block.note_block.basedrum, volume: 1.0, pitch: 1.0, at: caster}
   actions:
-    - {type: status, area: {radius: 10, at: caster, include_self: false}, who: allies, effect: shared_tempo, duration: 6, stacks_from: {status: tempo, of: caster}}
+    - {type: status, area: {radius: 10, at: caster, include_self: false}, who: allies, effect: shared_tempo, duration: 8, stacks_from: {status: tempo, of: caster}}
     - {type: status, area: {radius: 10, at: caster, include_self: false}, who: allies, effect: haste, duration: 3}
     - {type: remove_status, target: self, effect: tempo}
     - {type: sound, sound: block.note_block.chime, volume: 1.0, pitch: 1.2}
@@ -342,16 +342,15 @@ onrush:
     - {type: sound, sound: entity.breeze.slide, volume: 1.0, pitch: 1.0, at: caster}
   actions:
     - type: shield
+      percent: {base: 0.11, per_rank: 0.01}
       area: {radius: 6}
-      coefficient: {base: 0.7, per_rank: 0.06}
-      percent: {base: 0.045, per_rank: 0.005}
       duration: 5
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
       hit: {particle: cherry_leaves, count: 4}
     - {type: status, area: {radius: 6}, who: allies, effect: fortify, duration: 4}
     - type: damage
       area: {radius: 4}
-      coefficient: {base: 1.8, per_rank: 0.15}
+      coefficient: {base: 2.4, per_rank: 0.3}
       hit: {particle: sweep_attack, count: 1}
     - {type: status, area: {radius: 4}, effect: chill, duration: 2}
     - {type: sound, sound: entity.player.attack.sweep, volume: 1.0, pitch: 1.1}
@@ -362,18 +361,18 @@ onrush:
     - {type: particles, particle: cherry_leaves, shape: burst, count: 24, spread: 2.0, y: 1.0}
   by_weapon:
     twin_fans:
-      # 떨어져서 돕는 계열: 피해 대신 보호막을 넓히고 적을 아군에게서 밀어낸다.
+      # 떨어져서 돕는 계열: 피해는 덜 주고 보호막을 넓히며 적을 아군에게서 밀어낸다.
       description:
-        - 지정한 곳으로 뛰어들어 가까운 적을 밀어내고 느려지게 한다. 둘레 아군은 보호막을 얻고 견고해진다.
+        - 지정한 곳으로 뛰어들어 가까운 적을 치고 밀어내며 느려지게 한다. 둘레 아군은 보호막을 얻고 견고해진다.
       actions:
         - type: shield
+          percent: {base: 0.12, per_rank: 0.011}
           area: {radius: 7}
-          coefficient: {base: 0.8, per_rank: 0.07}
-          percent: {base: 0.05, per_rank: 0.005}
           duration: 5
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.1, max: 5}
           hit: {particle: cherry_leaves, count: 4}
         - {type: status, area: {radius: 7}, who: allies, effect: fortify, duration: 4}
+        - {type: damage, area: {radius: 4}, coefficient: {base: 2.6, per_rank: 0.32}, hit: {particle: sweep_attack, count: 1}}
         - {type: knockback, area: {radius: 4}, strength: 0.8, vertical: 0.3}
         - {type: status, area: {radius: 4}, effect: chill, duration: 2}
         - {type: sound, sound: entity.wind_charge.wind_burst, volume: 1.0, pitch: 1.0}
@@ -437,13 +436,12 @@ twelve_fans:
           scale_by_stacks: {status: tempo, of: caster, per_stack: 0.12, max: 5}
           hit: {particle: sweep_attack, count: 2}
         - type: shield
+          percent: {base: 0.16, per_rank: 0.015}
           area: {radius: 8}
-          coefficient: {base: 0.8, per_rank: 0.07}
-          percent: {base: 0.04, per_rank: 0.005}
           duration: 6
           hit: {particle: cherry_leaves, count: 4}
         - {type: status, target: self, effect: tempo, stacks: 5}
-        - {type: status, area: {radius: 8, include_self: false}, who: allies, effect: shared_tempo, stacks: 2, duration: 6}
+        - {type: status, area: {radius: 8, include_self: false}, who: allies, effect: shared_tempo, stacks: 2, duration: 8}
         - {type: sound, sound: entity.breeze.wind_burst, volume: 1.2, pitch: 1.2}
         - {type: sound, sound: block.note_block.chime, volume: 1.2, pitch: 1.6}
         - {type: drawn, book: spin, color: mythic, scale: 6, at: origin, y: 0.9, hold: 2}
@@ -490,13 +488,12 @@ twelve_fans:
               scale_by_stacks: {status: tempo, of: caster, per_stack: 0.12, max: 5}
               hit: {particle: sweep_attack, count: 2}
             - type: shield
+              percent: {base: 0.16, per_rank: 0.015}
               area: {radius: 8}
-              coefficient: {base: 0.8, per_rank: 0.07}
-              percent: {base: 0.04, per_rank: 0.005}
               duration: 6
               hit: {particle: cherry_leaves, count: 4}
             - {type: status, target: self, effect: tempo, stacks: 5}
-            - {type: status, area: {radius: 8, include_self: false}, who: allies, effect: shared_tempo, stacks: 2, duration: 6}
+            - {type: status, area: {radius: 8, include_self: false}, who: allies, effect: shared_tempo, stacks: 2, duration: 8}
             - {type: sound, sound: entity.breeze.wind_burst, volume: 1.2, pitch: 1.2}
             - {type: drawn, book: spin, color: mythic, scale: 6, at: origin, y: 0.9, hold: 2}
             - {type: drawn, book: spin, color: gold, scale: 4.4, at: origin, y: 1.6, hold: 2, delay: 3}

@@ -26,9 +26,7 @@ class LangKeysTest {
     /** Literal "clazz.*" strings that are data keys, not messages. */
     private static final Set<String> NOT_MESSAGES = Set.of("clazz.caster", "clazz.skills", "clazz.character", "clazz.settings",
             // build-layer data keys (docs/modules/diversity_builds.md §5)
-            "clazz.build.account",
-            // prefixes completed with a variant below
-            "clazz.desc.heal", "clazz.desc.shield");
+            "clazz.build.account");
 
     @Test
     void everyUsedKeyExists() throws Exception {
@@ -46,9 +44,6 @@ class LangKeysTest {
         for (SkillEngine.Fail f : SkillEngine.Fail.values()) used.add(f.key());
         for (String state : List.of("empty", "silenced", "locked", "active", "cooldown", "gcd", "no_mana", "ready")) {
             used.add("clazz.bar.slot." + state);
-        }
-        for (String kind : List.of("heal", "shield")) {
-            for (String variant : List.of("both", "weapon", "health")) used.add("clazz.desc." + kind + "." + variant);
         }
         List<String> missing = new ArrayList<>();
         for (String key : used) {

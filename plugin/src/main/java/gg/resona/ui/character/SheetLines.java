@@ -139,7 +139,7 @@ public final class SheetLines {
                             "physical", Formats.percent(v * gg.resona.combat.engine.DamageFormula.PHYSICAL_PENETRATION_BONUS)));
                 }
                 case LIFE_STEAL -> {
-                    if (v > 0) out.add(effect("life_steal", "pct", Formats.percent(v)));
+                    if (v > 0) out.add(effect("life_steal", "pct", Formats.percent(v), "cap", Formats.percent(Math.min(v, gg.resona.core.balance.Balance.LIFE_STEAL_PER_SECOND))));
                 }
                 default -> {
                 }

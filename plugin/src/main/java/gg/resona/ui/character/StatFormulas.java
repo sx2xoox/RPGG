@@ -156,7 +156,7 @@ public final class StatFormulas {
 
     /** Healing bonus granted by spirit (0.3% per point). */
     public static double spiHealing(double spi) {
-        return 0.003 * spi;
+        return Balance.HEALING_PER_SPIRIT * spi;
     }
 
     /** Cooldown reduction granted by spirit before the 40% cap (0.03% per point). */

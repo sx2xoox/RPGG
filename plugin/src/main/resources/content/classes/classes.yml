@@ -584,7 +584,7 @@ cantor:
       basic: bolt
       summary: 좌클릭으로 신성 울림탄 발사. 뒤에서 치유에 집중한다.
       bolt:
-        coefficient: 0.6
+        coefficient: 0.63
         element: holy
         cooldown: 0.8
         speed: 1.6
@@ -626,7 +626,7 @@ cantor:
       # 기본 공격이 네 번 적중할 때마다 나가는 마무리타(docs/modules/clazz.md §4.6)
       basic:
         name: 화답
-        description: 종소리가 화답해 나와 둘레 8칸 아군에게 최대 생명력 1.5%의 보호막을 준다
+        description: 종소리가 화답해 나와 둘레 8칸 아군에게 내 최대 생명력 1.5%의 보호막을 준다
         color: holy
         art: {sweep: plume, flight: chime}
         coefficient: 0.4
@@ -641,15 +641,16 @@ cantor:
         name: 끊이지 않는 찬가
         description:
           - 치유 효과 +15%, 모든 스킬 공명력 소모 -15%.
-          - 주는 피해 -5%.
+          - 공명 찬가·출정가 재사용 대기 -15%.
         effects:
           - type: stat
             stat: healing_percent
             per_rank: 0.15
           - type: cost
             per_rank: 0.15
-          - type: damage
-            per_rank: -0.05
+          - type: cooldown
+            skills: [resonance_hymn, hymn_of_valor]
+            per_rank: 0.15
     judicator:
       name: 인퀴지터
       role: 신성 근접
@@ -716,7 +717,7 @@ lasher:
         max_targets: 1
         coefficient: 0.7
         cooldown: 0.9
-        tip: {from: 4.5, coefficient: 1.0, crit_bonus: 0.10}
+        tip: {from: 4.5, coefficient: 0.95, crit_bonus: 0.10}
         close: {within: 2.0, factor: 0.6}
         hit: {particle: crit, count: 0, flash: {book: impact, color: legendary, scale: 0.95, y: 0.1, forward: 0.8}}
         tip_hit: {particle: crit, count: 0, flash: {book: burst, color: legendary, scale: 1.6, y: 0.1, forward: 0.8}}
@@ -1037,7 +1038,7 @@ dancer:
         description: 장단이 퍼져 나와 둘레 8칸 아군이 공명력 4를 되찾는다
         color: mythic
         art: {sweep: petals, flight: sway}
-        coefficient: 0.45
+        coefficient: 0.6
         element: physical
         radius: 0
         hit: {particle: crit, count: 0, flash: {book: burst, color: mythic, scale: 1.4, y: 0.2, forward: 0.8}}

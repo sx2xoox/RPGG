@@ -126,9 +126,8 @@ deflect:
       cooldown: [14, 13.5, 13, 12.5, 12]
       actions:
         - type: shield
+          percent: {base: 0.09, per_rank: 0.01}
           area: {radius: 6}
-          coefficient: {base: 0.6, per_rank: 0.06}
-          percent: {base: 0.04, per_rank: 0.005}
           duration: 4
           hit: {particle: small_gust, count: 2}
         - {type: knockback, area: {radius: 3, at: caster}, strength: 0.7, vertical: 0.2}
@@ -318,9 +317,8 @@ grand_finale:
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}    # [E7]
       hit: {particle: sweep_attack, count: 2}
     - type: shield
+      percent: {base: 0.08, per_rank: 0.008}
       area: {radius: 8}
-      coefficient: {base: 0.6, per_rank: 0.06}
-      percent: 0.04
       duration: 6
       scale_by_stacks: {status: tempo, of: caster, per_stack: 0.2, max: 5}
       hit: {particle: cherry_leaves, count: 4}

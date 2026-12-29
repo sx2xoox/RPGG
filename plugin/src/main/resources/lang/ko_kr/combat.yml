@@ -60,6 +60,9 @@ combat:
     empower:
       name: 강화
       desc: "<c:muted>주는 피해 <c:success>+<value></c:success></c:muted>"
+    valor:
+      name: 출정
+      desc: "<c:muted>주는 피해 <c:success>+<value></c:success></c:muted>"
     fortify:
       name: 견고
       desc: "<c:muted>방어·저항 <c:success>+<value></c:success></c:muted>"

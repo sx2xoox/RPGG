@@ -115,7 +115,6 @@ class ClassReportTest {
         double through = (1 - s.get(Stat.DAMAGE_REDUCTION)) * (1 - s.get(Stat.DODGE_CHANCE)) * (1 - mods.takenReduction(new Quiet()));
         double phys = hp / (through * (1 - Balance.armorReduction(s.get(Stat.ARMOR), j.level())));
         double magic = hp / (through * (1 - Balance.resistReduction(4 * AFFIX_RESIST[tier(j.level())], j.level())));
-        double support = (s.get(Stat.WEAPON_DAMAGE_MIN) + s.get(Stat.WEAPON_DAMAGE_MAX)) / 2 * Balance.mainStatMultiplier(s.get(c.mainStat()));
 
         Map<String, double[]> kept = new LinkedHashMap<>();
         for (SkillDef raw : t.sim.available(c, j.spec(), j.level())) {
@@ -123,15 +122,15 @@ class ClassReportTest {
             SkillDef d = raw.forFamily(j.w().type());
             int r = DpsSimulator.maxRankAt(d, j.level());
             double[] got = new double[2]; // health per cast, seconds × damage removed per cast
-            collect(d.actions(), r, support, hp, got);
-            collect(d.onCast(), r, support, hp, got);
+            collect(d.actions(), r, hp, got);
+            collect(d.onCast(), r, hp, got);
             double cd = Math.max(1, d.cooldown().at(r) * mods.cooldownFactor(d.id(), d.tags()) * (1 - s.get(Stat.COOLDOWN_REDUCTION)));
             double heal = got[0] * (1 + s.get(Stat.HEALING_PERCENT)) / cd / hp, less = Math.min(0.8, got[1] / cd);
             if (heal > 0.002 || less > 0.01) kept.put(d.id(), new double[]{heal, less, heal * cd});
         }
         List<Map.Entry<String, double[]>> best = new ArrayList<>(kept.entrySet());
         best.sort((a, b) -> Double.compare(worth(b.getValue()), worth(a.getValue())));
-        double heal = s.get(Stat.LIFE_STEAL) * res[0].dps() / hp, less = 1;
+        double steal = s.get(Stat.LIFE_STEAL), heal = Math.min(steal * res[0].dps() / hp, Math.min(steal, Balance.LIFE_STEAL_PER_SECOND)), less = 1;
         StringBuilder names = new StringBuilder();
         for (var e : best.subList(0, Math.min(DEFENSIVE_SLOTS, best.size()))) {
             heal += e.getValue()[0];
@@ -166,11 +165,11 @@ class ClassReportTest {
     }
 
     /** Healing, shields and damage removed that one cast gives the caster. */
-    private static void collect(List<SkillAction> actions, int r, double support, double hp, double[] out) {
+    static void collect(List<SkillAction> actions, int r, double hp, double[] out) {
         for (SkillAction a : actions) {
             switch (a) {
-                case SkillAction.Heal h when own(h.selector()) -> out[0] += h.coefficient().at(r) * support + h.percent().at(r) * hp;
-                case SkillAction.Shield h when own(h.selector()) -> out[0] += h.coefficient().at(r) * support + h.percent().at(r) * hp;
+                case SkillAction.Heal h when own(h.selector()) -> out[0] += h.percent().at(r) * hp;
+                case SkillAction.Shield h when own(h.selector()) -> out[0] += h.percent().at(r) * hp;
                 case SkillAction.Status st when own(st.selector()) -> {
                     if (st.effect().equals("fortify")) out[1] += 0.25 * st.duration().at(r);
                     if (st.effect().equals("regen")) out[0] += 0.02 * st.duration().at(r) * hp;
@@ -178,7 +177,7 @@ class ClassReportTest {
                 case SkillAction.Guard g -> out[1] += g.reduction() * g.duration().at(r);
                 case SkillAction.Zone z -> {
                     double[] one = new double[2];
-                    collect(z.actions(), r, support, hp, one);
+                    collect(z.actions(), r, hp, one);
                     double seconds = z.duration().at(r);
                     if (z.trigger() == SkillAction.Zone.Trigger.PULSE) {
                         out[0] += one[0] * Math.ceil(seconds * 20 / z.interval());
@@ -188,10 +187,10 @@ class ClassReportTest {
                 case SkillAction.Chain ch when ch.allies() -> {
                     // alone, the song comes back to the same person
                     int jumps = (int) Math.round(ch.jumps().at(r));
-                    for (int k = 0; k < jumps; k++) collect(ch.actions(), r, support * Math.pow(ch.falloff(), k), hp * Math.pow(ch.falloff(), k), out);
+                    for (int k = 0; k < jumps; k++) collect(ch.actions(), r, hp * Math.pow(ch.falloff(), k), out);
                 }
-                case SkillAction.Delay d -> collect(d.actions(), r, support, hp, out);
-                case SkillAction.ScaleByStacks sb -> collect(List.of(sb.action()), r, support * (1 + sb.perStack() * 3), hp * (1 + sb.perStack() * 3), out);
+                case SkillAction.Delay d -> collect(d.actions(), r, hp, out);
+                case SkillAction.ScaleByStacks sb -> collect(List.of(sb.action()), r, hp * (1 + sb.perStack() * 3), out);
                 default -> {
                 }
             }
@@ -213,13 +212,13 @@ class ClassReportTest {
         return level >= 80 ? 4 : level >= 55 ? 3 : level >= 30 ? 2 : level >= 12 ? 1 : 0;
     }
 
-    private static void add(Map<Stat, Double> into, AffixDef a, int level, int pieces) {
+    static void add(Map<Stat, Double> into, AffixDef a, int level, int pieces) {
         AffixTier t = a == null ? null : a.highestTier(level);
         if (t == null) throw new IllegalStateException("implicit missing");
         into.merge(a.stat(), (t.min() + t.max()) / 2 * pieces, Double::sum);
     }
 
-    private static Map<String, AffixDef> implicits() throws Exception {
+    static Map<String, AffixDef> implicits() throws Exception {
         YamlConfiguration y = new YamlConfiguration();
         y.loadFromString(Files.readString(Path.of("src/main/resources/content/affixes/implicits.yml")));
         ContentContext ctx = new ContentContext(new ContentIssues());

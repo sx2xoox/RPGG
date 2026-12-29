@@ -272,6 +272,12 @@ public final class SkillParser implements ContentParser<SkillDef> {
         return List.copyOf(out);
     }
 
+    /** Selector of a heal or shield, which is a share of the caster's max health and knows no weapon coefficient. */
+    private Selector support(ContentContext ctx, ConfigurationSection a, double zoneRadius) {
+        if (a.contains("coefficient")) ctx.warn(a, "coefficient", "ignored: heals and shields are a percent of the caster's max health");
+        return selector(ctx, a, Selector.Who.ALLIES, zoneRadius);
+    }
+
     private SkillAction action(ContentContext ctx, ConfigurationSection a, int depth, double zoneRadius) {
         SkillAction act = plainAction(ctx, a, depth, zoneRadius);
         if (act == null) return null;
@@ -349,13 +355,11 @@ public final class SkillParser implements ContentParser<SkillDef> {
                     false,
                     fx.hit(ctx, ctx.section(a, "hit")));
             case "heal" -> new SkillAction.Heal(
-                    selector(ctx, a, Selector.Who.ALLIES, zoneRadius),
-                    scaled(ctx, a, "coefficient", 0, 0, 100),
+                    support(ctx, a, zoneRadius),
                     scaled(ctx, a, "percent", 0, 0, 1),
                     fx.hit(ctx, ctx.section(a, "hit")));
             case "shield" -> new SkillAction.Shield(
-                    selector(ctx, a, Selector.Who.ALLIES, zoneRadius),
-                    scaled(ctx, a, "coefficient", 0, 0, 100),
+                    support(ctx, a, zoneRadius),
                     scaled(ctx, a, "percent", 0, 0, 1),
                     scaled(ctx, a, "duration", 8, 0.5, 120),
                     fx.hit(ctx, ctx.section(a, "hit")));

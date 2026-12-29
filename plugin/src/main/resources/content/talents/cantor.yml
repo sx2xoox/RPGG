@@ -340,6 +340,8 @@ hym_hymn_lore:
     - type: skill_power
       tags: [hymn]
       per_rank: 0.06
+    - type: damage
+      per_rank: 0.03
 
 hym_overflowing_grace:
   class: cantor

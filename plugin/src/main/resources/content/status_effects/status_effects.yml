@@ -117,6 +117,16 @@ empower:
   magnitude: 0.15
   tick-interval: 20
 
+# 세라핌의 출정가가 주는 몫. 강화(empower)와 id 가 달라 공명 찬가의 강화와 함께 받으면 더해진다.
+valor:
+  mechanic: empower
+  icon: icon.status.empower
+  duration: 10
+  max-duration: 20
+  refresh: refresh
+  magnitude: 0.16
+  tick-interval: 20
+
 fortify:
   mechanic: fortify
   duration: 10
@@ -162,15 +172,16 @@ tempo:
 
 # 받은 박자: 장단 맞추기·열두 부채가 아군에게 주는 몫. 박자와 같은 강화지만 다시 넘겨줄 수 없고, 휘모리·대무의 박자 가산에
 # 들어가지 않으며, 같은 스킬을 되풀이해도 끊기지 않는다(docs/modules/clazz_new_classes_advanced.md §3.1).
+# 하모니스트의 몫은 자기 피해가 아니라 이 상태다: 중첩마다 박자의 두 배.
 shared_tempo:
   mechanic: empower
   harmful: false
   icon: icon.status.tempo
   max-stacks: 5
-  duration: 6
-  max-duration: 6
+  duration: 8
+  max-duration: 8
   refresh: refresh
-  magnitude: 0.02
+  magnitude: 0.04
   cleansable: false
   tick-interval: 20
 

@@ -146,7 +146,7 @@ public final class SkillDescriber {
                                 0, 0, 0, p.selector().anchor(), p.selector().max(), p.selector().includeSelf(), false),
                                 plus(p.coefficient(), q.coefficient()), p.element(), p.dot(), p.canCrit(), p.ignoreArmor(), p.basic(), p.hit()));
                 case SkillAction.Heal p when other instanceof SkillAction.Heal q ->
-                        out.add(new SkillAction.Heal(p.selector(), plus(p.coefficient(), q.coefficient()), plus(p.percent(), q.percent()), p.hit()));
+                        out.add(new SkillAction.Heal(p.selector(), plus(p.percent(), q.percent()), p.hit()));
                 case SkillAction.Status p when other instanceof SkillAction.Status q && p.effect().equals(q.effect())
                         && p.duration().equals(q.duration()) && p.chance().equals(q.chance()) -> out.add(p);
                 default -> {
@@ -173,8 +173,8 @@ public final class SkillDescriber {
                     damage(d, r, n, next, null, null, out, seen, indent);
                     yield null;
                 }
-                case SkillAction.Heal h -> support("clazz.desc.heal", h.coefficient(), h.percent(), r, n, next);
-                case SkillAction.Shield sh -> line("clazz.desc.shield_line", support("clazz.desc.shield", sh.coefficient(), sh.percent(), r, n, next),
+                case SkillAction.Heal h -> support("clazz.desc.heal", h.percent(), r, n, next);
+                case SkillAction.Shield sh -> line("clazz.desc.shield_line", support("clazz.desc.shield", sh.percent(), r, n, next),
                         Text.ph("duration", pair(sh.duration().at(r), sh.duration().at(n), SEC, next && changes(sh.duration(), r, n))));
                 case SkillAction.Status st -> {
                     Component dur = st.duration().at(r) > 0
@@ -362,13 +362,8 @@ public final class SkillDescriber {
         };
     }
 
-    private static Component support(String key, Scaled coef, Scaled pct, int r, int n, boolean next) {
-        boolean hasCoef = coef.at(r) > 0;
-        boolean hasPct = pct.at(r) > 0;
-        Component a = pair(coef.at(r), coef.at(n), PCT, next && changes(coef, r, n));
-        Component b = pair(pct.at(r), pct.at(n), PCT, next && changes(pct, r, n));
-        String variant = hasCoef && hasPct ? "both" : hasCoef ? "weapon" : "health";
-        return Messages.item(key + "." + variant, Text.ph("weapon", a), Text.ph("health", b));
+    private static Component support(String key, Scaled pct, int r, int n, boolean next) {
+        return Messages.item(key, Text.ph("health", pair(pct.at(r), pct.at(n), PCT, next && changes(pct, r, n))));
     }
 
     private static boolean changes(Scaled s, int r, int n) {

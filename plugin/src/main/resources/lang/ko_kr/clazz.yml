@@ -63,14 +63,8 @@ clazz:
     damage: "<element> <c:muted>피해 · 무기 피해의</c:muted> <value>"
     damage_dot: "<element> <c:muted>지속 피해 · 무기 피해의</c:muted> <value>"
     offset: "<c:muted><from>~<to>칸 앞에서</c:muted>"
-    heal:
-      both: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon> <c:muted>+ 최대 생명력의</c:muted> <health>"
-      weapon: "<c:hp>치유</c:hp> <c:muted>무기 피해의</c:muted> <weapon>"
-      health: "<c:hp>치유</c:hp> <c:muted>최대 생명력의</c:muted> <health>"
-    shield:
-      both: "<c:accent>보호막</c:accent> <c:muted>무기 피해의</c:muted> <weapon> <c:muted>+ 최대 생명력의</c:muted> <health>"
-      weapon: "<c:accent>보호막</c:accent> <c:muted>무기 피해의</c:muted> <weapon>"
-      health: "<c:accent>보호막</c:accent> <c:muted>최대 생명력의</c:muted> <health>"
+    heal: "<c:hp>치유</c:hp> <c:muted>내 최대 생명력의</c:muted> <health>"
+    shield: "<c:accent>보호막</c:accent> <c:muted>내 최대 생명력의</c:muted> <health>"
     shield_line: "<value> <c:dim>·</c:dim> <duration>"
     status: "<c:secondary><effect></c:secondary><stacks> <value>"
     status_chance: "<c:secondary><effect></c:secondary><stacks> <value> <c:dim>(확률</c:dim> <chance><c:dim>)</c:dim>"

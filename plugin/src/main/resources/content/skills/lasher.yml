@@ -17,11 +17,11 @@ air_crack:
   actions:
     - type: damage
       area: {shape: line, length: 7, width: 1.4, max: 3}
-      coefficient: {base: 0.9, per_rank: 0.09}
+      coefficient: {base: 0.85, per_rank: 0.06}
       hit: {particle: crit, count: 6}
     - type: damage                                   # 끝 구간(균열음)
       area: {shape: circle, radius: 1.4, offset: 6, max: 2}      # offset [E8]
-      coefficient: {base: 0.8, per_rank: 0.08}
+      coefficient: {base: 0.75, per_rank: 0.05}
       hit: {particle: sweep_attack, count: 1}
     - type: status                                   # 2.5초 < 재사용 3초: 파공만으로는 1중첩을 넘지 않는다
       area: {shape: circle, radius: 1.4, offset: 6, max: 2}

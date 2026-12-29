@@ -69,7 +69,7 @@ mythic_cantor_smite:
   kind: form
   hidden: true
   name: 사방으로 울리는 추
-  description: [앞쪽이 아니라 내 둘레 5칸에 빛을 내리친다. 둘레의 아군은 최대 생명력의 3%만큼 회복한다.]
+  description: [앞쪽이 아니라 내 둘레 5칸에 빛을 내리친다. 둘레의 아군은 내 최대 생명력의 3%만큼 회복한다.]
   changes:
     form: {type: nova, radius: 5}
     add:
@@ -77,7 +77,7 @@ mythic_cantor_smite:
   by_weapon:
     bellstaff:
       name: 사방으로 울리는 추
-      description: ["멀리 쏘지 않고 내 둘레 5칸에 울림을 퍼뜨린다. 둘레의 아군은 최대 생명력의 3%만큼 회복한다."]
+      description: ["멀리 쏘지 않고 내 둘레 5칸에 울림을 퍼뜨린다. 둘레의 아군은 내 최대 생명력의 3%만큼 회복한다."]
 
 mythic_lasher_snare:
   skill: binding_lash
